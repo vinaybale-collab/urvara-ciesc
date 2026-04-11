@@ -1,4 +1,4 @@
-# Fund Your Impact on Earth
+# Fund Your Impact On Earth
 
 Measure your nature footprint in two minutes — then meet the places quietly carrying it.
 
@@ -6,7 +6,7 @@ Measure your nature footprint in two minutes — then meet the places quietly ca
 
 ## What this is
 
-Fund Your Impact on Earth is a single-file web tool that translates personal consumption into a land-based nature footprint. It takes 11 questions about income, city, and lifestyle and returns one number: acres of pristine Indian ecosystem the user's lifestyle depends on each year. It then routes users to six real restoration projects they can fund to balance that footprint.
+Fund Your Impact On Earth is a single-file web tool that translates personal consumption into a land-based nature footprint. It takes 11 questions about income, city, and lifestyle and returns one number: acres of pristine Indian ecosystem the user's lifestyle depends on each year. It then routes users to six real restoration projects they can fund to balance that footprint.
 
 The tool is static — no backend, no build step, no tracking. Open it in a browser and it works.
 
@@ -38,4 +38,4 @@ Built by [Urvara](https://urvara.life) for the Rainmatter Foundation.
 
 ---
 
-*Fund Your Impact on Earth · April 2026*
+*Fund Your Impact On Earth · April 2026*
