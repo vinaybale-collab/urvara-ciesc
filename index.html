@@ -18,6 +18,7 @@
 
 <style>
 :root {
+  --nav-h: 72px;
   --cream: #F5F2EB;
   --cream-2: #EDE8DB;
   --cream-3: #E5DFCB;
@@ -65,7 +66,6 @@
   --dur: 600ms;
   --ease: cubic-bezier(.22,.61,.36,1);
 
-  --nav-h: 64px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -149,31 +149,20 @@ img { max-width: 100%; display: block; }
 .topnav__brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration: none;
-  letter-spacing: -0.012em;
   cursor: pointer;
   background: none;
   border: none;
-  white-space: nowrap;
+  padding: 0;
+  transition: opacity 200ms ease;
 }
+.topnav__brand:hover { opacity: 0.85; }
 .topnav__brand-logo {
-  width: 28px; height: 28px;
-  flex-shrink: 0;
+  height: 46px;
+  width: auto;
   display: block;
-  transition: transform 500ms var(--ease);
 }
-.topnav__brand:hover .topnav__brand-logo {
-  transform: scale(1.08);
-}
-.topnav__brand em { font-style: italic; color: var(--amber); font-weight: 500; margin-left: 4px; }
 @media (max-width: 640px) {
-  .topnav__brand { font-size: 15px; gap: 8px; }
-  .topnav__brand-logo { width: 22px; height: 22px; }
+  .topnav__brand-logo { height: 36px; }
 }
 .topnav__links {
   display: flex;
@@ -223,6 +212,17 @@ img { max-width: 100%; display: block; }
 
 .hero__text {
   max-width: 560px;
+}
+
+.hero__brand {
+  display: block;
+  margin-bottom: var(--s2);
+  max-width: 320px;
+}
+.hero__brand img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .hero__eyebrow {
@@ -1566,20 +1566,12 @@ img { max-width: 100%; display: block; }
 .share-card__brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 500;
-  text-transform: none;
-  letter-spacing: -0.012em;
-  color: white;
-  white-space: nowrap;
 }
-.share-card__brand svg {
-  width: 26px; height: 26px;
-  flex-shrink: 0;
+.share-card__brand img {
+  height: 58px;
+  width: auto;
+  display: block;
 }
-.share-card__brand em { font-style: italic; color: var(--amber-soft); font-weight: 500; margin-left: 4px; }
 
 .share-card__body {
   display: block;
@@ -1692,15 +1684,10 @@ img { max-width: 100%; display: block; }
 <nav class="topnav">
 <div class="topnav__inner">
 <button class="topnav__brand" onclick="goHome()" aria-label="Fund Your Impact On Earth — home">
-<svg class="topnav__brand-logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<g fill="none" stroke="#C4571E" stroke-width="2.2">
-<circle cx="20" cy="20" r="15.5"/>
-<circle cx="20" cy="20" r="10.5"/>
-<circle cx="20" cy="20" r="5.5"/>
-</g>
-<circle cx="20" cy="20" r="2" fill="#C4571E"/>
-</svg>
-Fund Your Impact <em>On Earth</em>
+<picture>
+<source srcset="logo.webp" type="image/webp" />
+<img src="logo.png" alt="Fund Your Impact On Earth" class="topnav__brand-logo" />
+</picture>
 </button>
 <div class="topnav__links">
 <button class="topnav__link" onclick="showMethodology()">Methodology</button>
@@ -1717,7 +1704,12 @@ Fund Your Impact <em>On Earth</em>
 <div class="hero">
 <div class="hero__grid">
 <div class="hero__text">
-<span class="hero__eyebrow">Measure · Meet · Restore</span>
+<div class="hero__brand">
+<picture>
+<source srcset="logo.webp" type="image/webp" />
+<img src="logo.png" alt="Fund Your Impact On Earth" />
+</picture>
+</div>
 <h1 class="hero__title">How many acres does your lifestyle <em>actually need?</em></h1>
 <p class="hero__sub">In two minutes, measure the ecosystem services your life consumes — and meet the places and people that can hold it.</p>
 <div class="hero__actions">
@@ -2135,15 +2127,7 @@ Calculated as your <strong id="pledge-summary-acres">—</strong> canonical acre
 <div class="share-card__content">
 <div class="share-card__head">
 <div class="share-card__brand">
-<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<g fill="none" stroke="#E27B3E" stroke-width="2.4">
-<circle cx="20" cy="20" r="15.5"/>
-<circle cx="20" cy="20" r="10.5"/>
-<circle cx="20" cy="20" r="5.5"/>
-</g>
-<circle cx="20" cy="20" r="2" fill="#E27B3E"/>
-</svg>
-Fund Your Impact <em>On Earth</em>
+<img src="logo.png" alt="Fund Your Impact On Earth" crossorigin="anonymous" />
 </div>
 <span id="share-band-head">—</span>
 </div>
