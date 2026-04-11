@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Acre by Acre · Your Nature Footprint</title>
-<meta name="description" content="Every lifestyle runs on acres most of us will never walk on. In two minutes, meet yours — and the restoration projects that can carry them." />
-<meta property="og:title" content="Acre by Acre — Your Nature Footprint" />
-<meta property="og:description" content="Every lifestyle runs on acres you've never walked on. Measure yours in two minutes, then meet the places that carry them." />
+<title>Fund Your Impact on Earth · Your Nature Footprint</title>
+<meta name="description" content="Your lifestyle consumes ecosystem services worth measurable acres of pristine Indian ecosystem. Measure yours in two minutes — then fund restoration." />
+<meta property="og:title" content="Fund Your Impact on Earth" />
+<meta property="og:description" content="Measure the ecosystem services your lifestyle consumes — then fund real restoration across India's most fragile habitats." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#F5F2EB" />
 
@@ -151,7 +151,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
   gap: 10px;
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 500;
   color: var(--ink);
   text-decoration: none;
@@ -159,7 +159,11 @@ img { max-width: 100%; display: block; }
   cursor: pointer;
   background: none;
   border: none;
-  font-family: var(--font-display);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .topnav__brand { font-size: 15px; }
+  .topnav__brand-mark { width: 18px; height: 18px; }
 }
 .topnav__brand-mark {
   width: 22px; height: 22px;
@@ -555,7 +559,28 @@ img { max-width: 100%; display: block; }
 .interstitial__cta:hover { background: var(--teal); }
 
 /* ============ CINEMATIC REVEAL ============ */
+.reveal-stage {
+  position: relative;
+  min-height: calc(100vh - var(--nav-h));
+  overflow: hidden;
+}
+.reveal-stage__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.22;
+}
+.reveal-stage__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(245,242,235,0.4) 0%, rgba(245,242,235,0.1) 40%, rgba(245,242,235,0.6) 100%);
+}
 .reveal {
+  position: relative;
+  z-index: 1;
   min-height: calc(100vh - var(--nav-h));
   display: flex;
   flex-direction: column;
@@ -575,39 +600,79 @@ img { max-width: 100%; display: block; }
   opacity: 0;
   animation: fadeInSlow 800ms var(--ease) 200ms forwards;
 }
+.reveal__rupees {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 6px;
+  opacity: 0;
+  animation: fadeInSlow 800ms var(--ease) 500ms forwards;
+}
+.reveal__rupees-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(15px, 1.8vw, 19px);
+  color: var(--muted);
+  margin-bottom: var(--s3);
+  opacity: 0;
+  animation: fadeInSlow 800ms var(--ease) 800ms forwards;
+}
+.reveal__equals {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(14px, 1.6vw, 17px);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+  opacity: 0;
+  animation: fadeInSlow 800ms var(--ease) 1200ms forwards;
+}
 .reveal__big {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(96px, 20vw, 220px);
-  line-height: 0.85;
-  letter-spacing: -0.045em;
+  font-size: clamp(84px, 16vw, 180px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
   color: var(--amber);
   margin-bottom: var(--s1);
   opacity: 0;
-  animation: pulseIn 1100ms var(--ease) 600ms forwards;
+  animation: pulseIn 1100ms var(--ease) 1500ms forwards;
+}
+.reveal__big-unit {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 48px);
+  color: var(--amber);
+  margin-left: 8px;
+  font-style: italic;
 }
 .reveal__unit {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(18px, 2.4vw, 24px);
+  font-size: clamp(17px, 2vw, 22px);
   color: var(--muted);
   font-weight: 400;
   margin-bottom: var(--s3);
   opacity: 0;
-  animation: fadeInSlow 800ms var(--ease) 1400ms forwards;
+  animation: fadeInSlow 800ms var(--ease) 2100ms forwards;
 }
 .reveal__analogy {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(20px, 3vw, 28px);
+  font-size: clamp(18px, 2.4vw, 24px);
   line-height: 1.35;
-  color: var(--ink);
+  color: var(--ink-2);
   max-width: 640px;
   margin-bottom: var(--s4);
   opacity: 0;
-  animation: fadeInSlow 900ms var(--ease) 2000ms forwards;
+  animation: fadeInSlow 900ms var(--ease) 2500ms forwards;
 }
-.reveal__continue { opacity: 0; animation: fadeInSlow 700ms var(--ease) 2900ms forwards; }
+.reveal__continue { opacity: 0; animation: fadeInSlow 700ms var(--ease) 3200ms forwards; }
 
 /* ============ RESULT ============ */
 .result { padding-top: var(--s2); }
@@ -620,6 +685,50 @@ img { max-width: 100%; display: block; }
   margin-bottom: var(--s1);
   font-weight: 600;
 }
+
+.result__banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 20 / 7;
+  max-height: 260px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  margin-bottom: var(--s3);
+  background: var(--cream-2);
+}
+.result__banner img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.result__banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 100%);
+}
+.result__banner-caption {
+  position: absolute;
+  left: var(--s2);
+  right: var(--s2);
+  bottom: var(--s1);
+  color: rgba(255,255,255,0.95);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.35;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+.result__explainer-top {
+  font-size: 15px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin: var(--s1) 0 var(--s1) 0;
+  max-width: 560px;
+}
+.result__explainer-top strong { color: var(--amber); font-weight: 500; }
 
 .result__topline {
   display: grid;
@@ -1415,9 +1524,10 @@ img { max-width: 100%; display: block; }
 }
 
 /* ============ SHARE CARD ============ */
+/* Offscreen via top (not left) so layout flows naturally and fonts load */
 .share-card {
   position: absolute;
-  left: -20000px; top: 0;
+  left: 0; top: -25000px;
   width: 1200px; height: 630px;
   font-family: var(--font-ui);
   color: white;
@@ -1435,25 +1545,27 @@ img { max-width: 100%; display: block; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, rgba(15, 20, 18, 0.82) 0%, rgba(15, 20, 18, 0.72) 50%, rgba(15, 20, 18, 0.55) 100%);
+  background: linear-gradient(110deg, rgba(15, 20, 18, 0.88) 0%, rgba(15, 20, 18, 0.78) 55%, rgba(15, 20, 18, 0.55) 100%);
 }
 .share-card__content {
   position: relative;
   z-index: 2;
-  padding: 70px 80px;
+  padding: 72px 88px;
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  box-sizing: border-box;
 }
 .share-card__head {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-family: var(--font-ui);
   font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.65);
+  color: rgba(255,255,255,0.7);
   font-weight: 500;
 }
 .share-card__brand {
@@ -1466,59 +1578,79 @@ img { max-width: 100%; display: block; }
   text-transform: none;
   letter-spacing: -0.01em;
   color: white;
+  white-space: nowrap;
 }
 .share-card__brand::before {
   content: "";
-  width: 18px; height: 18px;
+  width: 20px; height: 20px;
   border-radius: 50%;
   background: var(--amber);
   display: inline-block;
+  flex-shrink: 0;
 }
 .share-card__brand em { font-style: italic; color: var(--amber-soft); margin: 0 2px; }
 
 .share-card__body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: block;
 }
-.share-card__hook {
+.share-card__label {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  font-weight: 500;
+  margin-bottom: 18px;
+  display: block;
+}
+.share-card__number {
+  display: block;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 54px;
-  line-height: 1.08;
-  color: white;
-  letter-spacing: -0.025em;
-  margin-bottom: 20px;
-  max-width: 940px;
-}
-.share-card__hook em { color: var(--amber-soft); font-style: italic; }
-.share-card__number-line {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 180px;
-  line-height: 0.85;
   color: var(--amber-soft);
-  letter-spacing: -0.045em;
-  margin: 10px 0 20px 0;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  margin-bottom: 22px;
+  white-space: nowrap;
 }
-.share-card__sub {
+.share-card__number-big {
+  font-size: 180px;
+  display: inline-block;
+  vertical-align: baseline;
+  line-height: 0.92;
+}
+.share-card__number-unit {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 22px;
-  color: rgba(255,255,255,0.78);
-  max-width: 780px;
-  line-height: 1.35;
+  font-weight: 400;
+  font-size: 42px;
+  color: rgba(255, 123, 62, 0.85);
+  letter-spacing: -0.01em;
+  display: inline-block;
+  vertical-align: baseline;
+  margin-left: 14px;
 }
+.share-card__caption {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  color: rgba(255,255,255,0.88);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  max-width: 900px;
+}
+.share-card__caption em { font-style: italic; color: var(--amber-soft); }
 
 .share-card__foot {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
+  font-family: var(--font-ui);
   font-size: 14px;
-  color: rgba(255,255,255,0.65);
-  padding-top: 24px;
-  border-top: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.7);
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.22);
 }
 .share-card__foot-cta { font-weight: 500; color: white; }
 
@@ -1570,7 +1702,7 @@ img { max-width: 100%; display: block; }
 <div class="topnav__inner">
 <button class="topnav__brand" onclick="goHome()">
 <span class="topnav__brand-mark"></span>
-Acre <em>by</em> Acre
+Fund your impact <em>on earth</em>
 </button>
 <div class="topnav__links">
 <button class="topnav__link" onclick="showMethodology()">Methodology</button>
@@ -1649,13 +1781,19 @@ Acre <em>by</em> Acre
 
 <!-- ============== REVEAL ============== -->
 <section class="screen" id="screen-reveal">
+<div class="reveal-stage">
+<div class="reveal-stage__bg" id="reveal-bg"></div>
 <div class="wrap reveal">
 <div class="reveal__pre">Your annual nature footprint</div>
-<div class="reveal__big"><span id="reveal-num">0.0</span></div>
-<div class="reveal__unit">acres of pristine ecosystem per year</div>
+<div class="reveal__rupees">Your lifestyle consumes <span id="reveal-rupees">—</span></div>
+<div class="reveal__rupees-sub">of ecosystem services each year.</div>
+<div class="reveal__equals">≈ roughly equivalent to</div>
+<div class="reveal__big"><span id="reveal-num">0.0</span><span class="reveal__big-unit">acres</span></div>
+<div class="reveal__unit">of pristine Indian ecosystem.</div>
 <div class="reveal__analogy" id="reveal-analogy"></div>
 <div class="reveal__continue">
 <button class="btn btn--ghost" onclick="showResult()">See the full picture <span aria-hidden="true">→</span></button>
+</div>
 </div>
 </div>
 </section>
@@ -1664,21 +1802,32 @@ Acre <em>by</em> Acre
 <section class="screen" id="screen-result">
 <div class="wrap wrap--wide result">
 
+<!-- Hero banner image -->
+<div class="result__banner">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Mystic_Layers_of_Agumbe.jpg/1920px-Mystic_Layers_of_Agumbe.jpg" alt="Misty Western Ghats ridges" loading="lazy" />
+<div class="result__banner-caption">A view of the Western Ghats — one of the eight biodiversity hotspots your lifestyle leans on.</div>
+</div>
+
 <div class="result__topline">
 <div>
 <div class="result__eyebrow">Your annual nature footprint</div>
+<div class="result__explainer-top">Your lifestyle consumes roughly <strong id="result-explainer-rs">—</strong> of ecosystem services each year — equivalent to:</div>
 <h2 class="result__big">
 <span class="result__big-num"><span id="result-acres">0.0</span></span>
 <span class="result__big-num-label">acres</span>
-<span class="result__big-unit">of pristine, fully-restored ecosystem per year</span>
+<span class="result__big-unit">of pristine, fully-restored Indian ecosystem per year.</span>
 </h2>
 <div class="result__analogy" id="result-analogy">—</div>
 </div>
 
 <div class="result__stats">
 <div class="result__stats-row">
-<span class="result__stats-label">Ecosystem services equivalent</span>
+<span class="result__stats-label">Ecosystem services consumed</span>
 <span class="result__stats-val" id="result-rupees">—</span>
+</div>
+<div class="result__stats-row">
+<span class="result__stats-label">Acre equivalent</span>
+<span class="result__stats-val"><span id="result-acres-stat">—</span> acres/year</span>
 </div>
 <div class="result__stats-row">
 <span class="result__stats-label">Income band</span>
@@ -1987,13 +2136,13 @@ Calculated as your <strong id="pledge-summary-acres">—</strong> canonical acre
 <div class="share-card__bg" id="share-card-bg"></div>
 <div class="share-card__content">
 <div class="share-card__head">
-<div class="share-card__brand"><span style="color:white;">Acre <em>by</em> Acre</span></div>
+<div class="share-card__brand">Fund your impact <em>on earth</em></div>
 <span id="share-band-head">—</span>
 </div>
 <div class="share-card__body">
-<div class="share-card__hook" id="share-hook">—</div>
-<div class="share-card__number-line"><span id="share-number">0.0</span> <span style="font-size:40px;font-style:italic;font-weight:400;color:rgba(255,255,255,0.65);">acres</span></div>
-<div class="share-card__sub" id="share-sub">—</div>
+<span class="share-card__label">My annual nature footprint</span>
+<span class="share-card__number"><span class="share-card__number-big" id="share-number">0.0</span><span class="share-card__number-unit">acres</span></span>
+<span class="share-card__caption" id="share-caption">—</span>
 </div>
 <div class="share-card__foot">
 <div class="share-card__foot-cta">Calculate yours →</div>
@@ -2550,14 +2699,19 @@ function showCinematicReveal() {
   if (!result) return;
 
   document.getElementById('reveal-num').textContent = result.acres.toFixed(1);
+  document.getElementById('reveal-rupees').textContent = formatRupees(result.totalRs);
   document.getElementById('reveal-analogy').textContent = pickAnalogy(result.acres);
+
+  // Background image: use the hero Agumbe shot (faded behind gradient)
+  document.getElementById('reveal-bg').style.backgroundImage =
+    `url("https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Mystic_Layers_of_Agumbe.jpg/1920px-Mystic_Layers_of_Agumbe.jpg")`;
 
   showScreen('screen-reveal');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
   setTimeout(() => {
     animateNumber('reveal-num', 0, result.acres, 1200, 1);
-  }, 700);
+  }, 1500);
 }
 
 /* ---------- RESULT ---------- */
@@ -2570,6 +2724,8 @@ function showResult() {
   document.getElementById('result-acres').textContent = acres.toFixed(1);
   animateNumber('result-acres', 0, acres, 1100, 1);
   document.getElementById('result-rupees').textContent = formatRupees(totalRs);
+  document.getElementById('result-explainer-rs').textContent = formatRupees(totalRs);
+  document.getElementById('result-acres-stat').textContent = acres.toFixed(1);
   document.getElementById('result-band').textContent = bandLabel || '—';
   document.getElementById('result-tier').textContent = tierLabel || '—';
   document.getElementById('result-analogy').textContent = pickAnalogy(acres);
@@ -2685,7 +2841,7 @@ function renderDimBars(dims, quintile, subMult, tierKey) {
       <div class="dim-row">
         <div class="dim-row__head">
           <span class="dim-row__label" style="--dim-color: ${r.color};">${r.label}</span>
-          <span class="dim-row__value"><strong style="color: ${r.color};">${Math.round(r.pctOfBand)}%</strong></span>
+          <span class="dim-row__value">${formatRupees(r.val)}&nbsp;·&nbsp;<strong style="color: ${r.color};">${Math.round(r.pctOfBand)}%</strong></span>
         </div>
         <div class="dim-row__bar"><div class="dim-row__fill" style="--dim-color: ${r.color}; width: 0%;" data-pct="${pctVisual}"></div></div>
       </div>
@@ -2785,7 +2941,7 @@ function showProjects() {
           <div class="project-card__stake">${p.stake}</div>
           <div class="project-card__fund-row">
             <div class="project-card__fund-left">
-              <div class="project-card__fund-label">Your pledge buys</div>
+              <div class="project-card__fund-label">Your pledge stewards</div>
               <div class="project-card__fund-acres">${displayAcres.toFixed(1)} acres</div>
               <div class="project-card__fund-sub">at ${formatRupees(p.stewardshipPerAcre)}/acre/year</div>
             </div>
@@ -2870,35 +3026,18 @@ function submitPledge(ev) {
 
 /* ---------- SHARE CARD ---------- */
 
-function generateShareCard() {
+async function generateShareCard() {
   const result = computeFootprint();
   if (!result) return;
 
   const driverKey = getBiggestDriver(result.dims);
   const driverLabel = DIMENSIONS.find(d => d.key === driverKey).label.toLowerCase();
+  const caption = `${pickAnalogyShort(result.acres)} Biggest driver: ${driverLabel}.`;
 
-  const rankedP = [...PROJECTS].sort((a, b) => {
-    const aFit = a.fitsKeys.includes(driverKey) ? 1 : 0;
-    const bFit = b.fitsKeys.includes(driverKey) ? 1 : 0;
-    return bFit - aFit;
-  });
-  const topP = rankedP[0];
-
-  const hookMap = {
-    emissions: `My lifestyle runs on acres of restored <em>${topP.biome.toLowerCase()}.</em>`,
-    water: `My life leans on acres of <em>${topP.biome.toLowerCase()}.</em>`,
-    land: `Living ecosystem is <em>quietly holding up my lifestyle.</em>`,
-    pollution: `This is what my lifestyle <em>owes nature</em> each year.`,
-    energy: `My urban life runs on acres of nature <em>I have never seen.</em>`,
-    biodiv: `Indian habitat is <em>quietly paying for my life.</em>`,
-  };
-
-  document.getElementById('share-hook').innerHTML = hookMap[driverKey] || hookMap.emissions;
   document.getElementById('share-number').textContent = result.acres.toFixed(1);
-  document.getElementById('share-sub').innerHTML = `${pickAnalogy(result.acres)} &nbsp;·&nbsp; Biggest driver: ${driverLabel}.`;
+  document.getElementById('share-caption').textContent = caption;
   document.getElementById('share-band-head').textContent = result.bandLabel || '';
 
-  // set background image for share card (Western Ghats vista — works for all drivers)
   const bgUrl = SHARE_CARD_BG_URL;
   document.getElementById('share-card-bg').style.backgroundImage = `url("${bgUrl}")`;
 
@@ -2908,32 +3047,51 @@ function generateShareCard() {
     return;
   }
 
-  // give image time to load
-  const bgImg = new Image();
-  bgImg.crossOrigin = 'anonymous';
-  bgImg.onload = () => doRenderShareCard(node, result);
-  bgImg.onerror = () => doRenderShareCard(node, result);
-  bgImg.src = bgUrl;
-}
+  // Wait for fonts to fully load (prevents font-fallback jumble on offscreen elements)
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch (e) {}
+  }
 
-function doRenderShareCard(node, result) {
-  html2canvas(node, {
-    backgroundColor: '#1A1A1A',
-    scale: 2,
-    width: 1200,
-    height: 630,
-    logging: false,
-    useCORS: true,
-    allowTaint: true,
-  }).then(canvas => {
+  // Preload the background image
+  await new Promise((resolve) => {
+    const bgImg = new Image();
+    bgImg.crossOrigin = 'anonymous';
+    bgImg.onload = resolve;
+    bgImg.onerror = resolve;
+    bgImg.src = bgUrl;
+  });
+
+  // Two rAFs to let layout + paint settle
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+  try {
+    const canvas = await html2canvas(node, {
+      backgroundColor: '#1A1A1A',
+      scale: 2,
+      width: 1200,
+      height: 630,
+      logging: false,
+      useCORS: true,
+      allowTaint: true,
+    });
     const link = document.createElement('a');
-    link.download = `my-nature-footprint-${result.acres.toFixed(1)}-acres.png`;
+    link.download = `acre-by-acre-${result.acres.toFixed(1)}-acres.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
-  }).catch(err => {
+  } catch (err) {
     console.error('Share card generation failed', err);
     alert('Could not generate share card. Please try again.');
-  });
+  }
+}
+
+function pickAnalogyShort(acres) {
+  if (acres < 0.8) return 'About an acre of living ecosystem.';
+  if (acres < 1.5) return 'Roughly one football pitch of forest.';
+  if (acres < 3)   return `About ${Math.round(acres * 1.2)} cricket fields of intact forest.`;
+  if (acres < 5)   return 'Around 500 mature neem trees.';
+  if (acres < 7)   return 'The foraging range of a single sloth bear.';
+  if (acres < 9)   return 'Nearly one percent of a tigers territory.';
+  return 'More than a young tigers entire territory.';
 }
 
 function shareWhatsapp() {
