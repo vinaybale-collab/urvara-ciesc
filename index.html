@@ -168,7 +168,7 @@ img { max-width: 100%; display: block; }
   transition: transform 500ms var(--ease);
 }
 .topnav__brand:hover .topnav__brand-logo {
-  transform: rotate(30deg);
+  transform: scale(1.08);
 }
 .topnav__brand em { font-style: italic; color: var(--amber); font-weight: 500; margin-left: 4px; }
 @media (max-width: 640px) {
@@ -1693,13 +1693,12 @@ img { max-width: 100%; display: block; }
 <div class="topnav__inner">
 <button class="topnav__brand" onclick="goHome()" aria-label="Fund Your Impact On Earth — home">
 <svg class="topnav__brand-logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<circle cx="20" cy="20" r="8" fill="#C4571E"/>
-<circle cx="20" cy="3.5" r="2.2" fill="#C4571E"/>
-<circle cx="34.29" cy="11.75" r="2.2" fill="#C4571E"/>
-<circle cx="34.29" cy="28.25" r="2.2" fill="#C4571E"/>
-<circle cx="20" cy="36.5" r="2.2" fill="#C4571E"/>
-<circle cx="5.71" cy="28.25" r="2.2" fill="#C4571E"/>
-<circle cx="5.71" cy="11.75" r="2.2" fill="#C4571E"/>
+<g fill="none" stroke="#C4571E" stroke-width="2.2">
+<circle cx="20" cy="20" r="15.5"/>
+<circle cx="20" cy="20" r="10.5"/>
+<circle cx="20" cy="20" r="5.5"/>
+</g>
+<circle cx="20" cy="20" r="2" fill="#C4571E"/>
 </svg>
 Fund Your Impact <em>On Earth</em>
 </button>
@@ -1720,7 +1719,7 @@ Fund Your Impact <em>On Earth</em>
 <div class="hero__text">
 <span class="hero__eyebrow">Measure · Meet · Restore</span>
 <h1 class="hero__title">How many acres does your lifestyle <em>actually need?</em></h1>
-<p class="hero__sub">A two-minute tool based on India-specific data. Find out what ecosystem services your life consumes — then meet the six restoration projects where your answer can go to work.</p>
+<p class="hero__sub">In two minutes, measure the ecosystem services your life consumes — and meet the places and people that can hold it.</p>
 <div class="hero__actions">
 <button class="btn btn--amber" onclick="startQuiz()">Measure my footprint <span aria-hidden="true">→</span></button>
 <button class="btn btn--ghost" onclick="showMethodology()">How it works</button>
@@ -2137,13 +2136,12 @@ Calculated as your <strong id="pledge-summary-acres">—</strong> canonical acre
 <div class="share-card__head">
 <div class="share-card__brand">
 <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<circle cx="20" cy="20" r="8" fill="#E27B3E"/>
-<circle cx="20" cy="3.5" r="2.2" fill="#E27B3E"/>
-<circle cx="34.29" cy="11.75" r="2.2" fill="#E27B3E"/>
-<circle cx="34.29" cy="28.25" r="2.2" fill="#E27B3E"/>
-<circle cx="20" cy="36.5" r="2.2" fill="#E27B3E"/>
-<circle cx="5.71" cy="28.25" r="2.2" fill="#E27B3E"/>
-<circle cx="5.71" cy="11.75" r="2.2" fill="#E27B3E"/>
+<g fill="none" stroke="#E27B3E" stroke-width="2.4">
+<circle cx="20" cy="20" r="15.5"/>
+<circle cx="20" cy="20" r="10.5"/>
+<circle cx="20" cy="20" r="5.5"/>
+</g>
+<circle cx="20" cy="20" r="2" fill="#E27B3E"/>
 </svg>
 Fund Your Impact <em>On Earth</em>
 </div>
