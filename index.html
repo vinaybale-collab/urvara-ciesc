@@ -149,37 +149,32 @@ img { max-width: 100%; display: block; }
 .topnav__brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 500;
   color: var(--ink);
   text-decoration: none;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
   cursor: pointer;
   background: none;
   border: none;
   white-space: nowrap;
 }
+.topnav__brand-logo {
+  width: 28px; height: 28px;
+  flex-shrink: 0;
+  display: block;
+  transition: transform 500ms var(--ease);
+}
+.topnav__brand:hover .topnav__brand-logo {
+  transform: rotate(30deg);
+}
+.topnav__brand em { font-style: italic; color: var(--amber); font-weight: 500; margin-left: 4px; }
 @media (max-width: 640px) {
-  .topnav__brand { font-size: 15px; }
-  .topnav__brand-mark { width: 18px; height: 18px; }
+  .topnav__brand { font-size: 15px; gap: 8px; }
+  .topnav__brand-logo { width: 22px; height: 22px; }
 }
-.topnav__brand-mark {
-  width: 22px; height: 22px;
-  border-radius: 50%;
-  background: var(--amber);
-  display: inline-block;
-  position: relative;
-}
-.topnav__brand-mark::after {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  background: var(--cream);
-}
-.topnav__brand em { font-style: italic; color: var(--amber); margin: 0 2px; }
 .topnav__links {
   display: flex;
   align-items: center;
@@ -1573,22 +1568,18 @@ img { max-width: 100%; display: block; }
   align-items: center;
   gap: 10px;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 500;
   text-transform: none;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
   color: white;
   white-space: nowrap;
 }
-.share-card__brand::before {
-  content: "";
-  width: 20px; height: 20px;
-  border-radius: 50%;
-  background: var(--amber);
-  display: inline-block;
+.share-card__brand svg {
+  width: 26px; height: 26px;
   flex-shrink: 0;
 }
-.share-card__brand em { font-style: italic; color: var(--amber-soft); margin: 0 2px; }
+.share-card__brand em { font-style: italic; color: var(--amber-soft); font-weight: 500; margin-left: 4px; }
 
 .share-card__body {
   display: block;
@@ -1700,9 +1691,17 @@ img { max-width: 100%; display: block; }
 <!-- ============== TOP NAV ============== -->
 <nav class="topnav">
 <div class="topnav__inner">
-<button class="topnav__brand" onclick="goHome()">
-<span class="topnav__brand-mark"></span>
-Fund your impact <em>on earth</em>
+<button class="topnav__brand" onclick="goHome()" aria-label="Fund Your Impact On Earth — home">
+<svg class="topnav__brand-logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<circle cx="20" cy="20" r="8" fill="#C4571E"/>
+<circle cx="20" cy="3.5" r="2.2" fill="#C4571E"/>
+<circle cx="34.29" cy="11.75" r="2.2" fill="#C4571E"/>
+<circle cx="34.29" cy="28.25" r="2.2" fill="#C4571E"/>
+<circle cx="20" cy="36.5" r="2.2" fill="#C4571E"/>
+<circle cx="5.71" cy="28.25" r="2.2" fill="#C4571E"/>
+<circle cx="5.71" cy="11.75" r="2.2" fill="#C4571E"/>
+</svg>
+Fund Your Impact <em>On Earth</em>
 </button>
 <div class="topnav__links">
 <button class="topnav__link" onclick="showMethodology()">Methodology</button>
@@ -1720,8 +1719,8 @@ Fund your impact <em>on earth</em>
 <div class="hero__grid">
 <div class="hero__text">
 <span class="hero__eyebrow">Measure · Meet · Restore</span>
-<h1 class="hero__title">Every lifestyle runs on acres we will <em>never walk on.</em></h1>
-<p class="hero__sub">In two minutes, meet yours — and decide where to help the people already looking after them.</p>
+<h1 class="hero__title">How many acres does your lifestyle <em>actually need?</em></h1>
+<p class="hero__sub">A two-minute tool based on India-specific data. Find out what ecosystem services your life consumes — then meet the six restoration projects where your answer can go to work.</p>
 <div class="hero__actions">
 <button class="btn btn--amber" onclick="startQuiz()">Measure my footprint <span aria-hidden="true">→</span></button>
 <button class="btn btn--ghost" onclick="showMethodology()">How it works</button>
@@ -1966,7 +1965,7 @@ Calculated as your <strong id="pledge-summary-acres">—</strong> canonical acre
 <div class="wrap wrap--wide methodology-screen">
 
 <div class="methodology-screen__head">
-<div class="methodology-screen__eyebrow">Acre by Acre · Methodology</div>
+<div class="methodology-screen__eyebrow">Fund Your Impact On Earth · Methodology</div>
 <h2 class="methodology-screen__title">How every number in this tool is built.</h2>
 <p class="methodology-screen__sub">Every claim on this page is cross-referenced. Confidence is flagged honestly. The tool's output is a calibrated estimate — rigorous at the population level, directional at the individual level.</p>
 </div>
@@ -1991,7 +1990,7 @@ Calculated as your <strong id="pledge-summary-acres">—</strong> canonical acre
 
 <div class="method-section" id="m-overview">
 <h3>1. What this is</h3>
-<p>Acre by Acre takes a person's income, city, and nine lifestyle answers, and returns a single number: acres of pristine Indian ecosystem their lifestyle depends on each year. It then routes them to six real restoration projects they can fund to balance that footprint.</p>
+<p>Fund Your Impact On Earth takes a person's income, city, and nine lifestyle answers, and returns a two-part framing: the rupee value of ecosystem services their lifestyle consumes each year, and the equivalent acreage of pristine Indian ecosystem that consumption represents. It then routes them to six real restoration projects where that pledge can steward real land.</p>
 <p>The underlying methodology is CIESC — Consumption-Induced Ecosystem Services Consumption — adapted from a company-level framework to work at the individual level. The output is a calibrated estimate, not a measurement. At the population level the framework is rigorous. At the individual level there is substantial within-quintile variance. A ±25% confidence band reflects that, and the number should not be read as precise.</p>
 </div>
 
@@ -2136,7 +2135,18 @@ Calculated as your <strong id="pledge-summary-acres">—</strong> canonical acre
 <div class="share-card__bg" id="share-card-bg"></div>
 <div class="share-card__content">
 <div class="share-card__head">
-<div class="share-card__brand">Fund your impact <em>on earth</em></div>
+<div class="share-card__brand">
+<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<circle cx="20" cy="20" r="8" fill="#E27B3E"/>
+<circle cx="20" cy="3.5" r="2.2" fill="#E27B3E"/>
+<circle cx="34.29" cy="11.75" r="2.2" fill="#E27B3E"/>
+<circle cx="34.29" cy="28.25" r="2.2" fill="#E27B3E"/>
+<circle cx="20" cy="36.5" r="2.2" fill="#E27B3E"/>
+<circle cx="5.71" cy="28.25" r="2.2" fill="#E27B3E"/>
+<circle cx="5.71" cy="11.75" r="2.2" fill="#E27B3E"/>
+</svg>
+Fund Your Impact <em>On Earth</em>
+</div>
 <span id="share-band-head">—</span>
 </div>
 <div class="share-card__body">
@@ -2169,7 +2179,7 @@ This tool requires JavaScript to calculate your nature footprint. Please enable 
 
 <script>
 /* ==================================================================
-   ACRE BY ACRE — v2.1
+   FUND YOUR IMPACT ON EARTH
    ================================================================== */
 
 const BASELINE = {
