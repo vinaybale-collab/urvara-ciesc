@@ -1,0 +1,2990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Acre by Acre · Your Nature Footprint</title>
+<meta name="description" content="Every lifestyle runs on acres most of us will never walk on. In two minutes, meet yours — and the restoration projects that can carry them." />
+<meta property="og:title" content="Acre by Acre — Your Nature Footprint" />
+<meta property="og:description" content="Every lifestyle runs on acres you've never walked on. Measure yours in two minutes, then meet the places that carry them." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#F5F2EB" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+:root {
+  --cream: #F5F2EB;
+  --cream-2: #EDE8DB;
+  --cream-3: #E5DFCB;
+  --ink: #1A1A1A;
+  --ink-2: #2C2C2C;
+  --muted: #6B6B6B;
+  --muted-2: #8C8C8C;
+  --line: #D9D2BF;
+  --teal: #104F55;
+  --teal-soft: #1A6E75;
+  --amber: #C4571E;
+  --amber-soft: #E27B3E;
+  --amber-bg: rgba(196, 87, 30, 0.06);
+  --green: #4F6B3A;
+  --green-deep: #3A5128;
+  --green-soft: #7A9A5A;
+  --green-bg: rgba(79, 107, 58, 0.08);
+
+  --emissions: #EA580C;
+  --water: #2563EB;
+  --land: #65A30D;
+  --biodiv: #16A34A;
+  --pollution: #9333EA;
+  --energy: #DC2626;
+
+  --s-1: 4px;
+  --s0: 8px;
+  --s1: 16px;
+  --s2: 24px;
+  --s3: 32px;
+  --s4: 48px;
+  --s5: 64px;
+  --s6: 96px;
+  --s7: 128px;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(26,26,26,0.06);
+  --shadow-lift: 0 2px 4px rgba(0,0,0,0.05), 0 18px 48px rgba(26,26,26,0.09);
+  --shadow-hero: 0 4px 12px rgba(0,0,0,0.08), 0 30px 80px rgba(26,26,26,0.14);
+  --dur: 600ms;
+  --ease: cubic-bezier(.22,.61,.36,1);
+
+  --nav-h: 64px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+body { position: relative; overflow-x: hidden; }
+
+img { max-width: 100%; display: block; }
+
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--nav-h);
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--s4) var(--s2);
+  width: 100%;
+}
+.wrap--wide { max-width: 1140px; }
+.wrap--narrow { max-width: 620px; }
+
+.screen { display: none; animation: fadeIn 420ms var(--ease); }
+.screen.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInSlow {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulseIn {
+  0%   { opacity: 0; transform: scale(0.92); }
+  60%  { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ TOP NAV ============ */
+.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: rgba(245, 242, 235, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+}
+.topnav__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--s2);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topnav__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--font-display);
+}
+.topnav__brand-mark {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--amber);
+  display: inline-block;
+  position: relative;
+}
+.topnav__brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--cream);
+}
+.topnav__brand em { font-style: italic; color: var(--amber); margin: 0 2px; }
+.topnav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.topnav__link {
+  background: none;
+  border: none;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 100px;
+  transition: color 200ms ease, background 200ms ease;
+}
+.topnav__link:hover { color: var(--ink); background: var(--cream-2); }
+.topnav__cta {
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  padding: 9px 18px;
+  border-radius: 100px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+.topnav__cta:hover { background: var(--teal); }
+
+/* ============ HERO ============ */
+.hero {
+  padding: var(--s5) 0 var(--s5) 0;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--s5);
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--s2);
+}
+
+.hero__text {
+  max-width: 560px;
+}
+
+.hero__eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: var(--s2);
+  padding: 6px 14px;
+  background: var(--amber-bg);
+  border: 1px solid rgba(196, 87, 30, 0.25);
+  border-radius: 100px;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(38px, 5.4vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+  margin-bottom: var(--s2);
+}
+.hero__title em { font-style: italic; color: var(--amber); font-weight: 500; }
+
+.hero__sub {
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: var(--muted);
+  line-height: 1.55;
+  margin-bottom: var(--s3);
+  max-width: 480px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  align-items: center;
+  margin-bottom: var(--s3);
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  color: var(--muted-2);
+  font-size: 12px;
+  padding-top: var(--s2);
+  border-top: 1px solid var(--line);
+  max-width: 480px;
+}
+.hero__meta span { display: inline-flex; align-items: center; gap: 6px; }
+.hero__meta strong { color: var(--ink); font-weight: 500; }
+
+.hero__image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--cream-2);
+  box-shadow: var(--shadow-hero);
+}
+.hero__image img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.hero__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.35) 100%);
+  pointer-events: none;
+}
+.hero__image-caption {
+  position: absolute;
+  bottom: var(--s2);
+  left: var(--s2);
+  right: var(--s2);
+  color: rgba(255,255,255,0.95);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.35;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+/* ============ BUTTONS ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--cream);
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: transform 200ms var(--ease), background 200ms ease;
+  text-decoration: none;
+}
+.btn:hover { background: var(--teal); border-color: var(--teal); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn--ghost { background: transparent; color: var(--ink); }
+.btn--ghost:hover { background: rgba(26,26,26,0.06); border-color: var(--ink); color: var(--ink); }
+.btn--amber { background: var(--amber); border-color: var(--amber); }
+.btn--amber:hover { background: #A94717; border-color: #A94717; }
+.btn--teal { background: var(--teal); border-color: var(--teal); }
+.btn--teal:hover { background: #0B3A3F; border-color: #0B3A3F; }
+.btn--green { background: var(--green); border-color: var(--green); }
+.btn--green:hover { background: var(--green-deep); border-color: var(--green-deep); }
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px 4px;
+  transition: color 200ms ease;
+}
+.link-btn:hover { color: var(--ink); }
+.link-btn:disabled { color: var(--muted-2); cursor: not-allowed; }
+
+/* ============ QUIZ ============ */
+.quiz { padding-top: var(--s2); }
+
+.quiz__layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: var(--s4);
+  align-items: start;
+}
+
+.progress-wrap { margin-bottom: var(--s3); }
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: var(--muted-2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.progress__track {
+  position: relative;
+  height: 3px;
+  background: var(--line);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.progress__fill {
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--amber);
+  transition: width 500ms var(--ease);
+}
+
+.live-counter {
+  display: none;
+  padding: var(--s2);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: left;
+  position: sticky;
+  top: calc(var(--nav-h) + var(--s2));
+}
+.live-counter.visible { display: block; animation: fadeIn 500ms var(--ease); }
+.live-counter__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 10px;
+}
+.live-counter__value {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 56px;
+  color: var(--amber);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  transition: color 300ms ease;
+  margin-bottom: 4px;
+}
+.live-counter__unit {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.live-counter__unit strong { color: var(--ink); font-weight: 500; }
+
+.live-counter.up .live-counter__value { color: var(--amber); }
+.live-counter.down .live-counter__value { color: var(--green); }
+
+.question__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(26px, 3.8vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: var(--s0);
+}
+.question__sub {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin-bottom: var(--s3);
+  max-width: 560px;
+  line-height: 1.55;
+}
+
+.options { display: flex; flex-direction: column; gap: 10px; }
+
+.option {
+  display: block;
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  text-align: left;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 450;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: all 200ms var(--ease);
+  position: relative;
+}
+.option:hover { border-color: var(--ink); background: var(--cream-2); transform: translateY(-1px); }
+.option.selected {
+  border-color: var(--amber);
+  background: var(--amber-bg);
+  color: var(--ink);
+  font-weight: 500;
+}
+.option.selected::after {
+  content: "";
+  position: absolute;
+  right: 16px; top: 50%;
+  transform: translateY(-50%);
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--amber);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'></polyline></svg>");
+  background-size: 10px 10px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.custom-input {
+  margin-top: var(--s1);
+  padding: 14px 18px;
+  background: var(--cream-2);
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.custom-input label { flex: 0 0 auto; }
+.custom-input input {
+  flex: 0 0 auto;
+  width: 80px;
+  padding: 8px 12px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+}
+.custom-input input:focus { outline: none; border-color: var(--amber); }
+
+.quiz__nav {
+  margin-top: var(--s3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Interstitial */
+.interstitial {
+  padding: var(--s5) var(--s2);
+  text-align: left;
+  animation: fadeIn 600ms var(--ease);
+}
+.interstitial__quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(22px, 3.4vw, 32px);
+  line-height: 1.28;
+  color: var(--ink);
+  max-width: 620px;
+  margin-bottom: var(--s3);
+  letter-spacing: -0.01em;
+}
+.interstitial__quote em { color: var(--amber); font-style: italic; }
+.interstitial__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  border-radius: 100px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+.interstitial__cta:hover { background: var(--teal); }
+
+/* ============ CINEMATIC REVEAL ============ */
+.reveal {
+  min-height: calc(100vh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--s4) var(--s2);
+  max-width: 900px;
+  margin: 0 auto;
+}
+.reveal__pre {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: var(--s2);
+  opacity: 0;
+  animation: fadeInSlow 800ms var(--ease) 200ms forwards;
+}
+.reveal__big {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(96px, 20vw, 220px);
+  line-height: 0.85;
+  letter-spacing: -0.045em;
+  color: var(--amber);
+  margin-bottom: var(--s1);
+  opacity: 0;
+  animation: pulseIn 1100ms var(--ease) 600ms forwards;
+}
+.reveal__unit {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(18px, 2.4vw, 24px);
+  color: var(--muted);
+  font-weight: 400;
+  margin-bottom: var(--s3);
+  opacity: 0;
+  animation: fadeInSlow 800ms var(--ease) 1400ms forwards;
+}
+.reveal__analogy {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 640px;
+  margin-bottom: var(--s4);
+  opacity: 0;
+  animation: fadeInSlow 900ms var(--ease) 2000ms forwards;
+}
+.reveal__continue { opacity: 0; animation: fadeInSlow 700ms var(--ease) 2900ms forwards; }
+
+/* ============ RESULT ============ */
+.result { padding-top: var(--s2); }
+
+.result__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: var(--s1);
+  font-weight: 600;
+}
+
+.result__topline {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--s4);
+  align-items: start;
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s4);
+}
+
+.result__big {
+  display: block;
+  margin: 0 0 var(--s1) -4px;
+}
+.result__big-num {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(72px, 12vw, 130px);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  color: var(--amber);
+}
+.result__big-num-label {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 48px);
+  color: var(--amber);
+  margin-left: 8px;
+  letter-spacing: -0.02em;
+}
+.result__big-unit {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(16px, 1.8vw, 20px);
+  color: var(--muted);
+  margin-top: var(--s0);
+  padding-left: 4px;
+  line-height: 1.4;
+}
+
+.result__analogy {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-2);
+  line-height: 1.4;
+  margin-top: var(--s2);
+  max-width: 520px;
+}
+
+.result__stats {
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s2);
+}
+.result__stats-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+  border-bottom: 1px dashed var(--line);
+  gap: var(--s1);
+}
+.result__stats-row:last-child { border-bottom: none; }
+.result__stats-label { color: var(--muted); }
+.result__stats-val { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+
+.section-head {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(24px, 3.2vw, 32px);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: var(--s0);
+  margin-top: var(--s3);
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 14.5px;
+  margin-bottom: var(--s3);
+  max-width: 640px;
+  line-height: 1.55;
+}
+
+.breakdown {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(300px, 1.2fr);
+  gap: var(--s4);
+  margin-bottom: var(--s4);
+  align-items: start;
+}
+
+.radar-wrap {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s2);
+  overflow: hidden;
+}
+.radar-wrap svg { width: 100%; height: auto; display: block; }
+.radar-scale-note {
+  font-size: 11px;
+  color: var(--muted-2);
+  text-align: center;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.dim-bars { display: flex; flex-direction: column; gap: var(--s1); }
+.dim-row__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  margin-bottom: 6px;
+  gap: 10px;
+}
+.dim-row__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 500;
+  text-transform: capitalize;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.dim-row__label::before {
+  content: "";
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  background: var(--dim-color, var(--muted));
+  flex-shrink: 0;
+}
+.dim-row__value {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.dim-row__bar {
+  position: relative;
+  height: 6px;
+  background: var(--line);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.dim-row__fill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--dim-color, var(--muted));
+  border-radius: 100px;
+  transition: width 900ms var(--ease);
+  width: 0%;
+}
+
+.driver-callout {
+  margin-top: var(--s2);
+  padding: var(--s2);
+  background: var(--amber-bg);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.driver-callout strong { color: var(--amber); text-transform: capitalize; }
+
+.whatyoucando {
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s3);
+  margin: var(--s4) 0;
+}
+.whatyoucando__head {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: var(--s0);
+}
+.whatyoucando__sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: var(--s2);
+  max-width: 640px;
+  line-height: 1.55;
+}
+.whatyoucando__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s1);
+}
+.whatyoucando__item {
+  padding: var(--s1) var(--s2);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.whatyoucando__item strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.confidence-note {
+  background: var(--cream);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  padding: var(--s1) var(--s2);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: var(--s3);
+}
+.confidence-note strong { color: var(--ink); font-weight: 500; }
+
+.result__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  align-items: center;
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+/* ============ PROJECTS ============ */
+.rhs-head {
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s3);
+}
+.rhs-head__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: var(--s1);
+  font-weight: 600;
+}
+.rhs-head__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(30px, 4.6vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: var(--s1);
+}
+.rhs-head__title em { color: var(--green); font-style: italic; font-weight: 500; }
+.rhs-head__sub {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 680px;
+  line-height: 1.6;
+}
+
+.disclaimer {
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: var(--s3);
+  line-height: 1.6;
+}
+.disclaimer strong { color: var(--ink); font-weight: 500; }
+
+.pledge-summary {
+  background: var(--green-bg);
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  padding: var(--s3);
+  margin-bottom: var(--s3);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--s2);
+  align-items: center;
+}
+.pledge-summary__label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.pledge-summary__amount {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1;
+  color: var(--green-deep);
+  letter-spacing: -0.02em;
+}
+.pledge-summary__amount small {
+  font-size: 16px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.pledge-summary__explain {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.pledge-summary__explain strong { color: var(--green-deep); }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--s2);
+}
+
+.project-card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 250ms var(--ease), box-shadow 250ms var(--ease);
+  position: relative;
+}
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+.project-card.best-fit {
+  border: 2px solid var(--green);
+}
+
+.project-card__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--cream-2);
+}
+.project-card__image img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+.project-card:hover .project-card__image img { transform: scale(1.04); }
+.project-card__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45) 100%);
+}
+.project-card__fit-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--green);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+.project-card__biome-overlay {
+  position: absolute;
+  bottom: 12px; left: 14px;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  z-index: 2;
+}
+
+.project-card__body {
+  padding: var(--s2);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-card__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.project-card__location {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: var(--s1);
+  font-weight: 500;
+}
+.project-card__hook {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-2);
+  line-height: 1.4;
+  margin-bottom: var(--s1);
+  padding-left: 12px;
+  border-left: 2px solid var(--green);
+}
+.project-card__character {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  margin-bottom: var(--s1);
+}
+.project-card__character strong { color: var(--ink); font-weight: 500; }
+.project-card__stake {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: var(--s2);
+  padding: 8px 12px;
+  background: var(--cream-2);
+  border-radius: var(--radius-sm);
+  font-style: italic;
+}
+
+.project-card__fund-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--s1) 0;
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+  gap: var(--s0);
+}
+.project-card__fund-left { min-width: 0; flex: 1; }
+.project-card__fund-label {
+  font-size: 10px;
+  color: var(--muted-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+.project-card__fund-acres {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--green-deep);
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.project-card__fund-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+.project-card__btn {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  background: var(--green);
+  color: white;
+  border: 1.5px solid var(--green);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms var(--ease);
+  font-family: var(--font-ui);
+}
+.project-card__btn:hover { background: var(--green-deep); border-color: var(--green-deep); }
+
+.project-note {
+  margin-top: var(--s3);
+  padding: var(--s2);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.project-note strong { color: var(--ink); font-weight: 500; }
+
+/* ============ PLEDGE ============ */
+.pledge { padding-top: var(--s3); max-width: 560px; }
+.pledge h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(30px, 4.8vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--s1);
+}
+.pledge__project {
+  padding: var(--s2);
+  background: var(--green-bg);
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  margin: var(--s2) 0 var(--s3) 0;
+  font-size: 14px;
+}
+.pledge__project strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 4px;
+}
+.pledge__project-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+.field { margin-bottom: var(--s2); }
+.field label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+.field input[type="email"],
+.field input[type="text"] {
+  width: 100%;
+  padding: 14px 18px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 200ms ease;
+}
+.field input:focus { outline: none; border-color: var(--amber); }
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: var(--s3);
+  padding: var(--s1);
+  background: var(--cream-2);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+  cursor: pointer;
+}
+.checkbox-row input[type="checkbox"] {
+  margin-top: 2px;
+  accent-color: var(--amber);
+  width: 16px; height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* ============ THANK YOU ============ */
+.thankyou { padding-top: var(--s4); text-align: left; max-width: 640px; }
+.thankyou h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(34px, 5.5vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--s2);
+}
+.thankyou p {
+  color: var(--ink-2);
+  font-size: 16px;
+  margin-bottom: var(--s2);
+  line-height: 1.65;
+}
+.thankyou p strong { color: var(--amber); font-weight: 500; }
+.thankyou__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+/* ============ METHODOLOGY ============ */
+.methodology-screen { padding-top: var(--s2); }
+
+.methodology-screen__head {
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s4);
+}
+.methodology-screen__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: var(--s1);
+  font-weight: 600;
+}
+.methodology-screen__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(32px, 4.8vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: var(--s1);
+}
+.methodology-screen__sub {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 680px;
+  line-height: 1.6;
+}
+
+.method-body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--s4);
+  align-items: start;
+}
+
+.method-toc {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--s2));
+  padding: var(--s1);
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 12px;
+}
+.method-toc__title {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: var(--s0);
+  padding: 4px 8px;
+  font-weight: 600;
+}
+.method-toc a {
+  display: block;
+  padding: 6px 8px;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-radius: 4px;
+  line-height: 1.35;
+  transition: background 200ms ease;
+}
+.method-toc a:hover { background: var(--cream-3); color: var(--ink); }
+
+.method-section {
+  margin-bottom: var(--s4);
+  scroll-margin-top: calc(var(--nav-h) + var(--s2));
+}
+.method-section h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 26px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: var(--s1);
+  padding-bottom: var(--s0);
+  border-bottom: 1px solid var(--line);
+}
+.method-section h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--ink);
+  margin-top: var(--s2);
+  margin-bottom: var(--s0);
+}
+.method-section p {
+  font-size: 14.5px;
+  color: var(--ink-2);
+  line-height: 1.7;
+  margin-bottom: var(--s1);
+}
+.method-section p sup {
+  font-size: 11px;
+  color: var(--amber);
+  font-weight: 600;
+  margin-left: 2px;
+}
+.method-section ul, .method-section ol {
+  padding-left: var(--s2);
+  margin-bottom: var(--s1);
+  font-size: 14.5px;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+.method-section li { margin-bottom: 6px; }
+.method-section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--s1) 0;
+  font-size: 13px;
+}
+.method-section th {
+  text-align: left;
+  padding: 8px 10px;
+  background: var(--cream-2);
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 2px solid var(--line);
+  letter-spacing: 0.02em;
+}
+.method-section td {
+  padding: 8px 10px;
+  border-bottom: 1px dashed var(--line);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.citation-list { list-style: none; padding-left: 0; }
+.citation-list li {
+  padding: var(--s1) 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+.citation-list li:last-child { border-bottom: none; }
+.citation-num {
+  display: inline-block;
+  width: 24px;
+  color: var(--amber);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.citation-list a {
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--teal-soft);
+  word-break: break-word;
+}
+.citation-list a:hover { color: var(--amber); border-color: var(--amber); }
+.conf-high { color: #3A7D3A; font-weight: 600; font-size: 10px; text-transform: uppercase; }
+.conf-med  { color: #A87413; font-weight: 600; font-size: 10px; text-transform: uppercase; }
+.conf-low  { color: #A13A2F; font-weight: 600; font-size: 10px; text-transform: uppercase; }
+
+/* ============ FOOTER ============ */
+.footer {
+  margin-top: auto;
+  padding: var(--s3) var(--s2);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  font-size: 12px;
+  color: var(--muted-2);
+  letter-spacing: 0.02em;
+}
+.footer__left { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }
+.footer__link-btn {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--muted-2);
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+.footer__link-btn:hover { color: var(--ink); }
+.footer__brand {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* ============ SHARE CARD ============ */
+.share-card {
+  position: absolute;
+  left: -20000px; top: 0;
+  width: 1200px; height: 630px;
+  font-family: var(--font-ui);
+  color: white;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #1A1A1A;
+}
+.share-card__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.share-card__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, rgba(15, 20, 18, 0.82) 0%, rgba(15, 20, 18, 0.72) 50%, rgba(15, 20, 18, 0.55) 100%);
+}
+.share-card__content {
+  position: relative;
+  z-index: 2;
+  padding: 70px 80px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.share-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  font-weight: 500;
+}
+.share-card__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: white;
+}
+.share-card__brand::before {
+  content: "";
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--amber);
+  display: inline-block;
+}
+.share-card__brand em { font-style: italic; color: var(--amber-soft); margin: 0 2px; }
+
+.share-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.share-card__hook {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 54px;
+  line-height: 1.08;
+  color: white;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+  max-width: 940px;
+}
+.share-card__hook em { color: var(--amber-soft); font-style: italic; }
+.share-card__number-line {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 180px;
+  line-height: 0.85;
+  color: var(--amber-soft);
+  letter-spacing: -0.045em;
+  margin: 10px 0 20px 0;
+}
+.share-card__sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 22px;
+  color: rgba(255,255,255,0.78);
+  max-width: 780px;
+  line-height: 1.35;
+}
+
+.share-card__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+.share-card__foot-cta { font-weight: 500; color: white; }
+
+/* ============ MOBILE ============ */
+@media (max-width: 960px) {
+  .hero__grid { grid-template-columns: 1fr; gap: var(--s4); }
+  .hero__image { aspect-ratio: 16 / 10; max-height: 400px; }
+  .quiz__layout { grid-template-columns: 1fr; }
+  .live-counter { position: static; margin-bottom: var(--s3); }
+  .method-body { grid-template-columns: 1fr; }
+  .method-toc { position: static; }
+  .result__topline { grid-template-columns: 1fr; gap: var(--s2); }
+  .pledge-summary { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  :root { --s4: 32px; --s5: 48px; --s6: 64px; --nav-h: 56px; }
+  .wrap { padding: var(--s3) var(--s2); }
+  .topnav__brand { font-size: 17px; }
+  .topnav__link { font-size: 13px; padding: 6px 10px; }
+  .topnav__cta { padding: 7px 14px; font-size: 13px; }
+  .hero { padding: var(--s4) 0; }
+  .breakdown { grid-template-columns: 1fr; gap: var(--s2); }
+  .result__cta-row { flex-direction: column; align-items: stretch; }
+  .result__cta-row .btn { justify-content: center; }
+  .project-grid { grid-template-columns: 1fr; }
+  .hero__meta { gap: var(--s1) var(--s2); }
+  .footer { flex-direction: column; gap: var(--s1); text-align: center; }
+  .live-counter__value { font-size: 44px; }
+  .project-card__fund-row { flex-wrap: wrap; }
+}
+
+.noscript-note {
+  padding: var(--s3);
+  background: #FFF3E0;
+  border: 1px solid var(--amber);
+  border-radius: var(--radius);
+  margin: var(--s4) auto;
+  max-width: 500px;
+  text-align: center;
+  color: var(--ink);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============== TOP NAV ============== -->
+<nav class="topnav">
+<div class="topnav__inner">
+<button class="topnav__brand" onclick="goHome()">
+<span class="topnav__brand-mark"></span>
+Acre <em>by</em> Acre
+</button>
+<div class="topnav__links">
+<button class="topnav__link" onclick="showMethodology()">Methodology</button>
+<button class="topnav__link" onclick="goHome()">Home</button>
+<button class="topnav__cta" onclick="startQuiz()">Begin</button>
+</div>
+</div>
+</nav>
+
+<div class="app">
+
+<!-- ============== HERO ============== -->
+<section class="screen active" id="screen-hero">
+<div class="hero">
+<div class="hero__grid">
+<div class="hero__text">
+<span class="hero__eyebrow">Measure · Meet · Restore</span>
+<h1 class="hero__title">Every lifestyle runs on acres we will <em>never walk on.</em></h1>
+<p class="hero__sub">In two minutes, meet yours — and decide where to help the people already looking after them.</p>
+<div class="hero__actions">
+<button class="btn btn--amber" onclick="startQuiz()">Measure my footprint <span aria-hidden="true">→</span></button>
+<button class="btn btn--ghost" onclick="showMethodology()">How it works</button>
+</div>
+<div class="hero__meta">
+<span><strong>11 questions</strong> · ~2 minutes</span>
+<span><strong>India-specific</strong> data</span>
+<span>Six real restoration projects</span>
+</div>
+</div>
+<div class="hero__image">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Mystic_Layers_of_Agumbe.jpg/1920px-Mystic_Layers_of_Agumbe.jpg" alt="Layered misty ridges of the Western Ghats rainforest at Agumbe, Karnataka" loading="eager" />
+<div class="hero__image-caption">Agumbe, Western Ghats · one of eight biodiversity hotspots your life leans on</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============== QUIZ ============== -->
+<section class="screen" id="screen-quiz">
+<div class="wrap quiz">
+
+<div class="progress-wrap">
+<div class="progress">
+<span id="progress-label">Question 1 of 11</span>
+<span id="progress-pct">9%</span>
+</div>
+<div class="progress__track"><div class="progress__fill" id="progress-fill"></div></div>
+</div>
+
+<div class="quiz__layout">
+
+<div id="question-container"></div>
+
+<aside class="live-counter" id="live-counter">
+<div class="live-counter__label">Your current reading</div>
+<div class="live-counter__value"><span id="counter-value">0.0</span></div>
+<div class="live-counter__unit"><strong>acres</strong> of pristine ecosystem per year</div>
+</aside>
+
+</div>
+
+<div class="quiz__nav">
+<button class="link-btn" id="btn-back" onclick="goBack()">← Back</button>
+</div>
+
+</div>
+</section>
+
+<!-- ============== INTERSTITIAL ============== -->
+<section class="screen" id="screen-interstitial">
+<div class="wrap interstitial">
+<div class="interstitial__quote" id="interstitial-quote"></div>
+<button class="interstitial__cta" onclick="continueFromInterstitial()">Continue →</button>
+</div>
+</section>
+
+<!-- ============== REVEAL ============== -->
+<section class="screen" id="screen-reveal">
+<div class="wrap reveal">
+<div class="reveal__pre">Your annual nature footprint</div>
+<div class="reveal__big"><span id="reveal-num">0.0</span></div>
+<div class="reveal__unit">acres of pristine ecosystem per year</div>
+<div class="reveal__analogy" id="reveal-analogy"></div>
+<div class="reveal__continue">
+<button class="btn btn--ghost" onclick="showResult()">See the full picture <span aria-hidden="true">→</span></button>
+</div>
+</div>
+</section>
+
+<!-- ============== RESULT ============== -->
+<section class="screen" id="screen-result">
+<div class="wrap wrap--wide result">
+
+<div class="result__topline">
+<div>
+<div class="result__eyebrow">Your annual nature footprint</div>
+<h2 class="result__big">
+<span class="result__big-num"><span id="result-acres">0.0</span></span>
+<span class="result__big-num-label">acres</span>
+<span class="result__big-unit">of pristine, fully-restored ecosystem per year</span>
+</h2>
+<div class="result__analogy" id="result-analogy">—</div>
+</div>
+
+<div class="result__stats">
+<div class="result__stats-row">
+<span class="result__stats-label">Ecosystem services equivalent</span>
+<span class="result__stats-val" id="result-rupees">—</span>
+</div>
+<div class="result__stats-row">
+<span class="result__stats-label">Income band</span>
+<span class="result__stats-val" id="result-band">—</span>
+</div>
+<div class="result__stats-row">
+<span class="result__stats-label">City tier</span>
+<span class="result__stats-val" id="result-tier">—</span>
+</div>
+<div class="result__stats-row">
+<span class="result__stats-label">Confidence</span>
+<span class="result__stats-val">± 25%</span>
+</div>
+</div>
+</div>
+
+<h3 class="section-head">Where it comes from</h3>
+<p class="section-sub">Your footprint across the six ecosystem service dimensions. Each dimension shown as a percentage of a typical household in your income band — so you can see where your lifestyle runs lighter or heavier than your peers.</p>
+
+<div class="breakdown">
+<div>
+<div class="radar-wrap">
+<svg id="radar-svg" viewBox="-60 -10 520 440" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+<div class="radar-scale-note">Outer ring = 200% of your income band's median · Inner ring = 50%</div>
+</div>
+<div>
+<div class="dim-bars" id="dim-bars"></div>
+<div class="driver-callout" id="driver-callout"></div>
+</div>
+</div>
+
+<div class="whatyoucando">
+<div class="whatyoucando__head">Before funding restoration — these levers are yours</div>
+<p class="whatyoucando__sub">Restoration alone is not the whole story. The biggest impact comes from reducing your footprint first. Here are the four levers most worth pulling for a profile like yours.</p>
+<div class="whatyoucando__grid" id="wycd-grid"></div>
+</div>
+
+<div class="confidence-note">
+<strong>On the number:</strong> This is a calibrated estimate, not a measurement. The underlying quintile averages are rigorous at the population level; at the individual level, within-quintile variance is substantial, which is why the ±25% band. Full methodology and sources are linked in the top navigation.
+</div>
+
+<div class="result__cta-row">
+<button class="btn btn--green" onclick="showProjects()">Meet the projects <span aria-hidden="true">→</span></button>
+<button class="btn btn--ghost" onclick="generateShareCard()">Download share card</button>
+<button class="link-btn" onclick="restartQuiz()">Start over</button>
+</div>
+
+</div>
+</section>
+
+<!-- ============== PROJECTS ============== -->
+<section class="screen" id="screen-projects">
+<div class="wrap wrap--wide">
+
+<div class="rhs-head">
+<div class="rhs-head__eyebrow">Restore · Balance · Steward</div>
+<h2 class="rhs-head__title">Your footprint: <span id="rhs-acres">0</span> acres. <em>Here are the places that can hold it.</em></h2>
+<p class="rhs-head__sub" id="rhs-hint">Six real Indian geographies. Your annual pledge is the same across all of them — what changes is how many acres it buys in each biome, depending on how much it costs to steward that specific ecosystem.</p>
+</div>
+
+<div class="pledge-summary">
+<div>
+<div class="pledge-summary__label">Your annual pledge</div>
+<div class="pledge-summary__amount" id="pledge-summary-amount">—<small>/year</small></div>
+</div>
+<div class="pledge-summary__explain">
+Calculated as your <strong id="pledge-summary-acres">—</strong> canonical acres × ₹7,500/acre (the weighted average stewardship cost across the six projects below). This stays constant whichever project you choose — only the acres change.
+</div>
+</div>
+
+<div class="disclaimer">
+<strong>Illustrative projects.</strong> All six geographies are real and modelled on publicly documented work by Indian conservation organisations. Per-acre pricing is triangulated from published data. Final partner selection, per-acre pricing, and project availability will be determined in partnership with field organisations.
+</div>
+
+<div class="project-grid" id="project-grid"></div>
+
+<div class="project-note">
+<strong>Why the acres vary.</strong> Different ecosystems cost different amounts to steward. Stewardship costs range from ₹3,800 per acre per year (Aravalli dryland, assisted natural regeneration) to ₹11,300 per acre per year (mangrove, labour-intensive replanting). A fixed pledge amount therefore buys more acres of the cheaper ecosystems and fewer of the more expensive ones. The right project for you is the one whose ecosystem you most want to protect — not the one that buys the most or fewest acres.
+</div>
+
+<div class="result__cta-row" style="margin-top: var(--s3);">
+<button class="btn btn--ghost" onclick="showScreen('screen-result')">← Back to my result</button>
+<button class="link-btn" onclick="showMethodology()">How the math works</button>
+</div>
+
+</div>
+</section>
+
+<!-- ============== PLEDGE ============== -->
+<section class="screen" id="screen-pledge">
+<div class="wrap pledge">
+<div class="result__eyebrow">Leave your email</div>
+<h2>Tell us you're in.</h2>
+
+<div class="pledge__project" id="pledge-project-box"></div>
+
+<form id="pledge-form" onsubmit="return submitPledge(event);">
+<div class="field">
+<label for="pledge-name">Your name (optional)</label>
+<input type="text" id="pledge-name" name="name" placeholder="How should we address you?" />
+</div>
+<div class="field">
+<label for="pledge-email">Email</label>
+<input type="email" id="pledge-email" name="email" required placeholder="you@example.com" />
+</div>
+<label class="checkbox-row">
+<input type="checkbox" id="pledge-consent" required />
+<span>I agree to be contacted about this pledge and follow-up restoration programmes. My email will not be shared or used for marketing.</span>
+</label>
+<div class="result__cta-row" style="margin-top: 0; padding-top: 0; border: none;">
+<button class="btn btn--amber" type="submit">Submit pledge</button>
+<button class="link-btn" type="button" onclick="showProjects()">← Back to projects</button>
+</div>
+</form>
+</div>
+</section>
+
+<!-- ============== THANK YOU ============== -->
+<section class="screen" id="screen-thankyou">
+<div class="wrap thankyou">
+<div class="result__eyebrow">Pledge received</div>
+<h2>Thank you. We'll be in touch when this project goes live.</h2>
+<p>Your intent has been logged. Usually you'll hear back within a few weeks with a clear path forward.</p>
+<p>In the meantime, <strong>share this with one friend this week</strong>. The conversation about personal accountability in conservation only works when more people see their own number.</p>
+<div class="thankyou__actions">
+<button class="btn btn--amber" onclick="generateShareCard()">Download my share card</button>
+<button class="btn btn--ghost" onclick="shareWhatsapp()">Share via WhatsApp</button>
+<button class="link-btn" onclick="restartQuiz()">Start over</button>
+</div>
+</div>
+</section>
+
+<!-- ============== METHODOLOGY ============== -->
+<section class="screen" id="screen-methodology">
+<div class="wrap wrap--wide methodology-screen">
+
+<div class="methodology-screen__head">
+<div class="methodology-screen__eyebrow">Acre by Acre · Methodology</div>
+<h2 class="methodology-screen__title">How every number in this tool is built.</h2>
+<p class="methodology-screen__sub">Every claim on this page is cross-referenced. Confidence is flagged honestly. The tool's output is a calibrated estimate — rigorous at the population level, directional at the individual level.</p>
+</div>
+
+<div class="method-body">
+
+<aside class="method-toc">
+<div class="method-toc__title">Contents</div>
+<a href="#m-overview">1. What this is</a>
+<a href="#m-formula">2. The formula</a>
+<a href="#m-baseline">3. Quintile baselines</a>
+<a href="#m-tier">4. City tier multiplier</a>
+<a href="#m-lifestyle">5. Lifestyle deltas</a>
+<a href="#m-conversion">6. Rupees to acres</a>
+<a href="#m-projects">7. Project pricing</a>
+<a href="#m-pledge">8. The pledge model</a>
+<a href="#m-sources">9. Sources</a>
+<a href="#m-limits">10. Limits</a>
+</aside>
+
+<div>
+
+<div class="method-section" id="m-overview">
+<h3>1. What this is</h3>
+<p>Acre by Acre takes a person's income, city, and nine lifestyle answers, and returns a single number: acres of pristine Indian ecosystem their lifestyle depends on each year. It then routes them to six real restoration projects they can fund to balance that footprint.</p>
+<p>The underlying methodology is CIESC — Consumption-Induced Ecosystem Services Consumption — adapted from a company-level framework to work at the individual level. The output is a calibrated estimate, not a measurement. At the population level the framework is rigorous. At the individual level there is substantial within-quintile variance. A ±25% confidence band reflects that, and the number should not be read as precise.</p>
+</div>
+
+<div class="method-section" id="m-formula">
+<h3>2. The calculation</h3>
+<p>For each of the six ecosystem service dimensions — Emissions, Water, Land, Pollution, Energy, and Biodiversity — the tool computes a per-capita rupee value based on income band, city tier, and lifestyle answers.</p>
+<p>Income sets the baseline; city tier adjusts it; lifestyle answers apply fractional multipliers per dimension; the accumulated lifestyle multiplier is clamped to a safe range to prevent absurd outputs at either extreme. The six dimension values are then summed to a total rupee figure, which is divided by a habitat-weighted ecosystem services value per hectare and converted to acres.</p>
+</div>
+
+<div class="method-section" id="m-baseline">
+<h3>3. Quintile baselines</h3>
+<p>Per-capita ₹/year values across the six dimensions, drawn from India-specific population data.<sup>1,2</sup></p>
+<table>
+<thead><tr><th>Quintile</th><th>Band</th><th>Emissions</th><th>Water</th><th>Land</th><th>Poll.</th><th>Energy</th><th>Biodiv.</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>Q1</td><td>&lt;₹3L</td><td>6,800</td><td>750</td><td>11,250</td><td>200</td><td>4,000</td><td>6,863</td><td>29,863</td></tr>
+<tr><td>Q2</td><td>₹3–6L</td><td>11,900</td><td>1,250</td><td>22,500</td><td>300</td><td>7,000</td><td>13,613</td><td>56,563</td></tr>
+<tr><td>Q3</td><td>₹6–12L</td><td>19,550</td><td>2,250</td><td>36,000</td><td>440</td><td>11,000</td><td>21,825</td><td>91,065</td></tr>
+<tr><td>Q4</td><td>₹12–25L</td><td>34,000</td><td>4,000</td><td>56,250</td><td>700</td><td>21,000</td><td>34,200</td><td>1,50,150</td></tr>
+<tr><td>Q5</td><td>&gt;₹25L</td><td>55,250</td><td>7,500</td><td>90,000</td><td>1,000</td><td>37,500</td><td>55,125</td><td>2,46,375</td></tr>
+</tbody>
+</table>
+<p>The Q5 tail is expanded into six sub-bands (₹25–40L, ₹40–60L, ₹60L–1Cr, ₹1–1.5Cr, ₹1.5–2Cr, over ₹2Cr) with sub-multipliers ranging from 1.0× to 1.85×. The tool concentrates resolution in the affluent tail, where conservation-funding decisions are realistically possible. Below ₹25L the bands are coarser.</p>
+</div>
+
+<div class="method-section" id="m-tier">
+<h3>4. City tier multiplier</h3>
+<p>A single multiplier is applied to five of the six dimensions (biodiversity is excluded because it tracks lifestyle-driven habitat conversion rather than location).</p>
+<table>
+<thead><tr><th>Tier</th><th>Examples</th><th>Multiplier</th><th>Rationale</th></tr></thead>
+<tbody>
+<tr><td>Tier-1 metro</td><td>BLR, MUM, DEL, HYD, MAA, KOL, PUN</td><td>1.15</td><td>Higher AC load, longer car commutes, denser embedded infrastructure</td></tr>
+<tr><td>Tier-2 city</td><td>Chandigarh, Jaipur, Ahmedabad, Kochi, Indore</td><td>1.00</td><td>National average reference</td></tr>
+<tr><td>Tier-3 / smaller town</td><td>—</td><td>0.92</td><td>Lower energy and transport intensity</td></tr>
+<tr><td>Rural / village</td><td>—</td><td>0.82</td><td>Minimal grid dependence, biomass energy, short supply chains</td></tr>
+</tbody>
+</table>
+<p>The Tier-1 / Tier-2 gap of ~15% is consistent with IEA India Energy Outlook 2021 household energy decomposition.<sup>4</sup></p>
+</div>
+
+<div class="method-section" id="m-lifestyle">
+<h3>5. Lifestyle deltas</h3>
+<p>Nine questions apply fractional per-dimension deltas that accumulate additively before being clamped. Each lever:</p>
+<ul>
+<li><strong>Flights</strong> — the single biggest climate lever for affluent Indian lifestyles. International flights can push emissions up by as much as +0.80 to reflect the real climate cost of frequent long-haul travel.</li>
+<li><strong>Diet</strong> — affects land, water, and biodiversity only, not emissions. Important but not dominant at the affluent end; flights, housing, and air conditioning typically outweigh it.</li>
+<li><strong>Housing and air conditioning</strong> — the dominant domestic energy and land levers.</li>
+<li><strong>Household cars</strong> — the question asks about total household vehicles, because many urban households own multiple cars.</li>
+<li><strong>Consumption habits</strong> — captures the upstream habitat and waste impact of imported goods and high-turnover purchasing.</li>
+</ul>
+</div>
+
+<div class="method-section" id="m-conversion">
+<h3>6. Rupees to acres</h3>
+<p>The tool uses <strong>₹1,50,000 per hectare</strong> as the conversion denominator. This is a habitat-weighted ecosystem services value for Indian landscapes, drawn from the TEEB India framework<sup>3</sup> and cross-referenced against ESVD biome valuations.<sup>8</sup></p>
+<p>The framing is individual-to-pristine-ecosystem: what area of fully-functioning, unconverted habitat would need to be held intact — or restored to that standard — to offset the ecosystem services consumed by this person's lifestyle in a year. Pristine acres require the full services value as the denominator, not a discounted one.</p>
+</div>
+
+<div class="method-section" id="m-projects">
+<h3>7. Project pricing</h3>
+<p>The six projects shown are real geographies modelled on publicly documented work by Indian conservation organisations. Per-acre stewardship costs are triangulated from published sources with honest confidence ratings.</p>
+<table>
+<thead><tr><th>Project</th><th>Stewardship ₹/ac/yr</th><th>ES value ₹/ac/yr</th><th>Ratio</th><th>Conf.</th></tr></thead>
+<tbody>
+<tr><td>Nilgiris Shola-Grassland</td><td>9,500</td><td>~55,000</td><td>0.17</td><td>Low–Med</td></tr>
+<tr><td>Western Ghats Rainforest Buffer</td><td>5,000</td><td>~70,000</td><td>0.07</td><td>High</td></tr>
+<tr><td>Pichavaram Mangroves</td><td>11,300</td><td>~2,20,000</td><td>0.05</td><td>Medium</td></tr>
+<tr><td>Banni Grasslands</td><td>8,000</td><td>~22,000</td><td>0.36</td><td>Medium</td></tr>
+<tr><td>Eastern Himalayan Corridor</td><td>7,500</td><td>~45,000</td><td>0.17</td><td>Low</td></tr>
+<tr><td>Aravalli Woodland</td><td>3,800</td><td>~18,000</td><td>0.21</td><td>Med–High</td></tr>
+</tbody>
+</table>
+<p>All six cost-to-value ratios are well under 1.0. Mangroves have the best ratio by an order of magnitude. Banni grasslands have the tightest margin, but remain legitimate conservation — arid grasslands are among India's least-funded biomes.</p>
+</div>
+
+<div class="method-section" id="m-pledge">
+<h3>8. The pledge model</h3>
+<p>The user's annual contribution is calculated as their canonical acres × ₹7,500/acre — the weighted average stewardship cost across the six projects. This produces one consistent pledge amount regardless of which project is chosen.</p>
+<p>What varies across projects is the number of acres that pledge buys in each biome — fewer acres of expensive-to-steward mangrove, more acres of cheaper-to-steward dryland. Same rupees, different outcomes. The user's choice becomes what ecosystem they care about, not how much they are willing to spend.</p>
+</div>
+
+<div class="method-section" id="m-sources">
+<h3>9. Sources</h3>
+<ol class="citation-list">
+
+<li><span class="citation-num">1.</span> <strong>Chancel, L. (2022).</strong> "Global carbon inequality over 1990–2019." <em>Nature Sustainability</em>, 5(11), 931–938. <a href="https://doi.org/10.1038/s41893-022-00955-z" target="_blank" rel="noopener">doi.org/10.1038/s41893-022-00955-z</a> · <span class="conf-med">MEDIUM</span></li>
+
+<li><span class="citation-num">2.</span> <strong>Chancel, Piketty, Saez &amp; Zucman (2022).</strong> <em>World Inequality Report 2022</em>. World Inequality Lab / Harvard University Press. ISBN 978-0-674-27356-6. <a href="https://wir2022.wid.world/" target="_blank" rel="noopener">wir2022.wid.world</a> · <span class="conf-high">HIGH</span></li>
+
+<li><span class="citation-num">3.</span> <strong>MoEFCC / GIZ (2014).</strong> <em>TEEB India Initiative — Interim Report</em>. <a href="https://indianwetlands.in/wp-content/uploads/library/TEEB-INDIA-INITIATIVE-Interim-Report.pdf" target="_blank" rel="noopener">TEEB India Interim Report (PDF)</a> · <span class="conf-med">MEDIUM</span></li>
+
+<li><span class="citation-num">4.</span> <strong>IEA (2021).</strong> <em>India Energy Outlook 2021</em>. International Energy Agency. <a href="https://www.iea.org/reports/india-energy-outlook-2021" target="_blank" rel="noopener">iea.org/reports/india-energy-outlook-2021</a> · <span class="conf-med">MEDIUM</span></li>
+
+<li><span class="citation-num">5.</span> <strong>Ricke, K., Drouet, L., Caldeira, K. &amp; Tavoni, M. (2018).</strong> "Country-level social cost of carbon." <em>Nature Climate Change</em>, 8, 895–900. <a href="https://doi.org/10.1038/s41558-018-0282-y" target="_blank" rel="noopener">doi.org/10.1038/s41558-018-0282-y</a> · <span class="conf-high">HIGH</span></li>
+
+<li><span class="citation-num">6.</span> <strong>Wiedmann, T., Lenzen, M., Keyßer, L. T. &amp; Steinberger, J. K. (2020).</strong> "Scientists' warning on affluence." <em>Nature Communications</em>, 11, 3107. <a href="https://doi.org/10.1038/s41467-020-16941-y" target="_blank" rel="noopener">doi.org/10.1038/s41467-020-16941-y</a> · <span class="conf-high">HIGH</span></li>
+
+<li><span class="citation-num">7.</span> <strong>Global Footprint Network (2024).</strong> <em>National Footprint and Biocapacity Accounts</em>. <a href="https://data.footprintnetwork.org/" target="_blank" rel="noopener">data.footprintnetwork.org</a> · <span class="conf-high">HIGH</span></li>
+
+<li><span class="citation-num">8.</span> <strong>de Groot, R., Brander, L. &amp; Solomonides, S. (2020).</strong> <em>Ecosystem Services Valuation Database (ESVD)</em>. <a href="https://www.esvd.info/" target="_blank" rel="noopener">esvd.info</a> · <a href="https://www.es-partnership.org/wp-content/uploads/2020/08/ESVD_Global-Update-FINAL-Report-June-2020.pdf" target="_blank" rel="noopener">2020 Update (PDF)</a> · <span class="conf-med">MEDIUM</span></li>
+
+<li><span class="citation-num">9.</span> <strong>AERF / Sahyadri Restoration Project.</strong> Society for Ecological Restoration Resource Center (March 2021). <a href="https://old.ser-rrc.org/project/forest-restoration-in-sahyadri-the-northern-western-ghats/" target="_blank" rel="noopener">ser-rrc.org</a> · <span class="conf-high">HIGH</span>. Primary source for Western Ghats stewardship figure (₹9,500/ha/yr, inflation-adjusted).</li>
+
+<li><span class="citation-num">10.</span> <strong>Press Information Bureau (2025).</strong> Aravalli Green Wall Project — ₹16,053 crore / 8.16 lakh ha. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2130371" target="_blank" rel="noopener">PIB Release 2130371</a> · <span class="conf-med">MEDIUM</span></li>
+
+<li><span class="citation-num">11.</span> <strong>Mongabay India (2022).</strong> "The reality of saving young mangroves in the Sundarbans." <a href="https://india.mongabay.com/2022/09/the-reality-of-saving-young-mangroves-in-the-sundarbans/" target="_blank" rel="noopener">Mongabay India</a> · <span class="conf-med">MEDIUM</span></li>
+
+<li><span class="citation-num">12.</span> <strong>Sahjeevan / RAMBLE (Banni Grassland).</strong> <a href="https://sahjeevan.org/biodiversity-restoration-conservation/" target="_blank" rel="noopener">sahjeevan.org</a> · TERI <a href="https://www.teriin.org/sites/default/files/2018-06/banni-grasslands.pdf" target="_blank" rel="noopener">Modeling the Economics of Grassland Degradation in Banni (2018)</a> · <span class="conf-med">MEDIUM</span></li>
+
+<li><span class="citation-num">13.</span> <strong>Raworth, K. (2017).</strong> <em>Doughnut Economics: Seven Ways to Think Like a 21st-Century Economist</em>. Random House Business / Chelsea Green Publishing. · <span class="conf-high">HIGH</span></li>
+
+<li><span class="citation-num">14.</span> <strong>Ministry of Jal Shakti / CPHEEO Manual on Water Supply and Treatment (3rd ed).</strong> Design norms: 135 LPCD for metros, 70 LPCD for small towns. · <span class="conf-high">HIGH</span></li>
+
+<li><span class="citation-num">15.</span> <strong>CPCB (2022).</strong> <em>Annual Report on Solid Waste Management 2021–22</em>. Central Pollution Control Board. <a href="https://cpcb.nic.in/uploads/MSW/MSW_AnnualReport_2021-22.pdf" target="_blank" rel="noopener">cpcb.nic.in</a> · <span class="conf-high">HIGH</span></li>
+
+</ol>
+</div>
+
+<div class="method-section" id="m-limits">
+<h3>10. Limits</h3>
+<p>These limits matter more than the number itself.</p>
+<p><strong>Individual-level blur.</strong> The underlying sources are population-level data. Within any quintile — especially Q5, which spans ₹25 lakh to over ₹2 crore — actual consumption varies enormously. The ±25% confidence band is conservative. Some individuals will fall well outside it.</p>
+<p><strong>Clamping is a guardrail, not a guarantee.</strong> The safe range prevents runaway outputs at the extremes. At the top end, it means a very frugal high-income respondent and a very extravagant one cannot be fully distinguished by this tool. Income dominates the result for very high and very low earners.</p>
+<p><strong>The reduce-first principle.</strong> Ecosystem service accounting at the organisational level pairs restoration with an operational harm-reduction step that precedes it. This tool honours that principle by showing "what you can do" levers before the project grid, but the underlying framing still allows users to skip the reduction step and jump straight to funding. That is a deliberate psychological concession for a short tool, not an ecological claim. Funding restoration does not neutralise a high-consumption lifestyle.</p>
+<p><strong>Not independently peer-reviewed.</strong> The methodology is consistent with published sources but has not been externally validated.</p>
+<p><strong>Project cards are illustrative.</strong> The geographies are real and pricing is triangulated from public data, but the specific projects shown are not live commitment instruments. Final partner selection, per-acre pricing, and availability will be determined in partnership with field organisations.</p>
+</div>
+
+</div>
+</div>
+
+<div class="result__cta-row">
+<button class="btn btn--amber" onclick="goHome()">← Back to the tool</button>
+<button class="link-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Top of methodology</button>
+</div>
+
+</div>
+</section>
+
+<!-- Hidden share-card template -->
+<div class="share-card" id="share-card" aria-hidden="true">
+<div class="share-card__bg" id="share-card-bg"></div>
+<div class="share-card__content">
+<div class="share-card__head">
+<div class="share-card__brand"><span style="color:white;">Acre <em>by</em> Acre</span></div>
+<span id="share-band-head">—</span>
+</div>
+<div class="share-card__body">
+<div class="share-card__hook" id="share-hook">—</div>
+<div class="share-card__number-line"><span id="share-number">0.0</span> <span style="font-size:40px;font-style:italic;font-weight:400;color:rgba(255,255,255,0.65);">acres</span></div>
+<div class="share-card__sub" id="share-sub">—</div>
+</div>
+<div class="share-card__foot">
+<div class="share-card__foot-cta">Calculate yours →</div>
+<div>Rainmatter Foundation</div>
+</div>
+</div>
+</div>
+
+<footer class="footer">
+<div class="footer__left">
+<button class="footer__link-btn" onclick="showMethodology()">Methodology</button>
+<span>India-specific · April 2026</span>
+</div>
+<div class="footer__brand">Rainmatter Foundation</div>
+</footer>
+
+</div>
+
+<noscript>
+<div class="noscript-note">
+This tool requires JavaScript to calculate your nature footprint. Please enable JavaScript or open this page in a modern browser.
+</div>
+</noscript>
+
+<script>
+/* ==================================================================
+   ACRE BY ACRE — v2.1
+   ================================================================== */
+
+const BASELINE = {
+  Q1: { emissions:  6800, water:  750, land:  11250, pollution: 200, energy:  4000, biodiv:  6863 },
+  Q2: { emissions: 11900, water: 1250, land:  22500, pollution: 300, energy:  7000, biodiv: 13613 },
+  Q3: { emissions: 19550, water: 2250, land:  36000, pollution: 440, energy: 11000, biodiv: 21825 },
+  Q4: { emissions: 34000, water: 4000, land:  56250, pollution: 700, energy: 21000, biodiv: 34200 },
+  Q5: { emissions: 55250, water: 7500, land:  90000, pollution: 1000, energy: 37500, biodiv: 55125 },
+};
+
+const TIER_MULT = { T1: 1.15, T2: 1.00, T3: 0.92, R: 0.82 };
+const CLAMP_LOW = 0.4;
+const CLAMP_HIGH = 2.3;
+
+const DIMENSIONS = [
+  { key: 'emissions', label: 'Emissions',    color: '#EA580C' },
+  { key: 'water',     label: 'Water',        color: '#2563EB' },
+  { key: 'land',      label: 'Land',         color: '#65A30D' },
+  { key: 'pollution', label: 'Pollution',    color: '#9333EA' },
+  { key: 'energy',    label: 'Energy',       color: '#DC2626' },
+  { key: 'biodiv',    label: 'Biodiversity', color: '#16A34A' },
+];
+
+const RS_PER_HA = 150000;
+const ACRES_PER_HA = 2.4711;
+const AVG_STEWARDSHIP = 7500;  // weighted average across projects (₹/acre/yr)
+
+const QUESTIONS = [
+  {
+    id: 'income',
+    num: 1,
+    title: 'What is your annual household income?',
+    sub: 'Income sets the per-capita baseline. This is pre-tax household income, including all earners.',
+    options: [
+      { label: 'Under ₹6 lakh',                 quintile: 'Q2', subMult: 0.85, bandLabel: '<₹6L' },
+      { label: '₹6 – 15 lakh',                  quintile: 'Q3', subMult: 1.00, bandLabel: '₹6–15L' },
+      { label: '₹15 – 25 lakh',                 quintile: 'Q4', subMult: 1.00, bandLabel: '₹15–25L' },
+      { label: '₹25 – 40 lakh',                 quintile: 'Q5', subMult: 1.00, bandLabel: '₹25–40L' },
+      { label: '₹40 – 60 lakh',                 quintile: 'Q5', subMult: 1.10, bandLabel: '₹40–60L' },
+      { label: '₹60 lakh – ₹1 crore',           quintile: 'Q5', subMult: 1.22, bandLabel: '₹60L–1Cr' },
+      { label: '₹1 – 1.5 crore',                quintile: 'Q5', subMult: 1.40, bandLabel: '₹1–1.5Cr' },
+      { label: '₹1.5 – 2 crore',                quintile: 'Q5', subMult: 1.60, bandLabel: '₹1.5–2Cr' },
+      { label: 'Over ₹2 crore',                 quintile: 'Q5', subMult: 1.85, bandLabel: '>₹2Cr' },
+    ],
+  },
+  {
+    id: 'city',
+    num: 2,
+    title: 'Where do you live?',
+    sub: 'City tier adjusts housing, transport, and energy baselines.',
+    options: [
+      { label: 'Tier-1 metro  ·  BLR · MUM · DEL · HYD · MAA · KOL · PUN', tier: 'T1', tierLabel: 'Tier-1 metro' },
+      { label: 'Tier-2 city  ·  Chandigarh, Jaipur, Ahmedabad, Kochi, Indore…', tier: 'T2', tierLabel: 'Tier-2 city' },
+      { label: 'Tier-3 / smaller town', tier: 'T3', tierLabel: 'Tier-3 town' },
+      { label: 'Rural / village', tier: 'R', tierLabel: 'Rural' },
+    ],
+  },
+  {
+    id: 'home',
+    num: 3,
+    title: 'What kind of home do you live in?',
+    sub: 'Size and type drive land and energy use.',
+    options: [
+      { label: 'Shared flat / PG',                                     deltas: { land: -0.25, energy: -0.15 } },
+      { label: 'Small apartment (under 800 sqft)',                     deltas: { land: -0.15, energy: -0.10 } },
+      { label: 'Medium apartment (800–1500 sqft)',                     deltas: {} },
+      { label: 'Large apartment or row house (over 1500 sqft)',        deltas: { land:  0.15, energy:  0.10 } },
+      { label: 'Independent villa or bungalow',                        deltas: { land:  0.32, energy:  0.22 } },
+    ],
+  },
+  {
+    id: 'ac',
+    num: 4,
+    title: 'How much air conditioning do you run?',
+    options: [
+      { label: 'No AC at home',                                        deltas: { energy: -0.15, emissions: -0.10 } },
+      { label: '1 AC, a few hours a day',                              deltas: {} },
+      { label: '2 or more ACs, most of the day',                       deltas: { energy:  0.20, emissions:  0.15 } },
+      { label: 'Central AC across the whole house',                    deltas: { energy:  0.30, emissions:  0.25 } },
+    ],
+  },
+  {
+    id: 'commute',
+    num: 5,
+    title: 'How do you get around on a normal day?',
+    options: [
+      { label: 'Walk, cycle, or work from home',                       deltas: { emissions: -0.15, energy: -0.15, pollution: -0.10 } },
+      { label: 'Public transport (bus, metro, train)',                 deltas: { emissions: -0.10, energy: -0.10 } },
+      { label: 'Two-wheeler',                                          deltas: {} },
+      { label: 'Personal car, daily driver',                           deltas: { emissions:  0.15, energy:  0.15, pollution:  0.10 } },
+      { label: 'Chauffeur-driven / ride-hail multiple times a day',    deltas: { emissions:  0.25, energy:  0.25 } },
+    ],
+  },
+  {
+    id: 'cars',
+    num: 6,
+    title: 'How many cars are in your household?',
+    sub: 'Many households own more than one. Pick the option that matches the heaviest vehicle you own.',
+    options: [
+      { label: 'No cars at home',                                      deltas: { emissions: -0.12, energy: -0.12 } },
+      { label: '1 car — EV (any size)',                                deltas: { emissions: -0.15, energy: -0.05 } },
+      { label: '1 car — small hatchback (ICE)',                        deltas: {} },
+      { label: '1 car — sedan / compact SUV (ICE)',                    deltas: { emissions:  0.10, energy:  0.10 } },
+      { label: '1 car — large SUV / premium (ICE)',                    deltas: { emissions:  0.25, energy:  0.22 } },
+      { label: '2 cars — mixed, at least one large ICE',               deltas: { emissions:  0.35, energy:  0.32 } },
+      { label: '3 or more cars',                                       deltas: { emissions:  0.48, energy:  0.42 } },
+    ],
+  },
+  {
+    id: 'diet',
+    num: 7,
+    title: 'How would you describe your diet?',
+    sub: 'Diet affects land, water, and biodiversity. Pick the option closest to your day-to-day.',
+    options: [
+      { label: 'Strict vegan',                                         deltas: { land: -0.30, water: -0.20, biodiv: -0.30 } },
+      { label: 'Plant-based + occasional dairy',                       deltas: { land: -0.20, water: -0.12, biodiv: -0.20 } },
+      { label: 'Indian vegetarian (dairy + eggs)',                     deltas: { land: -0.12, water: -0.06, biodiv: -0.12 } },
+      { label: 'Pescatarian (fish, no meat)',                          deltas: { land: -0.05, water:  0.00, biodiv: -0.05 } },
+      { label: 'Flexitarian (meat 1–2× a week)',                       deltas: {} },
+      { label: 'Regular meat (chicken daily, red meat weekly)',        deltas: { land:  0.15, water:  0.12, biodiv:  0.18 } },
+      { label: 'Heavy meat (red meat several times a week)',           deltas: { land:  0.25, water:  0.20, biodiv:  0.28 } },
+      { label: 'Daily red meat / beef-heavy',                          deltas: { land:  0.38, water:  0.30, biodiv:  0.45 } },
+    ],
+  },
+  {
+    id: 'domflights',
+    num: 8,
+    title: 'How many domestic flights do you take in a year?',
+    sub: "Count one-way flights. A round trip is 2. If you're unsure, estimate.",
+    options: [
+      { label: 'None',                         deltas: { emissions: -0.15, energy: -0.15 } },
+      { label: '1 to 3',                       deltas: {} },
+      { label: '4 to 6',                       deltas: { emissions:  0.20, energy:  0.12 } },
+      { label: '7 to 12',                      deltas: { emissions:  0.35, energy:  0.20 } },
+      { label: '13 or more',                   deltas: { emissions:  0.50, energy:  0.30 } },
+    ],
+    custom: { label: 'Or enter exact number:', unit: 'one-way flights', base: 'emissions', mult: 0.04, maxDelta: 0.60, secondary: { dim: 'energy', mult: 0.022, maxDelta: 0.35 } },
+  },
+  {
+    id: 'intlflights',
+    num: 9,
+    title: 'How many international flights do you take in a year?',
+    sub: "Long-haul international flights are the single biggest climate lever for affluent lifestyles. Count one-way flights.",
+    options: [
+      { label: 'None',                         deltas: { emissions: -0.15, energy: -0.15 } },
+      { label: '1',                            deltas: {} },
+      { label: '2 to 3',                       deltas: { emissions:  0.30, energy:  0.18 } },
+      { label: '4 to 6',                       deltas: { emissions:  0.55, energy:  0.28 } },
+      { label: '7 or more',                    deltas: { emissions:  0.80, energy:  0.35 } },
+    ],
+    custom: { label: 'Or enter exact number:', unit: 'one-way flights', base: 'emissions', mult: 0.09, maxDelta: 1.00, secondary: { dim: 'energy', mult: 0.04, maxDelta: 0.45 } },
+  },
+  {
+    id: 'consumption',
+    num: 10,
+    title: 'What are your consumption habits?',
+    sub: 'Clothes, electronics, imported goods. Pick the option closest to you.',
+    options: [
+      { label: 'Minimalist — I buy rarely and repair often',            deltas: { biodiv: -0.15, pollution: -0.15, energy: -0.05 } },
+      { label: 'Moderate — new phone every 3+ years, wardrobe lasts',   deltas: {} },
+      { label: 'Frequent online shopping, new phone every 1–2 years',   deltas: { biodiv:  0.20, pollution:  0.15, energy:  0.10 } },
+      { label: 'Luxury brands, imported goods, frequent upgrades',      deltas: { biodiv:  0.35, pollution:  0.25, energy:  0.15 } },
+    ],
+  },
+  {
+    id: 'water',
+    num: 11,
+    title: 'What are your water habits?',
+    options: [
+      { label: 'Bucket baths, rainwater harvesting, no pool or garden',  deltas: { water: -0.25, pollution: -0.10 } },
+      { label: 'Average shower + some garden',                           deltas: {} },
+      { label: 'Long showers / large garden / pool / bottled water daily', deltas: { water:  0.35, pollution:  0.15 } },
+    ],
+  },
+];
+
+// Interstitials — shown BEFORE the question at the given index
+const INTERSTITIALS = {
+  5: "Good. Your <em>home and AC alone</em> already draw ecosystem services equal to a small grassland. Let's see what the way you get around does.",
+  8: "Your <em>home life</em> is mapped. Now for the two levers that matter most at the affluent end — <em>flights and food</em>.",
+};
+
+/* ---------- PROJECTS ---------- */
+
+const PROJECTS = [
+  {
+    id: 'p_nilgiris',
+    biome: 'Shola-grassland',
+    title: 'Nilgiris Shola-Grassland Restoration',
+    location: 'Upper Bhavani · Mukurthi plateau · Tamil Nadu',
+    hook: "Sholas are 40-million-year-old forest islands. Each one is dying a little every fire season.",
+    character: "Modelled on <strong>ATREE and Keystone Foundation</strong> programmes in the Nilgiris — decades of fire-line maintenance and native nursery work alongside Toda and Kurumba communities.",
+    stake: "These headwaters feed three South Indian rivers. Lose them and the water balance of the southern peninsula shifts.",
+    stewardshipPerAcre: 9500,
+    esValuePerAcre: 55000,
+    maxAcres: 180,
+    fitsKeys: ['biodiv', 'water', 'land'],
+    photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Eravikulam_National_Park_%2849444006652%29.jpg/1920px-Eravikulam_National_Park_%2849444006652%29.jpg',
+    photoAlt: 'Rolling grass-covered shola-grassland mosaic in Eravikulam National Park with layered Western Ghats peaks',
+  },
+  {
+    id: 'p_wghats',
+    biome: 'Tropical rainforest',
+    title: 'Western Ghats Rainforest Buffer',
+    location: 'Agumbe · Brahmagiri · Coorg edges · Karnataka',
+    hook: "The Ghats are older than the Himalayas. The coffee in your cup probably comes from their buffer zones.",
+    character: "Modelled on <strong>AERF's Sahyadri programme</strong> — the only Indian restoration project with a publicly documented ₹/ha figure — where small estate owners replant native understorey alongside coffee and cardamom.",
+    stake: "The last 2,500 lion-tailed macaques live in forest that's now eight disconnected islands. Each buffer is one of the bridges.",
+    stewardshipPerAcre: 5000,
+    esValuePerAcre: 70000,
+    maxAcres: 140,
+    fitsKeys: ['biodiv', 'emissions', 'land'],
+    photoUrl: 'https://images.pexels.com/photos/27413057/pexels-photo-27413057.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    photoAlt: 'Dense misty evergreen Western Ghats rainforest interior — dripping green canopy and fog',
+  },
+  {
+    id: 'p_pichavaram',
+    biome: 'Mangrove',
+    title: 'Pichavaram Mangrove Revival',
+    location: 'Coromandel Coast · Tamil Nadu',
+    hook: "One acre of mangrove sequesters carbon four times faster than an acre of rainforest.",
+    character: "Modelled on <strong>MSSRF's mangrove restoration work</strong> in Pichavaram and Muthupet, where fisher self-help groups have been replanting creek mouths since the 2004 tsunami. The villages behind the mangroves survived; the ones without them didn't.",
+    stake: "40+ coastal villages. Two metres of sea-level rise projected this century. Mangroves are the cheapest cyclone wall we have.",
+    stewardshipPerAcre: 11300,
+    esValuePerAcre: 220000,
+    maxAcres: 90,
+    fitsKeys: ['emissions', 'water', 'pollution'],
+    photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Inside_Pichavaram_Mangrove_Forest_-_cropped.jpg/1920px-Inside_Pichavaram_Mangrove_Forest_-_cropped.jpg',
+    photoAlt: 'Tangled mangrove root systems arching over a tidal channel inside Pichavaram Mangrove Forest',
+  },
+  {
+    id: 'p_banni',
+    biome: 'Arid grassland',
+    title: 'Banni Grassland Stewardship',
+    location: 'Kutch · Gujarat',
+    hook: "Banni is the largest intact grassland left in India. It's also where desertification becomes visible from space.",
+    character: "Modelled on <strong>Sahjeevan and RAMBLE's Community Forest Management model</strong> — Maldhari herders in 26 villages who graze the plains as their ancestors did 500 years ago, keeping invasive Prosopis at bay at roughly 100 metres a year.",
+    stake: "Lose Banni and you lose India's last viable Great Indian Bustard population. The desert grows faster than any restoration can keep up with.",
+    stewardshipPerAcre: 8000,
+    esValuePerAcre: 22000,
+    maxAcres: 220,
+    fitsKeys: ['land', 'biodiv'],
+    photoUrl: 'https://images.pexels.com/photos/36461675/pexels-photo-36461675.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    photoAlt: 'Wild Asiatic asses on dry scrub grassland with sparse trees — Kutch, Gujarat',
+  },
+  {
+    id: 'p_himalayan',
+    biome: 'Himalayan forest',
+    title: 'Eastern Himalayan Forest Corridor',
+    location: 'Singalila ridge · Darjeeling–Sikkim',
+    hook: "Red pandas need 6 square kilometres each. The forest they live in is split into pieces smaller than their territory.",
+    character: "Modelled on <strong>WWF Khangchendzonga and SECURE Himalaya</strong> programmes — Sherpa-descended communities reconnecting oak-rhododendron strips to rebuild clouded leopard and red panda movement pathways.",
+    stake: "Without corridors, clouded leopards and red pandas will be functionally extinct in India within 30 years.",
+    stewardshipPerAcre: 7500,
+    esValuePerAcre: 45000,
+    maxAcres: 160,
+    fitsKeys: ['biodiv', 'water'],
+    photoUrl: 'https://images.pexels.com/photos/673920/pexels-photo-673920.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    photoAlt: 'Mist-shrouded ridge of tall conifer-oak forest in Darjeeling, eastern Himalayas',
+  },
+  {
+    id: 'p_aravalli',
+    biome: 'Dryland woodland',
+    title: 'Aravalli Woodland Regeneration',
+    location: 'Rajasthan–Haryana border',
+    hook: "The Aravallis are 2 billion years old. Delhi's air is what happens when you clear them.",
+    character: "Modelled on the <strong>Aravalli Green Wall Project</strong> (₹16,053 Cr across 8.16 lakh ha) — assisted natural regeneration of semi-arid woodland, with village cooperatives restoring land that was quarried a decade ago.",
+    stake: "The Aravallis are the last thing stopping the Thar desert from reaching Delhi.",
+    stewardshipPerAcre: 3800,
+    esValuePerAcre: 18000,
+    maxAcres: 260,
+    fitsKeys: ['emissions', 'pollution', 'land'],
+    photoUrl: 'https://images.pexels.com/photos/570032/pexels-photo-570032.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    photoAlt: 'Layered rocky ridges of the Aravalli mountains at sunrise near Nagar, Rajasthan',
+  },
+];
+
+const SHARE_CARD_BG_URL = 'https://images.pexels.com/photos/12311221/pexels-photo-12311221.jpeg?auto=compress&cs=tinysrgb&w=1600';
+
+// Direct, commercial-safe photo URLs are set on each project above as `photoUrl`.
+// Sources: Wikimedia Commons (CC0 / CC BY) + Pexels (free for commercial use).
+
+/* ---------- WHAT YOU CAN DO ---------- */
+
+const WYCD = {
+  emissions: [
+    { title: 'Fewer long-haul flights', body: 'One round-trip Delhi→London is around 3 tCO2 — more than a year of AC. Cutting international flights by half is the single biggest personal climate lever at the affluent end.' },
+    { title: 'Keep the car you have', body: 'A well-maintained 5-year-old hatchback beats a new SUV on lifecycle emissions. An EV helps most if your city grid is decarbonising.' },
+    { title: 'AC setpoint at 26°C', body: 'Every degree below 24°C adds ~6% to energy use. 26°C with a fan is comfortable and halves the grid draw.' },
+    { title: 'Train instead of short flights', body: 'Delhi–Jaipur or Bangalore–Chennai by train is 5–10× lower emissions than the flight.' },
+  ],
+  water: [
+    { title: 'Fix the silent leaks', body: 'A dripping tap wastes around 20 litres a day. A running toilet, 200+. Both are invisible until metered.' },
+    { title: 'Greywater for garden', body: 'Bathroom greywater can run a small garden without touching the municipal line. A simple plumbing retrofit.' },
+    { title: 'Shower timer', body: 'Cutting shower length from 10 to 5 minutes saves 50+ litres per person per day. Compounds fast.' },
+    { title: 'Rainwater harvesting', body: 'If you own your home, the most impactful water retrofit in urban India. ROI in 3–5 years in monsoon cities.' },
+  ],
+  land: [
+    { title: 'One plant-based meal per day', body: 'Cuts your land footprint by roughly 15% immediately. Not vegan, not even vegetarian — just one meal.' },
+    { title: 'Smaller home, not bigger', body: 'A 1,200 sqft apartment uses about half the land-embedded resources of a 2,500 sqft villa. The biggest upstream decision most people make.' },
+    { title: 'Second-hand furniture', body: 'A new teak dining table is roughly two mature trees. A refurbished one is zero.' },
+    { title: 'Buy Indian-grown, in season', body: 'Imported almonds and avocados carry embedded land from elsewhere. Local millets and pulses don\'t.' },
+  ],
+  pollution: [
+    { title: 'Repair before replace', body: 'Electronics repair extends life by 3–5 years. E-waste in India is 4 million tonnes a year and rising — most of it avoidable.' },
+    { title: 'Refuse single-use plastics', body: 'Carry your own bottle, cup, and bag. Boring advice; still the most effective personal lever.' },
+    { title: 'Composting at home', body: '40% of household waste is wet. A simple bucket composter diverts all of it from landfill.' },
+    { title: 'Avoid fast fashion', body: 'One new fast-fashion garment uses around 2,700 litres of water plus dye runoff. Buying twice a year instead of monthly cuts your personal pollution footprint hard.' },
+  ],
+  energy: [
+    { title: 'LED everywhere', body: 'If your home still has any incandescent or CFL bulbs, switching is an overnight 60%+ cut on lighting energy.' },
+    { title: 'Ceiling fan plus AC', body: 'A fan lets you run AC at 26–27°C instead of 22°C. Combined draw is lower than AC alone at low setpoints.' },
+    { title: 'Unplug idle chargers', body: 'Phantom load from idle chargers and appliances is 5–10% of residential energy. A power strip with a switch fixes it.' },
+    { title: 'Solar rooftop', body: 'Net-metering in most Indian states now pays back in 4–7 years. The largest single residential energy intervention available.' },
+  ],
+  biodiv: [
+    { title: 'Eat native, in season', body: 'Native Indian grains (millets, traditional rice varieties) sustain 10× the farm biodiversity of industrial monoculture wheat and rice.' },
+    { title: 'Avoid palm oil', body: "India's second-largest oil import; its land footprint is Southeast Asian rainforest. Read labels." },
+    { title: 'No exotic pets or plants', body: 'The pet trade and invasive ornamentals are top drivers of habitat loss. Grow native, keep local fauna alive.' },
+    { title: 'Fund community stewardship', body: 'The biggest lever for protecting biodiversity is paying the people already stewarding it. That is where this tool ends.' },
+  ],
+};
+
+/* ---------- STATE ---------- */
+
+const state = {
+  currentQ: 0,
+  answers: {},
+  lastAcres: 0,
+  selectedProject: null,
+  pendingResumeFrom: null,
+};
+
+/* ---------- COMPUTATION ---------- */
+
+function computeFootprint() {
+  const inc = state.answers.income;
+  if (!inc) return null;
+
+  const quintile = inc.quintile;
+  const subMult = inc.subMult || 1.0;
+  const base = BASELINE[quintile];
+
+  const cityAns = state.answers.city;
+  const tierKey = cityAns ? cityAns.tier : 'T2';
+  const tierMult = TIER_MULT[tierKey];
+
+  const dimDeltas = { emissions: 0, water: 0, land: 0, pollution: 0, energy: 0, biodiv: 0 };
+  for (const q of QUESTIONS) {
+    if (q.id === 'income' || q.id === 'city') continue;
+    const ans = state.answers[q.id];
+    if (!ans) continue;
+    if (ans.deltas) {
+      for (const k in ans.deltas) dimDeltas[k] = (dimDeltas[k] || 0) + ans.deltas[k];
+    }
+    if (ans.customValue != null && q.custom) {
+      const c = q.custom;
+      const dp = Math.min(c.maxDelta, ans.customValue * c.mult);
+      dimDeltas[c.base] += dp;
+      if (c.secondary) {
+        const ds = Math.min(c.secondary.maxDelta, ans.customValue * c.secondary.mult);
+        dimDeltas[c.secondary.dim] += ds;
+      }
+    }
+  }
+
+  const dims = {};
+  for (const dim of Object.keys(base)) {
+    const baseVal = base[dim] * subMult;
+    const withTier = (dim === 'biodiv') ? baseVal : baseVal * tierMult;
+    const lifestyleMult = Math.max(CLAMP_LOW, Math.min(CLAMP_HIGH, 1 + (dimDeltas[dim] || 0)));
+    dims[dim] = Math.round(withTier * lifestyleMult);
+  }
+
+  const totalRs = Object.values(dims).reduce((a, b) => a + b, 0);
+  const hectares = totalRs / RS_PER_HA;
+  const acres = hectares * ACRES_PER_HA;
+  const canonicalPledge = Math.round(acres * AVG_STEWARDSHIP);
+
+  return { dims, dimDeltas, totalRs, acres, canonicalPledge, quintile, subMult, tierKey,
+           bandLabel: inc.bandLabel, tierLabel: cityAns ? cityAns.tierLabel : '—' };
+}
+
+/* ---------- QUIZ RENDERING ---------- */
+
+function renderQuestion(idx) {
+  const q = QUESTIONS[idx];
+  if (!q) return;
+  const container = document.getElementById('question-container');
+  const currentAns = state.answers[q.id];
+
+  let customHTML = '';
+  if (q.custom) {
+    const currentCustom = currentAns && currentAns.customValue != null ? currentAns.customValue : '';
+    customHTML = `
+      <div class="custom-input">
+        <label for="custom-${q.id}">${q.custom.label}</label>
+        <input type="number" id="custom-${q.id}" min="0" max="60" step="1" value="${currentCustom}" placeholder="0" oninput="setCustomValue('${q.id}', this.value)" />
+        <span>${q.custom.unit}</span>
+      </div>
+    `;
+  }
+
+  container.innerHTML = `
+    <h2 class="question__title">${q.title}</h2>
+    ${q.sub ? `<p class="question__sub">${q.sub}</p>` : ''}
+    <div class="options" role="radiogroup">
+      ${q.options.map((opt, i) => {
+        const selected = currentAns && currentAns.__idx === i ? 'selected' : '';
+        return `<button type="button" class="option ${selected}" data-idx="${i}" onclick="selectOption(${i})">${opt.label}</button>`;
+      }).join('')}
+    </div>
+    ${customHTML}
+  `;
+
+  const pct = Math.round((idx / QUESTIONS.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('btn-back').disabled = idx === 0;
+}
+
+function selectOption(optIdx) {
+  const q = QUESTIONS[state.currentQ];
+  const existing = state.answers[q.id] || {};
+  const opt = { ...q.options[optIdx], __idx: optIdx, customValue: existing.customValue };
+  state.answers[q.id] = opt;
+
+  document.querySelectorAll('#question-container .option').forEach((el, i) => {
+    el.classList.toggle('selected', i === optIdx);
+  });
+
+  if (q.id === 'income') {
+    document.getElementById('live-counter').classList.add('visible');
+  }
+  updateCounter();
+  setTimeout(() => goNext(), 340);
+}
+
+function setCustomValue(questionId, value) {
+  const q = QUESTIONS.find(x => x.id === questionId);
+  if (!q) return;
+  const num = Math.max(0, parseInt(value, 10) || 0);
+  if (!state.answers[q.id]) {
+    state.answers[q.id] = { __idx: -1, customValue: num, deltas: {} };
+  } else {
+    state.answers[q.id].customValue = num;
+  }
+  updateCounter();
+}
+
+function goNext() {
+  const nextIdx = state.currentQ + 1;
+  if (INTERSTITIALS[nextIdx] && !state.answers['interstitial_' + nextIdx]) {
+    state.pendingResumeFrom = nextIdx;
+    state.answers['interstitial_' + nextIdx] = true;
+    showInterstitial(INTERSTITIALS[nextIdx]);
+    return;
+  }
+  if (nextIdx < QUESTIONS.length) {
+    state.currentQ = nextIdx;
+    renderQuestion(state.currentQ);
+  } else {
+    showCinematicReveal();
+  }
+}
+
+function goBack() {
+  if (state.currentQ > 0) {
+    state.currentQ--;
+    renderQuestion(state.currentQ);
+    updateCounter();
+  }
+}
+
+function showInterstitial(text) {
+  document.getElementById('interstitial-quote').innerHTML = text;
+  showScreen('screen-interstitial');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function continueFromInterstitial() {
+  state.currentQ = state.pendingResumeFrom;
+  state.pendingResumeFrom = null;
+  renderQuestion(state.currentQ);
+  showScreen('screen-quiz');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- COUNTER ---------- */
+
+function updateCounter() {
+  const result = computeFootprint();
+  if (!result) return;
+  const acres = result.acres;
+  const prev = state.lastAcres;
+
+  const counter = document.getElementById('live-counter');
+  counter.classList.remove('up', 'down');
+  if (acres > prev + 0.05) counter.classList.add('up');
+  else if (acres < prev - 0.05) counter.classList.add('down');
+  setTimeout(() => counter.classList.remove('up', 'down'), 900);
+
+  animateNumber('counter-value', prev, acres, 700, 1);
+  state.lastAcres = acres;
+}
+
+function animateNumber(elId, from, to, ms, decimals) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const start = performance.now();
+  function tick(now) {
+    const t = Math.min(1, (now - start) / ms);
+    const e = 1 - Math.pow(1 - t, 3);
+    const val = from + (to - from) * e;
+    el.textContent = val.toFixed(decimals);
+    if (t < 1) requestAnimationFrame(tick);
+    else el.textContent = to.toFixed(decimals);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------- CINEMATIC REVEAL ---------- */
+
+function showCinematicReveal() {
+  const result = computeFootprint();
+  if (!result) return;
+
+  document.getElementById('reveal-num').textContent = result.acres.toFixed(1);
+  document.getElementById('reveal-analogy').textContent = pickAnalogy(result.acres);
+
+  showScreen('screen-reveal');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  setTimeout(() => {
+    animateNumber('reveal-num', 0, result.acres, 1200, 1);
+  }, 700);
+}
+
+/* ---------- RESULT ---------- */
+
+function showResult() {
+  const result = computeFootprint();
+  if (!result) return;
+  const { acres, totalRs, dims, quintile, bandLabel, tierLabel } = result;
+
+  document.getElementById('result-acres').textContent = acres.toFixed(1);
+  animateNumber('result-acres', 0, acres, 1100, 1);
+  document.getElementById('result-rupees').textContent = formatRupees(totalRs);
+  document.getElementById('result-band').textContent = bandLabel || '—';
+  document.getElementById('result-tier').textContent = tierLabel || '—';
+  document.getElementById('result-analogy').textContent = pickAnalogy(acres);
+
+  renderRadar(dims, quintile, result.subMult, result.tierKey);
+  renderDimBars(dims, quintile, result.subMult, result.tierKey);
+  renderDriverCallout(dims);
+  renderWhatYouCanDo(dims);
+
+  showScreen('screen-result');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function pickAnalogy(acres) {
+  if (acres < 0.8) return 'About an acre — a village pond with its grove, or a small rooftop garden.';
+  if (acres < 1.5) return 'Roughly one football pitch of undisturbed forest.';
+  if (acres < 3)   return `About ${Math.round(acres * 1.2)} cricket fields of intact forest.`;
+  if (acres < 5)   return 'Close to 500 mature neem trees standing together.';
+  if (acres < 7)   return 'Around the foraging range of a single sloth bear.';
+  if (acres < 9)   return 'Nearly 1% of a tiger\'s territorial range.';
+  return "More than a young tiger's entire territory.";
+}
+
+function formatRupees(n) {
+  if (n >= 10000000) return '₹' + (n / 10000000).toFixed(2) + ' Cr';
+  if (n >= 100000)   return '₹' + (n / 100000).toFixed(2) + ' L';
+  return '₹' + Math.round(n).toLocaleString('en-IN');
+}
+
+/* ---------- RADAR ---------- */
+
+function renderRadar(dims, quintile, subMult, tierKey) {
+  const svg = document.getElementById('radar-svg');
+  const cx = 200, cy = 215, radius = 125;
+  const n = DIMENSIONS.length;
+  const tierMult = TIER_MULT[tierKey];
+  const maxNorm = 2.0;
+
+  function vertex(i, r) {
+    const angle = (Math.PI * 2 / n) * i - Math.PI / 2;
+    return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r];
+  }
+
+  let html = '';
+
+  // gridlines
+  [0.25, 0.5, 0.75, 1.0].forEach((g, gi) => {
+    const r = radius * g;
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const [x, y] = vertex(i, r);
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    html += `<polygon points="${pts.join(' ')}" fill="none" stroke="#D9D2BF" stroke-width="${gi === 3 ? 1.2 : 0.8}" stroke-dasharray="${gi === 3 ? 'none' : '2 3'}"/>`;
+  });
+
+  // axes
+  for (let i = 0; i < n; i++) {
+    const [x, y] = vertex(i, radius);
+    html += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#D9D2BF" stroke-width="0.8"/>`;
+  }
+
+  // user polygon
+  const userPts = [];
+  const userRatios = [];
+  for (let i = 0; i < n; i++) {
+    const d = DIMENSIONS[i];
+    const base = BASELINE[quintile][d.key] * subMult * (d.key === 'biodiv' ? 1.0 : tierMult);
+    const ratio = Math.min(maxNorm, dims[d.key] / (base || 1));
+    userRatios.push(ratio);
+    const [x, y] = vertex(i, radius * (ratio / maxNorm));
+    userPts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  html += `<polygon points="${userPts.join(' ')}" fill="#C4571E" fill-opacity="0.2" stroke="#C4571E" stroke-width="2" stroke-linejoin="round"/>`;
+
+  // dots
+  for (let i = 0; i < n; i++) {
+    const d = DIMENSIONS[i];
+    const [x, y] = vertex(i, radius * (userRatios[i] / maxNorm));
+    html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${d.color}" stroke="#F5F2EB" stroke-width="1.5"/>`;
+  }
+
+  // labels — pulled in for leftmost/rightmost to avoid clipping
+  for (let i = 0; i < n; i++) {
+    const d = DIMENSIONS[i];
+    const [lx, ly] = vertex(i, radius + 28);
+    const anchor = Math.abs(lx - cx) < 2 ? 'middle' : (lx > cx ? 'start' : 'end');
+    const pct = Math.round(userRatios[i] * 100);
+    html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="${d.color}" text-anchor="${anchor}">${d.label}</text>`;
+    html += `<text x="${lx.toFixed(1)}" y="${(ly + 14).toFixed(1)}" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#8C8C8C" text-anchor="${anchor}">${pct}%</text>`;
+  }
+
+  svg.innerHTML = html;
+}
+
+/* ---------- DIMENSION BARS ---------- */
+
+function renderDimBars(dims, quintile, subMult, tierKey) {
+  const el = document.getElementById('dim-bars');
+  const tierMult = TIER_MULT[tierKey];
+
+  const rows = DIMENSIONS.map(d => {
+    const base = BASELINE[quintile][d.key] * subMult * (d.key === 'biodiv' ? 1.0 : tierMult);
+    const pctOfBand = (dims[d.key] / base) * 100;
+    return { ...d, val: dims[d.key], pctOfBand };
+  }).sort((a, b) => b.val - a.val);
+
+  const maxVal = Math.max(...rows.map(r => r.val));
+
+  el.innerHTML = rows.map((r) => {
+    const pctVisual = (r.val / maxVal) * 100;
+    return `
+      <div class="dim-row">
+        <div class="dim-row__head">
+          <span class="dim-row__label" style="--dim-color: ${r.color};">${r.label}</span>
+          <span class="dim-row__value"><strong style="color: ${r.color};">${Math.round(r.pctOfBand)}%</strong></span>
+        </div>
+        <div class="dim-row__bar"><div class="dim-row__fill" style="--dim-color: ${r.color}; width: 0%;" data-pct="${pctVisual}"></div></div>
+      </div>
+    `;
+  }).join('');
+
+  setTimeout(() => {
+    el.querySelectorAll('.dim-row__fill').forEach(f => {
+      f.style.width = f.dataset.pct + '%';
+    });
+  }, 100);
+}
+
+function getBiggestDriver(dims) {
+  let maxKey = null, maxVal = -Infinity;
+  for (const d of DIMENSIONS) {
+    if (dims[d.key] > maxVal) { maxVal = dims[d.key]; maxKey = d.key; }
+  }
+  return maxKey;
+}
+
+function renderDriverCallout(dims) {
+  const maxKey = getBiggestDriver(dims);
+  const label = DIMENSIONS.find(d => d.key === maxKey).label;
+  const messages = {
+    emissions: 'energy burned and emissions released — mostly flights, commute, and AC load.',
+    water: 'direct and embedded water — showers, garden, and the water used to make your food and clothes.',
+    land: 'the cropland and urban footprint behind your home, food, and goods.',
+    pollution: 'the waste and pollutants your consumption generates across its life cycle.',
+    energy: 'the fossil and grid energy behind your home, transport, and electronics.',
+    biodiv: 'habitat loss driven by the food, goods, and materials your lifestyle pulls through the economy.',
+  };
+  document.getElementById('driver-callout').innerHTML =
+    `Biggest driver: <strong>${label}</strong> — ${messages[maxKey]}`;
+}
+
+function renderWhatYouCanDo(dims) {
+  const maxKey = getBiggestDriver(dims);
+  const items = WYCD[maxKey] || WYCD.emissions;
+  const el = document.getElementById('wycd-grid');
+  el.innerHTML = items.map(item => `
+    <div class="whatyoucando__item">
+      <strong>${item.title}</strong>
+      ${item.body}
+    </div>
+  `).join('');
+}
+
+/* ---------- PROJECTS ---------- */
+
+function showProjects() {
+  const result = computeFootprint();
+  if (!result) {
+    showScreen('screen-hero');
+    return;
+  }
+  document.getElementById('rhs-acres').textContent = result.acres.toFixed(1);
+
+  // pledge summary
+  document.getElementById('pledge-summary-amount').innerHTML =
+    `${formatRupees(result.canonicalPledge)}<small>/year</small>`;
+  document.getElementById('pledge-summary-acres').textContent = result.acres.toFixed(1);
+
+  const maxKey = getBiggestDriver(result.dims);
+  const driverLabel = DIMENSIONS.find(d => d.key === maxKey).label;
+
+  document.getElementById('rhs-hint').innerHTML =
+    `Six real Indian geographies. Your annual pledge is the same across all of them — what changes is how many acres it buys in each biome. <strong>Your biggest driver is ${driverLabel}</strong> — the projects flagged as a best fit for your profile address that lever most directly.`;
+
+  // rank: best-fit first
+  const ranked = [...PROJECTS].sort((a, b) => {
+    const aFit = a.fitsKeys.includes(maxKey) ? 1 : 0;
+    const bFit = b.fitsKeys.includes(maxKey) ? 1 : 0;
+    return bFit - aFit;
+  });
+
+  const grid = document.getElementById('project-grid');
+  grid.innerHTML = ranked.map(p => {
+    const isBestFit = p.fitsKeys.includes(maxKey);
+    // CONSTANT PLEDGE MODEL — acres vary by project stewardship cost
+    const acresForProject = result.canonicalPledge / p.stewardshipPerAcre;
+    const displayAcres = Math.min(acresForProject, p.maxAcres);
+    const imgUrl = p.photoUrl;
+
+    return `
+      <div class="project-card ${isBestFit ? 'best-fit' : ''}">
+        <div class="project-card__image">
+          ${isBestFit ? '<div class="project-card__fit-badge">Best fit for you</div>' : ''}
+          <img src="${imgUrl}" alt="${p.photoAlt}" loading="lazy" onerror="this.style.background='var(--cream-2)'" />
+          <div class="project-card__biome-overlay">${p.biome}</div>
+        </div>
+        <div class="project-card__body">
+          <h3 class="project-card__title">${p.title}</h3>
+          <div class="project-card__location">${p.location}</div>
+          <div class="project-card__hook">${p.hook}</div>
+          <div class="project-card__character">${p.character}</div>
+          <div class="project-card__stake">${p.stake}</div>
+          <div class="project-card__fund-row">
+            <div class="project-card__fund-left">
+              <div class="project-card__fund-label">Your pledge buys</div>
+              <div class="project-card__fund-acres">${displayAcres.toFixed(1)} acres</div>
+              <div class="project-card__fund-sub">at ${formatRupees(p.stewardshipPerAcre)}/acre/year</div>
+            </div>
+            <button class="project-card__btn" onclick="openPledge('${p.id}')">Pledge →</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  showScreen('screen-projects');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- PLEDGE ---------- */
+
+function openPledge(projectId) {
+  const project = PROJECTS.find(p => p.id === projectId);
+  if (!project) return;
+  const result = computeFootprint();
+  if (!result) { showScreen('screen-hero'); return; }
+  const acresForProject = result.canonicalPledge / project.stewardshipPerAcre;
+  const displayAcres = Math.min(acresForProject, project.maxAcres);
+
+  state.selectedProject = { project, userAcres: displayAcres, pledgeRs: result.canonicalPledge };
+
+  document.getElementById('pledge-project-box').innerHTML = `
+    <strong>${project.title}</strong>
+    <span style="color: var(--muted);">${project.location}</span>
+    <div class="pledge__project-meta">
+      Your pledge: <strong style="display:inline; font-size:14px; color: var(--green-deep); font-family: var(--font-ui);">${formatRupees(result.canonicalPledge)}/year  ·  ${displayAcres.toFixed(1)} acres of ${project.biome.toLowerCase()}</strong>
+    </div>
+  `;
+
+  showScreen('screen-pledge');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const FORMSPREE_URL = 'https://formspree.io/f/REPLACE_WITH_REAL_ENDPOINT';
+
+function submitPledge(ev) {
+  ev.preventDefault();
+  const name = document.getElementById('pledge-name').value.trim();
+  const email = document.getElementById('pledge-email').value.trim();
+  const consent = document.getElementById('pledge-consent').checked;
+  if (!consent) { alert('Please tick the consent checkbox to continue.'); return false; }
+
+  const result = computeFootprint();
+  const payload = {
+    name, email,
+    project: state.selectedProject ? state.selectedProject.project.title : 'unknown',
+    acres_in_project: state.selectedProject ? state.selectedProject.userAcres.toFixed(2) : null,
+    pledge_rupees: state.selectedProject ? state.selectedProject.pledgeRs : null,
+    user_footprint_acres: result.acres.toFixed(2),
+    user_band: result.bandLabel,
+    user_tier: result.tierKey,
+    biggest_driver: getBiggestDriver(result.dims),
+    ts: new Date().toISOString(),
+  };
+
+  if (FORMSPREE_URL.includes('REPLACE_WITH_REAL_ENDPOINT')) {
+    console.log('[pledge — endpoint not configured]', payload);
+    showScreen('screen-thankyou');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return false;
+  }
+
+  fetch(FORMSPREE_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(payload),
+  }).then(() => {
+    showScreen('screen-thankyou');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }).catch(err => {
+    console.error('Pledge submission failed', err);
+    alert('Something went wrong. Please try again in a moment.');
+  });
+
+  return false;
+}
+
+/* ---------- SHARE CARD ---------- */
+
+function generateShareCard() {
+  const result = computeFootprint();
+  if (!result) return;
+
+  const driverKey = getBiggestDriver(result.dims);
+  const driverLabel = DIMENSIONS.find(d => d.key === driverKey).label.toLowerCase();
+
+  const rankedP = [...PROJECTS].sort((a, b) => {
+    const aFit = a.fitsKeys.includes(driverKey) ? 1 : 0;
+    const bFit = b.fitsKeys.includes(driverKey) ? 1 : 0;
+    return bFit - aFit;
+  });
+  const topP = rankedP[0];
+
+  const hookMap = {
+    emissions: `My lifestyle runs on acres of restored <em>${topP.biome.toLowerCase()}.</em>`,
+    water: `My life leans on acres of <em>${topP.biome.toLowerCase()}.</em>`,
+    land: `Living ecosystem is <em>quietly holding up my lifestyle.</em>`,
+    pollution: `This is what my lifestyle <em>owes nature</em> each year.`,
+    energy: `My urban life runs on acres of nature <em>I have never seen.</em>`,
+    biodiv: `Indian habitat is <em>quietly paying for my life.</em>`,
+  };
+
+  document.getElementById('share-hook').innerHTML = hookMap[driverKey] || hookMap.emissions;
+  document.getElementById('share-number').textContent = result.acres.toFixed(1);
+  document.getElementById('share-sub').innerHTML = `${pickAnalogy(result.acres)} &nbsp;·&nbsp; Biggest driver: ${driverLabel}.`;
+  document.getElementById('share-band-head').textContent = result.bandLabel || '';
+
+  // set background image for share card (Western Ghats vista — works for all drivers)
+  const bgUrl = SHARE_CARD_BG_URL;
+  document.getElementById('share-card-bg').style.backgroundImage = `url("${bgUrl}")`;
+
+  const node = document.getElementById('share-card');
+  if (typeof html2canvas === 'undefined') {
+    alert('Share card generator not loaded. Check your internet connection.');
+    return;
+  }
+
+  // give image time to load
+  const bgImg = new Image();
+  bgImg.crossOrigin = 'anonymous';
+  bgImg.onload = () => doRenderShareCard(node, result);
+  bgImg.onerror = () => doRenderShareCard(node, result);
+  bgImg.src = bgUrl;
+}
+
+function doRenderShareCard(node, result) {
+  html2canvas(node, {
+    backgroundColor: '#1A1A1A',
+    scale: 2,
+    width: 1200,
+    height: 630,
+    logging: false,
+    useCORS: true,
+    allowTaint: true,
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = `my-nature-footprint-${result.acres.toFixed(1)}-acres.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }).catch(err => {
+    console.error('Share card generation failed', err);
+    alert('Could not generate share card. Please try again.');
+  });
+}
+
+function shareWhatsapp() {
+  const result = computeFootprint();
+  if (!result) return;
+  const text = `My annual nature footprint is ${result.acres.toFixed(1)} acres of pristine ecosystem. Calculate yours → ${window.location.href}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+
+/* ---------- NAV ---------- */
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showMethodology() {
+  showScreen('screen-methodology');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goHome() {
+  showScreen('screen-hero');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startQuiz() {
+  state.currentQ = 0;
+  renderQuestion(0);
+  showScreen('screen-quiz');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartQuiz() {
+  state.currentQ = 0;
+  state.answers = {};
+  state.lastAcres = 0;
+  state.selectedProject = null;
+  state.pendingResumeFrom = null;
+  document.getElementById('live-counter').classList.remove('visible');
+  document.getElementById('counter-value').textContent = '0.0';
+  showScreen('screen-hero');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- INIT ---------- */
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderQuestion(0);
+});
+</script>
+
+</body>
+</html>
