@@ -240,6 +240,8 @@ An optional annual MSA value must identify the model, year and evidence. Enter a
 
 ## 5. What the reserve provides
 
+[See the full Bhagamandala scenario and exact inputs, starting from a pin or boundary](worked-examples.html#bhagamandala-worked).
+
 ### Draw the boundary before pricing anything
 
 Ask for the state, district, boundary area, unit, exclusions, and non-overlapping habitat areas. Require the parcel areas plus exclusions to equal the site. The API checks the arithmetic. It cannot detect overlapping geometry in a list of numbers. Record access roads, buildings and campsites separately. Keep a coffee plantation separate from native forest, even if the canopy looks similar in an image.

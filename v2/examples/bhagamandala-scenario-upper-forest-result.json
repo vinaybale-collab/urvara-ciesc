@@ -1,0 +1,225 @@
+{
+  "version": "2.0.0-beta.3",
+  "cumulativeAdditionalMsaAcreYears": null,
+  "context": null,
+  "serviceAccount": [],
+  "serviceValue": null,
+  "msaYear": null,
+  "msaHeldAcreYears": null,
+  "additionalMsaAcreYears": null,
+  "byHabitat": [
+    {
+      "habitat": "evergreen",
+      "acres": 5.5,
+      "referenceAcres": 4.3999999999999995
+    },
+    {
+      "habitat": "moistDeciduous",
+      "acres": 1,
+      "referenceAcres": 0.39999999999999997
+    }
+  ],
+  "serviceSensitivity": [
+    {
+      "omit": "air",
+      "inrYear": 177116.08652733613
+    },
+    {
+      "omit": "cooling",
+      "inrYear": 120339.660571797
+    },
+    {
+      "omit": "pollination",
+      "inrYear": 202039.05592397295
+    },
+    {
+      "omit": "erosion",
+      "inrYear": 193554.14011123282
+    },
+    {
+      "omit": "purification",
+      "inrYear": 222008.82534420036
+    },
+    {
+      "omit": "recharge",
+      "inrYear": 221864.12128349935
+    }
+  ],
+  "weakestDimensionAcres": 4.1499999999999995,
+  "state": "Karnataka",
+  "district": "Kodagu",
+  "boundaryAcres": 7,
+  "excludedAcres": 0.5,
+  "assessedAcres": 6.5,
+  "referenceAcres": 4.8,
+  "horizonYears": 10,
+  "incrementalReferenceAcres": 1.9500000000000002,
+  "climateAcres": null,
+  "priceYear": 2019,
+  "selectedServicesInrYear": 227384.3779524077,
+  "subtotals": [
+    {
+      "method": "Karnataka regional screen",
+      "acres": 6.5,
+      "inrYear": 227384.3779524077
+    }
+  ],
+  "parcels": [
+    {
+      "trajectory": null,
+      "intactness": null,
+      "name": "Assumed evergreen forest",
+      "habitat": "evergreen",
+      "acres": 5.5,
+      "ha": 2.22577103232,
+      "reference": "Hypothetical local evergreen reference, demonstration only",
+      "condition": {
+        "composition": 0.8,
+        "structure": 0.7,
+        "function": 0.9
+      },
+      "observations": null,
+      "weakestDimensionAcres": 3.8499999999999996,
+      "species": [],
+      "referenceAcres": 4.3999999999999995,
+      "projection": {
+        "years": 10,
+        "without": 3.3,
+        "withProject": 4.95,
+        "incrementalReferenceAcres": 1.6500000000000004,
+        "basis": "Illustration only, assumes degradation without protection"
+      },
+      "valuation": {
+        "method": "Karnataka regional screen",
+        "source": "karnataka",
+        "table": "5.2.6",
+        "priceYear": 2019,
+        "review": "Illustrative: separate air exposure, heat exposure, crop pollination, onsite soil retention, non-sediment treatment at an intake, and connected well recharge. Verify benefits and overlap before using at a real site.",
+        "lines": [
+          {
+            "service": "air",
+            "beneficiary": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+            "inrHaYear": 19110.029390154297,
+            "inrYear": 42534.54984338927
+          },
+          {
+            "service": "cooling",
+            "beneficiary": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+            "inrHaYear": 40694.34239529757,
+            "inrYear": 90576.28848276501
+          },
+          {
+            "service": "pollination",
+            "beneficiary": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+            "inrHaYear": 9635.378398236591,
+            "inrYear": 21446.146124236886
+          },
+          {
+            "service": "erosion",
+            "beneficiary": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+            "inrHaYear": 12860.94783247612,
+            "inrYear": 28625.52513370404
+          },
+          {
+            "service": "purification",
+            "beneficiary": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+            "inrHaYear": 2043.5341660543718,
+            "inrYear": 4548.439150360029
+          },
+          {
+            "service": "recharge",
+            "beneficiary": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+            "inrHaYear": 2098.640705363703,
+            "inrYear": 4671.093689246142
+          }
+        ],
+        "inrYear": 192402.04242370138
+      },
+      "comparisons": [],
+      "carbon": null
+    },
+    {
+      "trajectory": null,
+      "intactness": null,
+      "name": "Assumed cleared/regrowing land (moist deciduous proxy)",
+      "habitat": "moistDeciduous",
+      "acres": 1,
+      "ha": 0.40468564224,
+      "reference": "Hypothetical local deciduous reference, demonstration only",
+      "condition": {
+        "composition": 0.3,
+        "structure": 0.4,
+        "function": 0.5
+      },
+      "observations": null,
+      "weakestDimensionAcres": 0.3,
+      "species": [],
+      "referenceAcres": 0.39999999999999997,
+      "projection": {
+        "years": 10,
+        "without": 0.39999999999999997,
+        "withProject": 0.6999999999999998,
+        "incrementalReferenceAcres": 0.2999999999999999,
+        "basis": "Illustrative regeneration only"
+      },
+      "valuation": {
+        "method": "Karnataka regional screen",
+        "source": "karnataka",
+        "table": "5.2.6",
+        "priceYear": 2019,
+        "review": "Illustrative: separate air exposure, heat exposure, crop pollination, onsite soil retention, non-sediment treatment at an intake, and connected well recharge. Verify benefits and overlap before using at a real site.",
+        "lines": [
+          {
+            "service": "air",
+            "beneficiary": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+            "inrHaYear": 19110.491637100862,
+            "inrYear": 7733.741581682311
+          },
+          {
+            "service": "cooling",
+            "beneficiary": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+            "inrHaYear": 40694.37404967055,
+            "inrYear": 16468.428897845715
+          },
+          {
+            "service": "pollination",
+            "beneficiary": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+            "inrHaYear": 9635.073492143943,
+            "inrYear": 3899.175904197871
+          },
+          {
+            "service": "erosion",
+            "beneficiary": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+            "inrHaYear": 12861.12519006589,
+            "inrYear": 5204.712707470856
+          },
+          {
+            "service": "purification",
+            "beneficiary": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+            "inrHaYear": 2043.841865179929,
+            "inrYear": 827.1134578473391
+          },
+          {
+            "service": "recharge",
+            "beneficiary": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+            "inrHaYear": 2098.3274201723266,
+            "inrYear": 849.1629796622402
+          }
+        ],
+        "inrYear": 34982.33552870633
+      },
+      "comparisons": [],
+      "carbon": null
+    }
+  ],
+  "warnings": [
+    "Condition-weighted area is an index. It does not establish protection additionality or offset emissions.",
+    "Regional averages for selected services only. Local use, condition and marginal benefits are unverified."
+  ],
+  "receipt": {
+    "version": "2.0.0-beta.3",
+    "registry": "/api/v2/factors",
+    "registrySha256": "1ed6e5c0c470e8ebe1f6f597ac219951eb791df0f8ec506a55c3fbf53cd31a4e",
+    "engineSha256": "f3115d0e33cb72c4959d2220b53b92e42b1a48ee3aff7d4e077175f08bda7612"
+  }
+}

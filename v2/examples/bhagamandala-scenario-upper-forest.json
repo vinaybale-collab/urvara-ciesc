@@ -1,0 +1,79 @@
+{
+  "state": "Karnataka",
+  "district": "Kodagu",
+  "unit": "acre",
+  "boundaryArea": 7,
+  "excludedArea": 0.5,
+  "parcels": [
+    {
+      "name": "Assumed evergreen forest",
+      "habitat": "evergreen",
+      "area": 5.5,
+      "reference": "Hypothetical local evergreen reference, demonstration only",
+      "condition": {
+        "composition": 0.8,
+        "structure": 0.7,
+        "function": 0.9
+      },
+      "services": [
+        "air",
+        "cooling",
+        "pollination",
+        "erosion",
+        "purification",
+        "recharge"
+      ],
+      "overlapReview": "Illustrative: separate air exposure, heat exposure, crop pollination, onsite soil retention, non-sediment treatment at an intake, and connected well recharge. Verify benefits and overlap before using at a real site.",
+      "beneficiaries": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+      "scenario": {
+        "years": 10,
+        "basis": "Illustration only, assumes degradation without protection",
+        "without": {
+          "composition": 0.6,
+          "structure": 0.5,
+          "function": 0.7
+        },
+        "with": {
+          "composition": 0.9,
+          "structure": 0.8,
+          "function": 1
+        }
+      }
+    },
+    {
+      "name": "Assumed cleared/regrowing land (moist deciduous proxy)",
+      "habitat": "moistDeciduous",
+      "area": 1,
+      "reference": "Hypothetical local deciduous reference, demonstration only",
+      "condition": {
+        "composition": 0.3,
+        "structure": 0.4,
+        "function": 0.5
+      },
+      "services": [
+        "air",
+        "cooling",
+        "pollination",
+        "erosion",
+        "purification",
+        "recharge"
+      ],
+      "beneficiaries": "Hypothetical local residents, farm workers, coffee growers, intake users and connected well users.",
+      "scenario": {
+        "years": 10,
+        "basis": "Illustrative regeneration only",
+        "without": {
+          "composition": 0.3,
+          "structure": 0.4,
+          "function": 0.5
+        },
+        "with": {
+          "composition": 0.6,
+          "structure": 0.7,
+          "function": 0.8
+        }
+      },
+      "overlapReview": "Illustrative: separate air exposure, heat exposure, crop pollination, onsite soil retention, non-sediment treatment at an intake, and connected well recharge. Verify benefits and overlap before using at a real site."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-25c0e73b4378687d83feaf7d65c27c5144464c436aef571fe35d3605bb3b725b  ./METHODOLOGY.md
+8aba65303b01ac04d2ae97d422732e609ec6219fcf69db98e92097c9fe03e4c2  ./METHODOLOGY.md
 7d8f3661c8c8a1f0aba23d4c70aa8f0b8d9bab1171abec399e3cbe522ce03f4f  ./README.md
 7b4581426d178746e39887610e6f28271456d1eda38bc33e40f66c87e9f5a825  ./api/v2/factors.js
 0653f80ffd6b1c13ca70db4ac5538d84db174df18533e0e6a0ab2589e52bdd64  ./api/v2/footprint.js
@@ -15,8 +15,16 @@ d4b5e15224fa3c61d3a96dffe49daec89f7f733e9babdd1003b3614387131296  ./data/kodagu.
 4fd399a00e326e64b652c1b9f0ac1dd0a6f1af2a441df9dfb501b67b6731760e  ./examples/bengaluru-hybrid.json
 a4994dde58aa373c581a6b8f3b32d9be06225d8d937734740ab28720402e8534  ./examples/bengaluru-transit-result.json
 d402e47c226eca216d4ffaefde696c4243f7e71fb5b0477087d78eec6218a0be  ./examples/bengaluru-transit.json
+7a9d56e7ef55792964237527299490a0f571cf08bba35ecbd0f2414c2875ba13  ./examples/bhagamandala-demo-pin-result.json
+438e8c2fc1f9fa7c232b4d1470c1618229f5ab2f5ece45849499d4f3eb9a22d8  ./examples/bhagamandala-demo-pin.json
 0e0cf56ce1496fa97491b86abbef522623fb1525bf7f59a2fededf119041e491  ./examples/bhagamandala-extent-only-result.json
 7263ebc682defa576f40e37f09b8994ea1f9e798665793cbbf8441a15012584f  ./examples/bhagamandala-extent-only.json
+2d711f9e146896b6ed3fa2ead4018907ea81f3164feb9a9f0b147cc6060210c6  ./examples/bhagamandala-scenario-base-result.json
+a60939b0db4cc2650869118738e1d964bf553af7b9f3049b25bb0928030d95ea  ./examples/bhagamandala-scenario-base.json
+9ac213163fc10161d5de2ca79d897cb05db9b7c7084a71b0719038fe2716de9b  ./examples/bhagamandala-scenario-lower-forest-result.json
+eefff458d217af2e05739424246f87edacf3354f0e45c2b580fbe003c0d13de2  ./examples/bhagamandala-scenario-lower-forest.json
+e4ce9467a0ad056e6ac7afa91b635dedab3fa418ebf05e404484859c6618bd5c  ./examples/bhagamandala-scenario-upper-forest-result.json
+595f133820fe4ab9cbad56e8181f7df1507ff5e4e95dac3ff2254bf17564484a  ./examples/bhagamandala-scenario-upper-forest.json
 51846f9e5d7ace53364cd3496b7fba463601473699078e5ed0db4deb922ecfd7  ./examples/digital-reserve-result.json
 f555056d9daa226c2bd65804dce4d0527b0e8feb3c01c79d8b733c0c8083e721  ./examples/digital-reserve.json
 d77a58d4038cfd21948ad6b9589475effe9db8ece54b55785bc38b9a90f4f4b6  ./examples/footprint-result.json
@@ -31,7 +39,7 @@ a1eabb6308b2b553e8aaf3b864c6e35c0a9f5278c93ab89c7f1aa68872d94f3e  ./examples/foo
 a522ac04d24a0d6d4d383475b7980836995572a33e982e68b8ddc007ade704e0  ./examples/synthetic-overlay.json
 313703804b2940865c7749e70de6bbf0cac256a6bd54837036bc37e3fad179f8  ./index.html
 40d2ace538a7ddf14d2addfa6e9a13bf37c5c196809ca8aa39eff0e249f675a2  ./logo.webp
-320d7788f67830b9024202b8905b5661e4565b60e38a3552424cb790758b6b18  ./methodology.html
+3e038b44a2596ec9d3134686cfcc462d15da8c1f97b4d66001701d3afe4ddd1d  ./methodology.html
 73391076068f12fed1206a2330d1dc8214d14aeb07d32e1a64f4b77c4e2c7520  ./openapi.json
 edd2e3506fa090e1dfcb23ebb07cb14d911df3752f8d233ff6b675d6d7273119  ./package.json
 575feff7d0d6e16c6925d4695b81e483653022f290a9abb61069e6c0f8e8c78f  ./scripts/boundary.py
@@ -48,5 +56,5 @@ f20f47bcfb782c6c0456e4921cc91f1f6b8a46bda4dd656408cdd013faa64225  ./src/worker-t
 9c7fe9a8bedc2f9c7f63e4332c4f110b4db008a5f9d7d320b68046f0efdd8621  ./test/api.test.js
 779cf9b051814b6eed244c1746a5e19819d6dcfa26ddc8e1814b1ff41b371192  ./test/model.test.js
 167a0aa8c7ae2306371ed9cc07a2142d15f86632c6909e547c1e00ce933358a1  ./test/worker.test.js
-51c310d346ecaee6dac4578d90de88482c5c0dc25155cd866c518e5959ff7b96  ./worked-examples.html
+0f81268db5fd51327165d366907a864ee9b9a783a3b0d33737a56f1ad8e232df  ./worked-examples.html
 da2261cb337b8e45ea3486890aaacf817d9db2489d80cf5710cd3d6f2443ef06  ./wrangler.toml
