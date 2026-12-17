@@ -1,0 +1,31 @@
+{
+  "state": "Karnataka",
+  "district": "Illustrative catchment",
+  "unit": "acre",
+  "boundaryArea": 5,
+  "parcels": [
+    {
+      "name": "Hypothetical stewardship plot",
+      "habitat": "evergreen",
+      "area": 5
+    }
+  ],
+  "serviceAccount": [
+    {
+      "service": "Water supply",
+      "unit": "m3",
+      "zone": "Hypothetical source catchment",
+      "period": "Illustrative one year",
+      "quantityYear": 100,
+      "referenceUnitsPerAcreYear": 20,
+      "source": "Illustration: assumed 5 acres times 20 m3 of dependable usable supply per acre each year.",
+      "price": {
+        "priceYear": 2026,
+        "netInrPerUnit": 100,
+        "beneficiary": "Hypothetical water utility",
+        "overlapReview": "One water supply endpoint only.",
+        "evidence": "Illustration: assumed cost of an equally dependable substitute; not measured."
+      }
+    }
+  ]
+}

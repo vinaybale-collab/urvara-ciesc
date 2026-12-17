@@ -12,9 +12,96 @@
     }
   ],
   "paths": {
+    "/": {
+      "get": {
+        "operationId": "status",
+        "summary": "Public Worker identity, version and route list",
+        "responses": {
+          "200": {
+            "description": "Worker status",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "routes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "version",
+                    "routes"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "name": "Urvara CIESC",
+                  "version": "2.0.0-beta.3",
+                  "routes": [
+                    "/api/v2/footprint",
+                    "/api/v2/project",
+                    "/api/v2/questions",
+                    "/api/v2/factors"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v2/footprint": {
       "post": {
         "operationId": "footprint",
+        "description": "Inputs describe one person over 365 days. Residents is required. Only grid, water, LPG and ground area are divided by residents. Enter at least one emissions field or a diet pattern; an explicit zero counts, but water, plot or serviceAccount alone do not. A diet pattern and itemised food are mutually exclusive, including food zeros. Omit unknown inputs; null input is invalid. Never add carbon, food-land, MSA or service acres together. No air-pollution or offset estimate.",
         "summary": "Estimate personal pressures over 365 days",
         "responses": {
           "200": {
@@ -51,21 +138,164 @@
                       ]
                     },
                     "biodiversity": {
-                      "type": [
-                        "object",
-                        "null"
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "includedAcreYears": {
+                              "type": "number"
+                            },
+                            "msaLossAcreYears": {
+                              "type": "number"
+                            },
+                            "cases": {
+                              "type": "object",
+                              "properties": {
+                                "general": {
+                                  "type": "number"
+                                },
+                                "intensive": {
+                                  "type": "number"
+                                },
+                                "extensive": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "general",
+                                "intensive",
+                                "extensive"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "scope": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "includedAcreYears",
+                            "msaLossAcreYears",
+                            "cases",
+                            "scope"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
                       ]
                     },
                     "serviceValue": {
-                      "type": [
-                        "object",
-                        "null"
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "priceYear": {
+                              "type": "integer"
+                            },
+                            "period": {
+                              "type": "string"
+                            },
+                            "selectedNetInrYear": {
+                              "type": "number"
+                            },
+                            "scope": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "priceYear",
+                            "period",
+                            "selectedNetInrYear",
+                            "scope"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
                       ]
                     },
                     "serviceAccount": {
                       "type": "array",
                       "items": {
-                        "type": "object"
+                        "type": "object",
+                        "properties": {
+                          "service": {
+                            "type": "string"
+                          },
+                          "unit": {
+                            "type": "string"
+                          },
+                          "zone": {
+                            "type": "string"
+                          },
+                          "period": {
+                            "type": "string"
+                          },
+                          "quantityYear": {
+                            "type": "number"
+                          },
+                          "referenceUnitsPerAcreYear": {
+                            "type": "number"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "price": {
+                            "type": "object",
+                            "properties": {
+                              "netInrPerUnit": {
+                                "type": "number"
+                              },
+                              "priceYear": {
+                                "type": "integer"
+                              },
+                              "beneficiary": {
+                                "type": "string"
+                              },
+                              "evidence": {
+                                "type": "string"
+                              },
+                              "overlapReview": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "netInrPerUnit",
+                              "priceYear",
+                              "beneficiary",
+                              "evidence",
+                              "overlapReview"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "netInrYear": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "serviceAcreYears": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "service",
+                          "unit",
+                          "zone",
+                          "period",
+                          "quantityYear",
+                          "referenceUnitsPerAcreYear",
+                          "source",
+                          "netInrYear",
+                          "serviceAcreYears"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "scope": {
@@ -117,9 +347,26 @@
                       }
                     },
                     "dietWaterM3Year": {
-                      "type": [
-                        "object",
-                        "null"
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "green": {
+                              "type": "number"
+                            },
+                            "blue": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "green",
+                            "blue"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
                       ]
                     },
                     "foodLandAcreYears": {
@@ -278,6 +525,12 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "unpriced": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
                     }
                   },
                   "required": [
@@ -299,521 +552,110 @@
                     "categoryTotals",
                     "drivers",
                     "rows",
-                    "caveats"
-                  ]
+                    "caveats",
+                    "unpriced"
+                  ],
+                  "additionalProperties": false
                 },
-                "example": {
-                  "version": "2.0.0-beta.3",
-                  "serviceAccount": [],
-                  "serviceValue": null,
-                  "unpriced": [
-                    "Species loss",
-                    "Air pollution and health",
-                    "Waste treatment",
-                    "Climate damages",
-                    "Water scarcity"
-                  ],
-                  "biodiversity": {
-                    "includedAcreYears": 0.4993458069154467,
-                    "msaLossAcreYears": 0.3475446816131509,
-                    "cases": {
-                      "general": 0.3475446816131509,
-                      "intensive": 0.3620257100136989,
-                      "extensive": 0.33356299901951836
-                    },
-                    "scope": "Selected agricultural occupation only. Generic GLOBIOweb land-use factors. Excludes fish, direct residential land, climate, roads and other pressures."
+                "examples": {
+                  "footprint": {
+                    "summary": "footprint",
+                    "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/footprint-result.json"
                   },
-                  "scope": "one person, 365 days, covered activities only",
-                  "missing": [
-                    "goods",
-                    "other"
-                  ],
-                  "activityCoverage": {
-                    "answered": 29,
-                    "total": 31
+                  "quick": {
+                    "summary": "quick",
+                    "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/quick-result.json"
                   },
-                  "kgCO2e": 3138.924628571429,
-                  "climateAcres": 4.919525376785349,
-                  "benchmark": {
-                    "intact": {
-                      "tonnesCarbonHaYr": 0.43,
-                      "acres": 4.919525376785349
-                    },
-                    "slow": {
-                      "tonnesCarbonHaYr": 0.14,
-                      "acres": 15.109970800126426
-                    },
-                    "fast": {
-                      "tonnesCarbonHaYr": 0.72,
-                      "acres": 2.9380498778023614
-                    },
-                    "westernGhats": {
-                      "tonnesCarbonHaYr": 1.1271999999999998,
-                      "acres": 1.876681965948989
-                    }
+                  "bengaluru-hybrid": {
+                    "summary": "bengaluru hybrid",
+                    "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/bengaluru-hybrid-result.json"
                   },
-                  "dietWaterM3Year": null,
-                  "foodLandAcreYears": 0.4993458069154467,
-                  "residentialAcres": 0.0037065807220074804,
-                  "householdWaterM3PerPersonYear": 72,
-                  "categoryTotals": [
-                    {
-                      "label": "Ground travel",
-                      "kgCO2e": 1000.617,
-                      "fraction": 0.3187770075433113
-                    },
-                    {
-                      "label": "Food",
-                      "kgCO2e": 959.5224285714286,
-                      "fraction": 0.3056850807558643
-                    },
-                    {
-                      "label": "Home",
-                      "kgCO2e": 767.3851999999999,
-                      "fraction": 0.2444739172820624
-                    },
-                    {
-                      "label": "Flights",
-                      "kgCO2e": 411.4,
-                      "fraction": 0.13106399441876188
-                    },
-                    {
-                      "label": "Goods and other",
-                      "kgCO2e": null,
-                      "fraction": null
-                    }
-                  ],
-                  "drivers": [
-                    {
-                      "key": "petrol",
-                      "label": "Petrol",
-                      "kgCO2e": 817.8947999999999,
-                      "fraction": 0.26056528804651036,
-                      "reduceByTenPercent": {
-                        "kgCO2e": 81.78948,
-                        "climateAcres": 0.12818575468541918
-                      }
-                    },
-                    {
-                      "key": "grid",
-                      "label": "Electricity imported from the grid, excluding vehicle charging",
-                      "kgCO2e": 648,
-                      "fraction": 0.20644012732950343,
-                      "reduceByTenPercent": {
-                        "kgCO2e": 64.8,
-                        "climateAcres": 0.10155874451842906
-                      }
-                    },
-                    {
-                      "key": "domestic",
-                      "label": "Within India, all cabins",
-                      "kgCO2e": 411.4,
-                      "fraction": 0.13106399441876188,
-                      "reduceByTenPercent": {
-                        "kgCO2e": 41.14,
-                        "climateAcres": 0.06447726465259523
-                      }
-                    }
-                  ],
-                  "rows": [
-                    {
-                      "key": "grid",
-                      "label": "Electricity imported from the grid, excluding vehicle charging",
-                      "unit": "kWh / month",
-                      "input": 240,
-                      "annualMultiplier": 12,
-                      "share": 0.3333333333333333,
-                      "quantity": 960,
-                      "source": "grid",
-                      "kgPerUnit": 0.675,
-                      "kgCO2e": 648,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "lpg",
-                      "label": "Cooking gas used at home",
-                      "unit": "kg / month",
-                      "input": 10,
-                      "annualMultiplier": 12,
-                      "share": 0.3333333333333333,
-                      "quantity": 40,
-                      "source": "lpg",
-                      "kgPerUnit": 2.98463,
-                      "kgCO2e": 119.3852,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "water",
-                      "label": "Water delivered by pipes, borewell and tankers",
-                      "unit": "kL / month",
-                      "input": 18,
-                      "annualMultiplier": 12,
-                      "share": 0.3333333333333333,
-                      "quantity": 72,
-                      "source": "user",
-                      "kgPerUnit": null,
-                      "kgCO2e": null,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "plot",
-                      "label": "Ground occupied by your home or flat’s share of the plot",
-                      "unit": "m²",
-                      "input": 45,
-                      "annualMultiplier": 1,
-                      "share": 0.3333333333333333,
-                      "quantity": 15,
-                      "source": "user",
-                      "kgPerUnit": null,
-                      "kgCO2e": null,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "petrol",
-                      "label": "Petrol",
-                      "unit": "litres / month",
-                      "input": 30,
-                      "annualMultiplier": 12,
-                      "share": 1,
-                      "quantity": 360,
-                      "source": "road",
-                      "kgPerUnit": 2.27193,
-                      "kgCO2e": 817.8947999999999,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "diesel",
-                      "label": "Diesel",
-                      "unit": "litres / month",
-                      "input": 0,
-                      "annualMultiplier": 12,
-                      "share": 1,
-                      "quantity": 0,
-                      "source": "road",
-                      "kgPerUnit": 2.6444,
-                      "kgCO2e": 0,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "ev",
-                      "label": "Grid charging at home and away",
-                      "unit": "kWh / month",
-                      "input": 0,
-                      "annualMultiplier": 12,
-                      "share": 1,
-                      "quantity": 0,
-                      "source": "grid",
-                      "kgPerUnit": 0.675,
-                      "kgCO2e": 0,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "taxi",
-                      "label": "Petrol cabs, after sharing",
-                      "unit": "km / month",
-                      "input": 60,
-                      "annualMultiplier": 12,
-                      "share": 1,
-                      "quantity": 720,
-                      "source": "road",
-                      "kgPerUnit": 0.18932749999999998,
-                      "kgCO2e": 136.3158,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "bus",
-                      "label": "City bus",
-                      "unit": "km / month",
-                      "input": 100,
-                      "annualMultiplier": 12,
-                      "share": 1,
-                      "quantity": 1200,
-                      "source": "road",
-                      "kgPerUnit": 0.015161,
-                      "kgCO2e": 18.1932,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "rail",
-                      "label": "Indian Railways, non-suburban only",
-                      "unit": "km / month",
-                      "input": 300,
-                      "annualMultiplier": 12,
-                      "share": 1,
-                      "quantity": 3600,
-                      "source": "rail",
-                      "kgPerUnit": 0.007837,
-                      "kgCO2e": 28.2132,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "domestic",
-                      "label": "Within India, all cabins",
-                      "unit": "km / year",
-                      "input": 3400,
-                      "annualMultiplier": 1,
-                      "share": 1,
-                      "quantity": 3400,
-                      "source": "domestic",
-                      "kgPerUnit": 0.121,
-                      "kgCO2e": 411.4,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "economy",
-                      "label": "International · economy",
-                      "unit": "km / year",
-                      "input": 0,
-                      "annualMultiplier": 1,
-                      "share": 1,
-                      "quantity": 0,
-                      "source": "international",
-                      "kgPerUnit": 0.06382800000000001,
-                      "kgCO2e": 0,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "premium",
-                      "label": "International · premium economy",
-                      "unit": "km / year",
-                      "input": 0,
-                      "annualMultiplier": 1,
-                      "share": 1,
-                      "quantity": 0,
-                      "source": "international",
-                      "kgPerUnit": 0.10206,
-                      "kgCO2e": 0,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "business",
-                      "label": "International · business",
-                      "unit": "km / year",
-                      "input": 0,
-                      "annualMultiplier": 1,
-                      "share": 1,
-                      "quantity": 0,
-                      "source": "international",
-                      "kgPerUnit": 0.18511200000000003,
-                      "kgCO2e": 0,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "first",
-                      "label": "International · first",
-                      "unit": "km / year",
-                      "input": 0,
-                      "annualMultiplier": 1,
-                      "share": 1,
-                      "quantity": 0,
-                      "source": "international",
-                      "kgPerUnit": 0.25531200000000004,
-                      "kgCO2e": 0,
-                      "landM2Years": null
-                    },
-                    {
-                      "key": "rice",
-                      "label": "Rice",
-                      "unit": "kg / week",
-                      "input": 1,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 52.142857142857146,
-                      "source": "food",
-                      "kgPerUnit": 4.45,
-                      "kgCO2e": 232.0357142857143,
-                      "landM2Years": 146
-                    },
-                    {
-                      "key": "wheat",
-                      "label": "Wheat or atta",
-                      "unit": "kg / week",
-                      "input": 0.7,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 36.5,
-                      "source": "food",
-                      "kgPerUnit": 1.57,
-                      "kgCO2e": 57.305,
-                      "landM2Years": 140.525
-                    },
-                    {
-                      "key": "dal",
-                      "label": "Dal and other pulses",
-                      "unit": "kg / week",
-                      "input": 0.35,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 18.25,
-                      "source": "food",
-                      "kgPerUnit": 1.79,
-                      "kgCO2e": 32.667500000000004,
-                      "landM2Years": 284.15250000000003
-                    },
-                    {
-                      "key": "milk",
-                      "label": "Milk and curd, combined",
-                      "unit": "kg / week",
-                      "input": 1.5,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 78.21428571428572,
-                      "source": "food",
-                      "kgPerUnit": 3.15,
-                      "kgCO2e": 246.37500000000003,
-                      "landM2Years": 700.0178571428571
-                    },
-                    {
-                      "key": "cheese",
-                      "label": "Cheese, including paneer as a proxy",
-                      "unit": "kg / week",
-                      "input": 0.1,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 5.214285714285715,
-                      "source": "food",
-                      "kgPerUnit": 23.88,
-                      "kgCO2e": 124.51714285714287,
-                      "landM2Years": 457.762142857143
-                    },
-                    {
-                      "key": "eggs",
-                      "label": "Eggs",
-                      "unit": "eggs / week",
-                      "input": 4,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 208.57142857142858,
-                      "source": "food",
-                      "kgPerUnit": 0.2335,
-                      "kgCO2e": 48.70142857142858,
-                      "landM2Years": 65.38714285714286
-                    },
-                    {
-                      "key": "coffee",
-                      "label": "Roasted coffee",
-                      "unit": "g / week",
-                      "input": 60,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 3128.571428571429,
-                      "source": "food",
-                      "kgPerUnit": 0.02853,
-                      "kgCO2e": 89.25814285714287,
-                      "landM2Years": 67.63971428571429
-                    },
-                    {
-                      "key": "chicken",
-                      "label": "Chicken and other poultry",
-                      "unit": "kg / week",
-                      "input": 0.25,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 13.035714285714286,
-                      "source": "food",
-                      "kgPerUnit": 9.87,
-                      "kgCO2e": 128.6625,
-                      "landM2Years": 159.29642857142858
-                    },
-                    {
-                      "key": "fish",
-                      "label": "Farmed fish",
-                      "unit": "kg / week",
-                      "input": 0,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 0,
-                      "source": "food",
-                      "kgPerUnit": 13.63,
-                      "kgCO2e": 0,
-                      "landM2Years": 0
-                    },
-                    {
-                      "key": "mutton",
-                      "label": "Lamb, mutton or goat",
-                      "unit": "kg / week",
-                      "input": 0,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 0,
-                      "source": "food",
-                      "kgPerUnit": 39.72,
-                      "kgCO2e": 0,
-                      "landM2Years": 0
-                    },
-                    {
-                      "key": "beef",
-                      "label": "Beef from a meat herd",
-                      "unit": "kg / week",
-                      "input": 0,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 0,
-                      "source": "food",
-                      "kgPerUnit": 99.48,
-                      "kgCO2e": 0,
-                      "landM2Years": 0
-                    },
-                    {
-                      "key": "dairyBeef",
-                      "label": "Beef from a dairy herd",
-                      "unit": "kg / week",
-                      "input": 0,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 0,
-                      "source": "food",
-                      "kgPerUnit": 33.3,
-                      "kgCO2e": 0,
-                      "landM2Years": 0
-                    },
-                    {
-                      "key": "pork",
-                      "label": "Pork",
-                      "unit": "kg / week",
-                      "input": 0,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 0,
-                      "source": "food",
-                      "kgPerUnit": 12.31,
-                      "kgCO2e": 0,
-                      "landM2Years": 0
-                    },
-                    {
-                      "key": "tofu",
-                      "label": "Tofu",
-                      "unit": "kg / week",
-                      "input": 0,
-                      "annualMultiplier": 52.142857142857146,
-                      "share": 1,
-                      "quantity": 0,
-                      "source": "food",
-                      "kgPerUnit": 3.16,
-                      "kgCO2e": 0,
-                      "landM2Years": 0
-                    }
-                  ],
-                  "caveats": [
-                    "Itemised foods cover selected products only. Other products and upstream household purchases may be substantial.",
-                    "Unanswered activities are excluded. Compare runs only at equal coverage.",
-                    "Cab proxy assumes petrol at 12 km/L and excludes empty travel.",
-                    "Production system and species strongly affect food factors. Buffalo, goat and paneer need local factors.",
-                    "Annual climate analogy only. No claim of habitat destruction, offset or equivalence to a reserve. Aviation excludes non-CO₂ effects.",
-                    "Itemised food uses global averages."
-                  ],
-                  "receipt": {
-                    "version": "2.0.0-beta.3",
-                    "registry": "/api/v2/factors",
-                    "registrySha256": "1ed6e5c0c470e8ebe1f6f597ac219951eb791df0f8ec506a55c3fbf53cd31a4e",
-                    "engineSha256": "f3115d0e33cb72c4959d2220b53b92e42b1a48ee3aff7d4e077175f08bda7612"
+                  "bengaluru-hybrid-water": {
+                    "summary": "bengaluru hybrid water",
+                    "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/bengaluru-hybrid-water-result.json"
                   }
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
               }
             }
           },
           "400": {
             "description": "Malformed JSON",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -833,8 +675,46 @@
               }
             }
           },
-          "405": {
-            "description": "Method not allowed",
+          "404": {
+            "description": "Route not found",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -849,13 +729,116 @@
                   ]
                 },
                 "example": {
-                  "error": "Method not allowed"
+                  "error": "Route not found"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              },
+              "Allow": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "POST"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                },
+                "example": {
+                  "error": "Use POST"
                 }
               }
             }
           },
           "413": {
             "description": "Request exceeds 64 KiB",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -870,13 +853,51 @@
                   ]
                 },
                 "example": {
-                  "error": "Request exceeds 64 KiB"
+                  "error": "Body exceeds 64 KiB"
                 }
               }
             }
           },
           "415": {
             "description": "Expected JSON",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -891,13 +912,51 @@
                   ]
                 },
                 "example": {
-                  "error": "Expected JSON"
+                  "error": "Use application/json"
                 }
               }
             }
           },
           "422": {
-            "description": "Invalid input or unsupported evidence",
+            "description": "Input does not validate or is not supported",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -911,11 +970,72 @@
                     }
                   },
                   "required": [
+                    "error",
+                    "path"
+                  ]
+                },
+                "example": {
+                  "error": "$ needs at least one emissions activity",
+                  "path": "$"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Calculation failed",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
                     "error"
                   ]
                 },
                 "example": {
-                  "error": "Invalid input or unsupported evidence"
+                  "error": "Unable to calculate"
                 }
               }
             }
@@ -938,6 +1058,44 @@
                 "example": {
                   "error": "Invalid request"
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
               }
             }
           }
@@ -1257,39 +1415,311 @@
                 },
                 "required": [
                   "residents"
+                ],
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "dietPattern"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "grid"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "lpg"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "petrol"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "diesel"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "ev"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "taxi"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "bus"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "rail"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "domestic"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "economy"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "premium"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "business"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "first"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "rice"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "wheat"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "dal"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "milk"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "cheese"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "eggs"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "coffee"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "chicken"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "fish"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "mutton"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "beef"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "dairyBeef"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "pork"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "tofu"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "goods"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "other"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "required": [
+                        "dietPattern"
+                      ]
+                    },
+                    "then": {
+                      "not": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "rice"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "wheat"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "dal"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "milk"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "cheese"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "eggs"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "coffee"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "chicken"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "fish"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "mutton"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "beef"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "dairyBeef"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "pork"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "tofu"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
                 ]
               },
-              "example": {
-                "residents": 3,
-                "grid": 240,
-                "lpg": 10,
-                "water": 18,
-                "plot": 45,
-                "petrol": 30,
-                "diesel": 0,
-                "ev": 0,
-                "taxi": 60,
-                "bus": 100,
-                "rail": 300,
-                "domestic": 3400,
-                "economy": 0,
-                "premium": 0,
-                "business": 0,
-                "first": 0,
-                "rice": 1,
-                "wheat": 0.7,
-                "dal": 0.35,
-                "milk": 1.5,
-                "cheese": 0.1,
-                "eggs": 4,
-                "coffee": 60,
-                "chicken": 0.25,
-                "fish": 0,
-                "mutton": 0,
-                "beef": 0,
-                "dairyBeef": 0,
-                "pork": 0,
-                "tofu": 0
+              "examples": {
+                "footprint": {
+                  "summary": "footprint",
+                  "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/footprint.json"
+                },
+                "quick": {
+                  "summary": "quick",
+                  "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/quick.json"
+                },
+                "bengaluru-hybrid": {
+                  "summary": "bengaluru hybrid",
+                  "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/bengaluru-hybrid.json"
+                },
+                "bengaluru-hybrid-water": {
+                  "summary": "bengaluru hybrid water",
+                  "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/bengaluru-hybrid-water.json"
+                }
+              }
+            }
+          }
+        }
+      },
+      "options": {
+        "operationId": "footprintPreflight",
+        "summary": "CORS preflight",
+        "responses": {
+          "204": {
+            "description": "Preflight accepted; no response body",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
               }
             }
           }
@@ -1299,6 +1729,7 @@
     "/api/v2/project": {
       "post": {
         "operationId": "project",
+        "description": "Use a state, district, boundaryArea, shared area unit and uniquely named, nonoverlapping parcels; boundaryArea must equal parcels plus exclusions within 1e-9 × max(1,boundaryArea). Pin context is optional (decimal degrees; 2015 Kodagu tile only), never a site score. No place lookup, KML/raster ingestion or habitat inference. Use condition OR observations and identify a local reference; scenarios also require current condition and one common horizon. Regional services require eligible Karnataka habitat, beneficiaries and overlapReview with multiple services; local flows are an alternative per parcel. Valuations use one price year; incomplete or mixed valuation methods suppress overall subtotal. Annual MSA and consecutive MSA series are alternatives, terrestrial only; align annual years and series across parcels. Project condition/annual MSA is not a funding recommendation.",
         "summary": "Assess Indian reserve parcels, services and change",
         "responses": {
           "200": {
@@ -1341,21 +1772,202 @@
                       ]
                     },
                     "context": {
-                      "type": [
-                        "object",
-                        "null"
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "year": {
+                              "type": "integer"
+                            },
+                            "source": {
+                              "type": "string"
+                            },
+                            "resolutionArcSeconds": {
+                              "type": "integer"
+                            },
+                            "latitude": {
+                              "type": "number"
+                            },
+                            "longitude": {
+                              "type": "number"
+                            },
+                            "status": {
+                              "enum": [
+                                "historical landscape only",
+                                "outside regional tile",
+                                "no data"
+                              ]
+                            },
+                            "msa": {
+                              "anyOf": [
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "cellAcres": {
+                              "type": "number"
+                            },
+                            "validCells": {
+                              "type": "integer"
+                            },
+                            "neighbourhood": {
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "min": {
+                                      "type": "number"
+                                    },
+                                    "max": {
+                                      "type": "number"
+                                    },
+                                    "mean": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "min",
+                                    "max",
+                                    "mean"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "year",
+                            "source",
+                            "resolutionArcSeconds",
+                            "latitude",
+                            "longitude",
+                            "status"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
                       ]
                     },
                     "serviceValue": {
-                      "type": [
-                        "object",
-                        "null"
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "priceYear": {
+                              "type": "integer"
+                            },
+                            "period": {
+                              "type": "string"
+                            },
+                            "selectedNetInrYear": {
+                              "type": "number"
+                            },
+                            "scope": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "priceYear",
+                            "period",
+                            "selectedNetInrYear",
+                            "scope"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
                       ]
                     },
                     "serviceAccount": {
                       "type": "array",
                       "items": {
-                        "type": "object"
+                        "type": "object",
+                        "properties": {
+                          "service": {
+                            "type": "string"
+                          },
+                          "unit": {
+                            "type": "string"
+                          },
+                          "zone": {
+                            "type": "string"
+                          },
+                          "period": {
+                            "type": "string"
+                          },
+                          "quantityYear": {
+                            "type": "number"
+                          },
+                          "referenceUnitsPerAcreYear": {
+                            "type": "number"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "price": {
+                            "type": "object",
+                            "properties": {
+                              "netInrPerUnit": {
+                                "type": "number"
+                              },
+                              "priceYear": {
+                                "type": "integer"
+                              },
+                              "beneficiary": {
+                                "type": "string"
+                              },
+                              "evidence": {
+                                "type": "string"
+                              },
+                              "overlapReview": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "netInrPerUnit",
+                              "priceYear",
+                              "beneficiary",
+                              "evidence",
+                              "overlapReview"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "netInrYear": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "serviceAcreYears": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "service",
+                          "unit",
+                          "zone",
+                          "period",
+                          "quantityYear",
+                          "referenceUnitsPerAcreYear",
+                          "source",
+                          "netInrYear",
+                          "serviceAcreYears"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "msaYear": {
@@ -1379,7 +1991,31 @@
                     "byHabitat": {
                       "type": "array",
                       "items": {
-                        "type": "object"
+                        "type": "object",
+                        "properties": {
+                          "habitat": {
+                            "type": "string"
+                          },
+                          "acres": {
+                            "type": "number"
+                          },
+                          "referenceAcres": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "habitat",
+                          "acres",
+                          "referenceAcres"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "weakestDimensionAcres": {
@@ -1391,7 +2027,20 @@
                     "serviceSensitivity": {
                       "type": "array",
                       "items": {
-                        "type": "object"
+                        "type": "object",
+                        "properties": {
+                          "omit": {
+                            "type": "string"
+                          },
+                          "inrYear": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "omit",
+                          "inrYear"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "state": {
@@ -1485,46 +2134,543 @@
                             "type": "number"
                           },
                           "reference": {
-                            "type": [
-                              "string",
-                              "null"
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
                             ]
                           },
                           "condition": {
-                            "type": [
-                              "object",
-                              "null"
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "composition": {
+                                    "type": "number"
+                                  },
+                                  "structure": {
+                                    "type": "number"
+                                  },
+                                  "function": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "composition",
+                                  "structure",
+                                  "function"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "observations": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "composition": {
+                                    "type": "object",
+                                    "properties": {
+                                      "variable": {
+                                        "type": "string"
+                                      },
+                                      "unit": {
+                                        "type": "string"
+                                      },
+                                      "observed": {
+                                        "type": "number"
+                                      },
+                                      "degraded": {
+                                        "type": "number"
+                                      },
+                                      "reference": {
+                                        "type": "number"
+                                      },
+                                      "source": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "variable",
+                                      "unit",
+                                      "observed",
+                                      "degraded",
+                                      "reference",
+                                      "source"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "structure": {
+                                    "type": "object",
+                                    "properties": {
+                                      "variable": {
+                                        "type": "string"
+                                      },
+                                      "unit": {
+                                        "type": "string"
+                                      },
+                                      "observed": {
+                                        "type": "number"
+                                      },
+                                      "degraded": {
+                                        "type": "number"
+                                      },
+                                      "reference": {
+                                        "type": "number"
+                                      },
+                                      "source": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "variable",
+                                      "unit",
+                                      "observed",
+                                      "degraded",
+                                      "reference",
+                                      "source"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "function": {
+                                    "type": "object",
+                                    "properties": {
+                                      "variable": {
+                                        "type": "string"
+                                      },
+                                      "unit": {
+                                        "type": "string"
+                                      },
+                                      "observed": {
+                                        "type": "number"
+                                      },
+                                      "degraded": {
+                                        "type": "number"
+                                      },
+                                      "reference": {
+                                        "type": "number"
+                                      },
+                                      "source": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "variable",
+                                      "unit",
+                                      "observed",
+                                      "degraded",
+                                      "reference",
+                                      "source"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "composition",
+                                  "structure",
+                                  "function"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "weakestDimensionAcres": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
                             ]
                           },
                           "referenceAcres": {
-                            "type": [
-                              "number",
-                              "null"
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
                             ]
                           },
                           "projection": {
-                            "type": [
-                              "object",
-                              "null"
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "years": {
+                                    "type": "integer"
+                                  },
+                                  "without": {
+                                    "type": "number"
+                                  },
+                                  "withProject": {
+                                    "type": "number"
+                                  },
+                                  "incrementalReferenceAcres": {
+                                    "type": "number"
+                                  },
+                                  "basis": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "years",
+                                  "without",
+                                  "withProject",
+                                  "incrementalReferenceAcres",
+                                  "basis"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
                             ]
                           },
                           "valuation": {
-                            "type": [
-                              "object",
-                              "null"
+                            "anyOf": [
+                              {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "method": {
+                                        "const": "site residual"
+                                      },
+                                      "priceYear": {
+                                        "type": "integer"
+                                      },
+                                      "lines": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "service": {
+                                              "type": "string"
+                                            },
+                                            "beneficiary": {
+                                              "type": "string"
+                                            },
+                                            "unit": {
+                                              "type": "string"
+                                            },
+                                            "quantityPerYear": {
+                                              "type": "number"
+                                            },
+                                            "netInrPerUnit": {
+                                              "type": "number"
+                                            },
+                                            "source": {
+                                              "type": "string"
+                                            },
+                                            "inrYear": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "service",
+                                            "beneficiary",
+                                            "unit",
+                                            "quantityPerYear",
+                                            "netInrPerUnit",
+                                            "source",
+                                            "inrYear"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "inrYear": {
+                                        "type": "number"
+                                      },
+                                      "review": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "method",
+                                      "priceYear",
+                                      "lines",
+                                      "inrYear",
+                                      "review"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "method": {
+                                        "const": "Karnataka regional screen"
+                                      },
+                                      "source": {
+                                        "const": "karnataka"
+                                      },
+                                      "table": {
+                                        "const": "5.2.6"
+                                      },
+                                      "priceYear": {
+                                        "type": "integer"
+                                      },
+                                      "lines": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "service": {
+                                              "type": "string"
+                                            },
+                                            "beneficiary": {
+                                              "type": "string"
+                                            },
+                                            "inrHaYear": {
+                                              "type": "number"
+                                            },
+                                            "inrYear": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "service",
+                                            "beneficiary",
+                                            "inrHaYear",
+                                            "inrYear"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "inrYear": {
+                                        "type": "number"
+                                      },
+                                      "review": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "method",
+                                      "source",
+                                      "table",
+                                      "priceYear",
+                                      "lines",
+                                      "inrYear",
+                                      "review"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
                             ]
                           },
                           "comparisons": {
                             "type": "array",
-                            "items": {
-                              "type": "object"
-                            }
+                            "items": false,
+                            "maxItems": 0,
+                            "description": "Always empty on the public Worker; private comparisons are not offered."
                           },
                           "carbon": {
-                            "type": [
-                              "object",
-                              "null"
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "annualNetTonnes": {
+                                    "type": "number"
+                                  },
+                                  "basis": {
+                                    "type": "string"
+                                  },
+                                  "climateAcres": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "annualNetTonnes",
+                                  "basis",
+                                  "climateAcres"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
                             ]
+                          },
+                          "intactness": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "year": {
+                                    "type": "integer"
+                                  },
+                                  "mean": {
+                                    "type": "number"
+                                  },
+                                  "source": {
+                                    "type": "string"
+                                  },
+                                  "withoutProject": {
+                                    "type": "number"
+                                  },
+                                  "msaHeldAcreYears": {
+                                    "type": "number"
+                                  },
+                                  "additionalMsaAcreYears": {
+                                    "anyOf": [
+                                      {
+                                        "type": "number"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "year",
+                                  "mean",
+                                  "source",
+                                  "msaHeldAcreYears",
+                                  "additionalMsaAcreYears"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "trajectory": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "annualChanges": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "year": {
+                                          "type": "integer"
+                                        },
+                                        "mean": {
+                                          "type": "number"
+                                        },
+                                        "withoutProject": {
+                                          "type": "number"
+                                        },
+                                        "source": {
+                                          "type": "string"
+                                        },
+                                        "additionalMsaAcreYears": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "year",
+                                        "mean",
+                                        "withoutProject",
+                                        "source",
+                                        "additionalMsaAcreYears"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "cumulativeAdditionalMsaAcreYears": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "annualChanges",
+                                  "cumulativeAdditionalMsaAcreYears"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "species": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "taxon": {
+                                  "type": "string"
+                                },
+                                "riskEvidence": {
+                                  "type": "string"
+                                },
+                                "protocol": {
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                },
+                                "baselineYear": {
+                                  "type": "integer"
+                                },
+                                "latestYear": {
+                                  "type": "integer"
+                                },
+                                "baseline": {
+                                  "type": "number"
+                                },
+                                "latest": {
+                                  "type": "number"
+                                },
+                                "source": {
+                                  "type": "string"
+                                },
+                                "change": {
+                                  "type": "number"
+                                },
+                                "relativeChange": {
+                                  "anyOf": [
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "taxon",
+                                "riskEvidence",
+                                "protocol",
+                                "unit",
+                                "baselineYear",
+                                "latestYear",
+                                "baseline",
+                                "latest",
+                                "source",
+                                "change",
+                                "relativeChange"
+                              ],
+                              "additionalProperties": false
+                            }
                           }
                         },
                         "required": [
@@ -1534,12 +2680,18 @@
                           "ha",
                           "reference",
                           "condition",
+                          "observations",
+                          "weakestDimensionAcres",
                           "referenceAcres",
                           "projection",
                           "valuation",
                           "comparisons",
-                          "carbon"
-                        ]
+                          "carbon",
+                          "intactness",
+                          "trajectory",
+                          "species"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "warnings": {
@@ -1576,168 +2728,116 @@
                     "subtotals",
                     "parcels",
                     "warnings"
-                  ]
+                  ],
+                  "additionalProperties": false
                 },
-                "example": {
-                  "version": "2.0.0-beta.3",
-                  "cumulativeAdditionalMsaAcreYears": null,
-                  "context": null,
-                  "serviceAccount": [],
-                  "serviceValue": null,
-                  "msaYear": null,
-                  "msaHeldAcreYears": null,
-                  "additionalMsaAcreYears": null,
-                  "byHabitat": [
-                    {
-                      "habitat": "evergreen",
-                      "acres": 5,
-                      "referenceAcres": 3.9999999999999996
-                    },
-                    {
-                      "habitat": "moistDeciduous",
-                      "acres": 1.5,
-                      "referenceAcres": 0.6
-                    }
-                  ],
-                  "serviceSensitivity": [
-                    {
-                      "omit": "erosion",
-                      "inrYear": 4134.94468214548
-                    },
-                    {
-                      "omit": "purification",
-                      "inrYear": 33830.273728209955
-                    }
-                  ],
-                  "weakestDimensionAcres": 3.95,
-                  "state": "Karnataka",
-                  "district": "Kodagu",
-                  "boundaryAcres": 7,
-                  "excludedAcres": 0.5,
-                  "assessedAcres": 6.5,
-                  "referenceAcres": 4.6,
-                  "horizonYears": 10,
-                  "incrementalReferenceAcres": 1.9499999999999997,
-                  "climateAcres": null,
-                  "priceYear": 2019,
-                  "selectedServicesInrYear": 37965.21841035543,
-                  "subtotals": [
-                    {
-                      "method": "Karnataka regional screen",
-                      "acres": 6.5,
-                      "inrYear": 37965.21841035543
-                    }
-                  ],
-                  "parcels": [
-                    {
-                      "trajectory": null,
-                      "intactness": null,
-                      "name": "Illustrative forest",
-                      "habitat": "evergreen",
-                      "acres": 5,
-                      "ha": 2.0234282111999997,
-                      "reference": "Hypothetical local evergreen reference, demonstration only",
-                      "condition": {
-                        "composition": 0.8,
-                        "structure": 0.7,
-                        "function": 0.9
-                      },
-                      "observations": null,
-                      "weakestDimensionAcres": 3.5,
-                      "species": [],
-                      "referenceAcres": 3.9999999999999996,
-                      "projection": {
-                        "years": 10,
-                        "without": 3,
-                        "withProject": 4.5,
-                        "incrementalReferenceAcres": 1.5,
-                        "basis": "Illustration only, assumes degradation without protection"
-                      },
-                      "valuation": {
-                        "method": "Karnataka regional screen",
-                        "source": "karnataka",
-                        "table": "5.2.6",
-                        "priceYear": 2019,
-                        "review": "Assume distinct on-site soil retention and non-sediment water treatment. Verify before use.",
-                        "lines": [
-                          {
-                            "service": "erosion",
-                            "beneficiary": "Downstream water users and on-site soil users (assumed)",
-                            "inrHaYear": 12860.94783247612,
-                            "inrYear": 26023.20466700367
-                          },
-                          {
-                            "service": "purification",
-                            "beneficiary": "Downstream water users and on-site soil users (assumed)",
-                            "inrHaYear": 2043.5341660543718,
-                            "inrYear": 4134.94468214548
-                          }
-                        ],
-                        "inrYear": 30158.14934914915
-                      },
-                      "comparisons": [],
-                      "carbon": null
-                    },
-                    {
-                      "trajectory": null,
-                      "intactness": null,
-                      "name": "Illustrative regrowth",
-                      "habitat": "moistDeciduous",
-                      "acres": 1.5,
-                      "ha": 0.6070284633599999,
-                      "reference": "Hypothetical local deciduous reference, demonstration only",
-                      "condition": {
-                        "composition": 0.3,
-                        "structure": 0.4,
-                        "function": 0.5
-                      },
-                      "observations": null,
-                      "weakestDimensionAcres": 0.44999999999999996,
-                      "species": [],
-                      "referenceAcres": 0.6,
-                      "projection": {
-                        "years": 10,
-                        "without": 0.6,
-                        "withProject": 1.0499999999999998,
-                        "incrementalReferenceAcres": 0.44999999999999984,
-                        "basis": "Illustrative regeneration only"
-                      },
-                      "valuation": {
-                        "method": "Karnataka regional screen",
-                        "source": "karnataka",
-                        "table": "5.2.6",
-                        "priceYear": 2019,
-                        "review": null,
-                        "lines": [
-                          {
-                            "service": "erosion",
-                            "beneficiary": "Downslope farms (assumed)",
-                            "inrHaYear": 12861.12519006589,
-                            "inrYear": 7807.0690612062845
-                          }
-                        ],
-                        "inrYear": 7807.0690612062845
-                      },
-                      "comparisons": [],
-                      "carbon": null
-                    }
-                  ],
-                  "warnings": [
-                    "Condition-weighted area is an index. It does not establish protection additionality or offset emissions.",
-                    "Regional averages for selected services only. Local use, condition and marginal benefits are unverified."
-                  ],
-                  "receipt": {
-                    "version": "2.0.0-beta.3",
-                    "registry": "/api/v2/factors",
-                    "registrySha256": "1ed6e5c0c470e8ebe1f6f597ac219951eb791df0f8ec506a55c3fbf53cd31a4e",
-                    "engineSha256": "f3115d0e33cb72c4959d2220b53b92e42b1a48ee3aff7d4e077175f08bda7612"
+                "examples": {
+                  "project": {
+                    "summary": "project",
+                    "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/project-result.json"
+                  },
+                  "digital-reserve": {
+                    "summary": "digital reserve",
+                    "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/digital-reserve-result.json"
+                  },
+                  "bhagamandala-scenario-base": {
+                    "summary": "bhagamandala scenario base",
+                    "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/bhagamandala-scenario-base-result.json"
+                  },
+                  "bhagamandala-demo-pin": {
+                    "summary": "bhagamandala demo pin",
+                    "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/bhagamandala-demo-pin-result.json"
+                  },
+                  "kanha-worked-scenario": {
+                    "summary": "kanha worked scenario",
+                    "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/kanha-worked-scenario-result.json"
+                  },
+                  "water-funding-supply": {
+                    "summary": "water funding supply",
+                    "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/water-funding-supply-result.json"
                   }
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
               }
             }
           },
           "400": {
             "description": "Malformed JSON",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -1757,8 +2857,46 @@
               }
             }
           },
-          "405": {
-            "description": "Method not allowed",
+          "404": {
+            "description": "Route not found",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -1773,13 +2911,116 @@
                   ]
                 },
                 "example": {
-                  "error": "Method not allowed"
+                  "error": "Route not found"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              },
+              "Allow": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "POST"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                },
+                "example": {
+                  "error": "Use POST"
                 }
               }
             }
           },
           "413": {
             "description": "Request exceeds 64 KiB",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -1794,13 +3035,51 @@
                   ]
                 },
                 "example": {
-                  "error": "Request exceeds 64 KiB"
+                  "error": "Body exceeds 64 KiB"
                 }
               }
             }
           },
           "415": {
             "description": "Expected JSON",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -1815,13 +3094,51 @@
                   ]
                 },
                 "example": {
-                  "error": "Expected JSON"
+                  "error": "Use application/json"
                 }
               }
             }
           },
           "422": {
-            "description": "Invalid input or unsupported evidence",
+            "description": "Input does not validate or is not supported",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -1835,11 +3152,72 @@
                     }
                   },
                   "required": [
+                    "error",
+                    "path"
+                  ]
+                },
+                "example": {
+                  "error": "$.state is required",
+                  "path": "$.state"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Calculation failed",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
                     "error"
                   ]
                 },
                 "example": {
-                  "error": "Invalid input or unsupported evidence"
+                  "error": "Unable to calculate"
                 }
               }
             }
@@ -1862,6 +3240,44 @@
                 "example": {
                   "error": "Invalid request"
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
               }
             }
           }
@@ -2609,74 +4025,78 @@
                   "parcels"
                 ]
               },
-              "example": {
-                "state": "Karnataka",
-                "district": "Kodagu",
-                "unit": "acre",
-                "boundaryArea": 7,
-                "excludedArea": 0.5,
-                "parcels": [
-                  {
-                    "name": "Illustrative forest",
-                    "habitat": "evergreen",
-                    "area": 5,
-                    "reference": "Hypothetical local evergreen reference, demonstration only",
-                    "condition": {
-                      "composition": 0.8,
-                      "structure": 0.7,
-                      "function": 0.9
-                    },
-                    "services": [
-                      "erosion",
-                      "purification"
-                    ],
-                    "overlapReview": "Assume distinct on-site soil retention and non-sediment water treatment. Verify before use.",
-                    "beneficiaries": "Downstream water users and on-site soil users (assumed)",
-                    "scenario": {
-                      "years": 10,
-                      "basis": "Illustration only, assumes degradation without protection",
-                      "without": {
-                        "composition": 0.6,
-                        "structure": 0.5,
-                        "function": 0.7
-                      },
-                      "with": {
-                        "composition": 0.9,
-                        "structure": 0.8,
-                        "function": 1
-                      }
-                    }
-                  },
-                  {
-                    "name": "Illustrative regrowth",
-                    "habitat": "moistDeciduous",
-                    "area": 1.5,
-                    "reference": "Hypothetical local deciduous reference, demonstration only",
-                    "condition": {
-                      "composition": 0.3,
-                      "structure": 0.4,
-                      "function": 0.5
-                    },
-                    "services": [
-                      "erosion"
-                    ],
-                    "beneficiaries": "Downslope farms (assumed)",
-                    "scenario": {
-                      "years": 10,
-                      "basis": "Illustrative regeneration only",
-                      "without": {
-                        "composition": 0.3,
-                        "structure": 0.4,
-                        "function": 0.5
-                      },
-                      "with": {
-                        "composition": 0.6,
-                        "structure": 0.7,
-                        "function": 0.8
-                      }
-                    }
-                  }
-                ]
+              "examples": {
+                "project": {
+                  "summary": "project",
+                  "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/project.json"
+                },
+                "digital-reserve": {
+                  "summary": "digital reserve",
+                  "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/digital-reserve.json"
+                },
+                "bhagamandala-scenario-base": {
+                  "summary": "bhagamandala scenario base",
+                  "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/bhagamandala-scenario-base.json"
+                },
+                "bhagamandala-demo-pin": {
+                  "summary": "bhagamandala demo pin",
+                  "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/bhagamandala-demo-pin.json"
+                },
+                "kanha-worked-scenario": {
+                  "summary": "kanha worked scenario",
+                  "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/kanha-worked-scenario.json"
+                },
+                "water-funding-supply": {
+                  "summary": "water funding supply",
+                  "externalValue": "https://vinaybale-collab.github.io/urvara-ciesc/v2/examples/water-funding-supply.json"
+                }
+              }
+            }
+          }
+        }
+      },
+      "options": {
+        "operationId": "projectPreflight",
+        "summary": "CORS preflight",
+        "responses": {
+          "204": {
+            "description": "Preflight accepted; no response body",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
               }
             }
           }
@@ -2686,6 +4106,7 @@
     "/api/v2/questions": {
       "get": {
         "operationId": "questions",
+        "description": "Returns authoritative labels, units and limits plus diet and project metadata. Apply conditional rules in the POST operations in addition to field-level metadata.",
         "summary": "Retrieve prompts and acceptable fields",
         "responses": {
           "200": {
@@ -2698,25 +4119,141 @@
                     "version": {
                       "type": "string"
                     },
+                    "dietPatterns": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "kgCO2eDay": {
+                            "type": "number"
+                          },
+                          "greenLitresDay": {
+                            "type": "number"
+                          },
+                          "blueLitresDay": {
+                            "type": "number"
+                          },
+                          "source": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "kgCO2eDay",
+                          "greenLitresDay",
+                          "blueLitresDay",
+                          "source"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
                     "groups": {
                       "type": "array",
                       "items": {
-                        "type": "object"
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "hint": {
+                            "type": "string"
+                          },
+                          "fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                },
+                                "unit": {
+                                  "type": "string"
+                                },
+                                "required": {
+                                  "type": "boolean"
+                                },
+                                "min": {
+                                  "type": "number"
+                                },
+                                "max": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label",
+                                "unit",
+                                "required",
+                                "min",
+                                "max"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "hint",
+                          "fields"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "project": {
-                      "type": "object"
+                      "type": "object",
+                      "properties": {
+                        "habitats": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "services": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        },
+                        "condition": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "schema": {
+                          "type": "object",
+                          "description": "JSON Schema for project inputs."
+                        }
+                      },
+                      "required": [
+                        "habitats",
+                        "services",
+                        "condition",
+                        "schema"
+                      ],
+                      "additionalProperties": false
                     },
                     "sources": {
-                      "type": "object"
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
                     }
                   },
                   "required": [
                     "version",
+                    "dietPatterns",
                     "groups",
                     "project",
                     "sources"
-                  ]
+                  ],
+                  "additionalProperties": false
                 },
                 "example": {
                   "version": "2.0.0-beta.3",
@@ -3840,6 +5377,168 @@
                   }
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            }
+          },
+          "404": {
+            "description": "Route not found",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                },
+                "example": {
+                  "error": "Route not found"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              },
+              "Allow": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                },
+                "example": {
+                  "error": "Use GET"
+                }
+              }
             }
           },
           "default": {
@@ -3864,11 +5563,59 @@
             }
           }
         }
+      },
+      "options": {
+        "operationId": "questionsPreflight",
+        "summary": "CORS preflight",
+        "responses": {
+          "204": {
+            "description": "Preflight accepted; no response body",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            }
+          }
+        }
       }
     },
     "/api/v2/factors": {
       "get": {
         "operationId": "factors",
+        "description": "Versioned public factor snapshot. Save alongside the result receipt. A factor source or rate is not proof of site-level benefit.",
         "summary": "Download the public versioned calculation factors",
         "responses": {
           "200": {
@@ -3876,7 +5623,678 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "properties": {
+                    "version": {
+                      "type": "string"
+                    },
+                    "release": {
+                      "type": "string"
+                    },
+                    "geography": {
+                      "type": "string"
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "sources": {
+                      "type": "object",
+                      "properties": {
+                        "indiaDiet": {
+                          "type": "string"
+                        },
+                        "globio": {
+                          "type": "string"
+                        },
+                        "spatial": {
+                          "type": "string"
+                        },
+                        "grid": {
+                          "type": "string"
+                        },
+                        "lpg": {
+                          "type": "string"
+                        },
+                        "road": {
+                          "type": "string"
+                        },
+                        "rail": {
+                          "type": "string"
+                        },
+                        "domestic": {
+                          "type": "string"
+                        },
+                        "international": {
+                          "type": "string"
+                        },
+                        "food": {
+                          "type": "string"
+                        },
+                        "land": {
+                          "type": "string"
+                        },
+                        "intact": {
+                          "type": "string"
+                        },
+                        "ghats": {
+                          "type": "string"
+                        },
+                        "karnataka": {
+                          "type": "string"
+                        },
+                        "seea": {
+                          "type": "string"
+                        },
+                        "esvd": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "indiaDiet",
+                        "globio",
+                        "spatial",
+                        "grid",
+                        "lpg",
+                        "road",
+                        "rail",
+                        "domestic",
+                        "international",
+                        "food",
+                        "land",
+                        "intact",
+                        "ghats",
+                        "karnataka",
+                        "seea",
+                        "esvd"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "provenance": {
+                      "type": "object",
+                      "properties": {
+                        "grid": {
+                          "type": "string"
+                        },
+                        "lpg": {
+                          "type": "string"
+                        },
+                        "road": {
+                          "type": "string"
+                        },
+                        "rail": {
+                          "type": "string"
+                        },
+                        "domestic": {
+                          "type": "string"
+                        },
+                        "international": {
+                          "type": "string"
+                        },
+                        "food": {
+                          "type": "string"
+                        },
+                        "land": {
+                          "type": "string"
+                        },
+                        "indiaDiet": {
+                          "type": "string"
+                        },
+                        "intact": {
+                          "type": "string"
+                        },
+                        "ghats": {
+                          "type": "string"
+                        },
+                        "karnataka": {
+                          "type": "string"
+                        },
+                        "seea": {
+                          "type": "string"
+                        },
+                        "user": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "grid",
+                        "lpg",
+                        "road",
+                        "rail",
+                        "domestic",
+                        "international",
+                        "food",
+                        "land",
+                        "indiaDiet",
+                        "intact",
+                        "ghats",
+                        "karnataka",
+                        "seea",
+                        "user"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "activities": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "unit": {
+                            "type": "string"
+                          },
+                          "max": {
+                            "type": "number"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "kgCO2ePerUnit": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "landM2YearsPerUnit": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "periods": {
+                            "type": "number"
+                          },
+                          "divideByResidents": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "unit",
+                          "max",
+                          "source",
+                          "kgCO2ePerUnit",
+                          "landM2YearsPerUnit",
+                          "periods",
+                          "divideByResidents"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "dietPatterns": {
+                      "type": "object",
+                      "properties": {
+                        "riceSimple": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "kgCO2eDay": {
+                              "type": "number"
+                            },
+                            "greenLitresDay": {
+                              "type": "number"
+                            },
+                            "blueLitresDay": {
+                              "type": "number"
+                            },
+                            "source": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "label",
+                            "kgCO2eDay",
+                            "greenLitresDay",
+                            "blueLitresDay",
+                            "source"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "riceFruit": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "kgCO2eDay": {
+                              "type": "number"
+                            },
+                            "greenLitresDay": {
+                              "type": "number"
+                            },
+                            "blueLitresDay": {
+                              "type": "number"
+                            },
+                            "source": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "label",
+                            "kgCO2eDay",
+                            "greenLitresDay",
+                            "blueLitresDay",
+                            "source"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "wheatPulses": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "kgCO2eDay": {
+                              "type": "number"
+                            },
+                            "greenLitresDay": {
+                              "type": "number"
+                            },
+                            "blueLitresDay": {
+                              "type": "number"
+                            },
+                            "source": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "label",
+                            "kgCO2eDay",
+                            "greenLitresDay",
+                            "blueLitresDay",
+                            "source"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "mixedGrains": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "kgCO2eDay": {
+                              "type": "number"
+                            },
+                            "greenLitresDay": {
+                              "type": "number"
+                            },
+                            "blueLitresDay": {
+                              "type": "number"
+                            },
+                            "source": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "label",
+                            "kgCO2eDay",
+                            "greenLitresDay",
+                            "blueLitresDay",
+                            "source"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "riceMeat": {
+                          "type": "object",
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "kgCO2eDay": {
+                              "type": "number"
+                            },
+                            "greenLitresDay": {
+                              "type": "number"
+                            },
+                            "blueLitresDay": {
+                              "type": "number"
+                            },
+                            "source": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "label",
+                            "kgCO2eDay",
+                            "greenLitresDay",
+                            "blueLitresDay",
+                            "source"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "riceSimple",
+                        "riceFruit",
+                        "wheatPulses",
+                        "mixedGrains",
+                        "riceMeat"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "climate": {
+                      "type": "object",
+                      "properties": {
+                        "hectaresPerAcre": {
+                          "type": "number"
+                        },
+                        "kgPerTonne": {
+                          "type": "number"
+                        },
+                        "co2PerC": {
+                          "type": "number"
+                        },
+                        "tonnesCarbonHaYr": {
+                          "type": "object",
+                          "properties": {
+                            "intact": {
+                              "type": "number"
+                            },
+                            "slow": {
+                              "type": "number"
+                            },
+                            "fast": {
+                              "type": "number"
+                            },
+                            "westernGhats": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "intact",
+                            "slow",
+                            "fast",
+                            "westernGhats"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "formula": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "hectaresPerAcre",
+                        "kgPerTonne",
+                        "co2PerC",
+                        "tonnesCarbonHaYr",
+                        "formula"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "spatial": {
+                      "type": "object",
+                      "properties": {
+                        "doi": {
+                          "type": "string"
+                        },
+                        "year": {
+                          "type": "number"
+                        },
+                        "west": {
+                          "type": "number"
+                        },
+                        "north": {
+                          "type": "number"
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "height": {
+                          "type": "number"
+                        },
+                        "cellsPerDegree": {
+                          "type": "number"
+                        },
+                        "scale": {
+                          "type": "number"
+                        },
+                        "nodata": {
+                          "type": "number"
+                        },
+                        "licence": {
+                          "type": "string"
+                        },
+                        "rasterSha256": {
+                          "type": "string"
+                        },
+                        "tileSha256": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "doi",
+                        "year",
+                        "west",
+                        "north",
+                        "width",
+                        "height",
+                        "cellsPerDegree",
+                        "scale",
+                        "nodata",
+                        "licence",
+                        "rasterSha256",
+                        "tileSha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "biodiversity": {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "type": "string"
+                        },
+                        "table": {
+                          "type": "string"
+                        },
+                        "columns": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "msa": {
+                          "type": "object",
+                          "properties": {
+                            "general": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              }
+                            },
+                            "intensive": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              }
+                            },
+                            "extensive": {
+                              "type": "array",
+                              "items": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "required": [
+                            "general",
+                            "intensive",
+                            "extensive"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "formula": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "source",
+                        "table",
+                        "columns",
+                        "msa",
+                        "formula"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "serviceAccount": {
+                      "type": "string"
+                    },
+                    "condition": {
+                      "type": "object",
+                      "properties": {
+                        "weights": {
+                          "type": "object",
+                          "properties": {
+                            "composition": {
+                              "type": "number"
+                            },
+                            "structure": {
+                              "type": "number"
+                            },
+                            "function": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "composition",
+                            "structure",
+                            "function"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "source": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "weights",
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "karnataka": {
+                      "type": "object",
+                      "properties": {
+                        "priceYear": {
+                          "type": "number"
+                        },
+                        "services": {
+                          "type": "object",
+                          "properties": {
+                            "air": {
+                              "type": "string"
+                            },
+                            "cooling": {
+                              "type": "string"
+                            },
+                            "pollination": {
+                              "type": "string"
+                            },
+                            "erosion": {
+                              "type": "string"
+                            },
+                            "purification": {
+                              "type": "string"
+                            },
+                            "recharge": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "air",
+                            "cooling",
+                            "pollination",
+                            "erosion",
+                            "purification",
+                            "recharge"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "formula": {
+                          "type": "string"
+                        },
+                        "habitats": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                              "areaKm2": {
+                                "type": "number"
+                              },
+                              "millionINRYear": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "areaKm2",
+                              "millionINRYear"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "priceYear",
+                        "services",
+                        "formula",
+                        "habitats"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "esvd": {
+                      "type": "object",
+                      "properties": {
+                        "terms": {
+                          "type": "string"
+                        },
+                        "access": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "terms",
+                        "access"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "version",
+                    "release",
+                    "geography",
+                    "scope",
+                    "sources",
+                    "provenance",
+                    "activities",
+                    "dietPatterns",
+                    "climate",
+                    "spatial",
+                    "biodiversity",
+                    "serviceAccount",
+                    "condition",
+                    "karnataka",
+                    "esvd"
+                  ],
+                  "additionalProperties": false
                 },
                 "example": {
                   "version": "2.0.0-beta.3",
@@ -4409,6 +6827,168 @@
                   }
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            }
+          },
+          "404": {
+            "description": "Route not found",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                },
+                "example": {
+                  "error": "Route not found"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              },
+              "Allow": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                },
+                "example": {
+                  "error": "Use GET"
+                }
+              }
             }
           },
           "default": {
@@ -4433,7 +7013,55 @@
             }
           }
         }
+      },
+      "options": {
+        "operationId": "factorsPreflight",
+        "summary": "CORS preflight",
+        "responses": {
+          "204": {
+            "description": "Preflight accepted; no response body",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-store"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Access-Control-Allow-Methods": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "GET, POST, OPTIONS"
+              },
+              "Access-Control-Allow-Headers": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Content-Type"
+              },
+              "Access-Control-Max-Age": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "3600"
+              }
+            }
+          }
+        }
       }
     }
-  }
+  },
+  "x-transport-notes": "Unknown paths or non-GET requests to / return JSON 404 Route not found. POST accepts UTF-8 application/json with optional media parameters, up to 65,536 bytes. JSON 500 reports an unexpected calculation failure; edge or network failures can have other shapes. CORS is credential-free."
 }

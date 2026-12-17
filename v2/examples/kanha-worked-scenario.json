@@ -1,0 +1,118 @@
+{
+  "state": "Madhya Pradesh",
+  "district": "Mandla and Balaghat",
+  "unit": "ha",
+  "boundaryArea": 100,
+  "parcels": [
+    {
+      "name": "Assumed sal and mixed deciduous forest",
+      "habitat": "moistDeciduous",
+      "area": 80,
+      "reference": "Hypothetical habitat-specific local reference; regional habitat context only: https://wii.gov.in/uploads/media/pdf/illustrative_profile_tiger_reserves_India_july_2023.pdf#page=84",
+      "condition": {
+        "composition": 0.7,
+        "structure": 0.65,
+        "function": 0.6
+      },
+      "scenario": {
+        "years": 5,
+        "basis": "Hypothetical management scenario. Without project includes existing protection and approved management; not verified for Kanha.",
+        "without": {
+          "composition": 0.7,
+          "structure": 0.65,
+          "function": 0.6
+        },
+        "with": {
+          "composition": 0.75,
+          "structure": 0.7,
+          "function": 0.65
+        }
+      },
+      "local": {
+        "priceYear": 2026,
+        "overlapReview": "Illustrative independent endpoints. Different downstream water beneficiaries and no duplicate benefits. Validate actual beneficiaries and overlap before use.",
+        "flows": [
+          {
+            "service": "Dry-season water supply",
+            "beneficiary": "Hypothetical downstream water operator",
+            "unit": "m3",
+            "quantityPerYear": 600,
+            "netInrPerUnit": 25,
+            "source": "Hypothetical quantity and net unit benefit, not measured and not from the habitat source."
+          },
+          {
+            "service": "Avoided sediment treatment",
+            "beneficiary": "Hypothetical separate water intake",
+            "unit": "tonne",
+            "quantityPerYear": 20,
+            "netInrPerUnit": 400,
+            "source": "Hypothetical quantity and net unit benefit, not measured and not from the habitat source."
+          },
+          {
+            "service": "Retained productive topsoil",
+            "beneficiary": "Hypothetical on-site restoration manager",
+            "unit": "tonne",
+            "quantityPerYear": 30,
+            "netInrPerUnit": 200,
+            "source": "Hypothetical quantity and net unit benefit, not measured and not from the habitat source."
+          },
+          {
+            "service": "Net carbon uptake",
+            "beneficiary": "Society; illustrative climate value, not credit or price",
+            "unit": "tCO2",
+            "quantityPerYear": 30,
+            "netInrPerUnit": 1000,
+            "source": "Hypothetical quantity and net unit benefit, not measured and not from the habitat source."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Assumed meadow",
+      "habitat": "scrubGrass",
+      "area": 20,
+      "reference": "Hypothetical habitat-specific local reference; regional habitat context only: https://wii.gov.in/uploads/media/pdf/illustrative_profile_tiger_reserves_India_july_2023.pdf#page=84",
+      "condition": {
+        "composition": 0.6,
+        "structure": 0.5,
+        "function": 0.55
+      },
+      "scenario": {
+        "years": 5,
+        "basis": "Hypothetical management scenario. Without project includes existing protection and approved management; not verified for Kanha.",
+        "without": {
+          "composition": 0.6,
+          "structure": 0.5,
+          "function": 0.55
+        },
+        "with": {
+          "composition": 0.75,
+          "structure": 0.65,
+          "function": 0.7
+        }
+      },
+      "local": {
+        "priceYear": 2026,
+        "overlapReview": "Illustrative independent endpoints. Different downstream water beneficiaries and no duplicate benefits. Validate actual beneficiaries and overlap before use.",
+        "flows": [
+          {
+            "service": "Pollination-supported crop output",
+            "beneficiary": "Hypothetical nearby growers",
+            "unit": "kg of incremental crop",
+            "quantityPerYear": 300,
+            "netInrPerUnit": 20,
+            "source": "Hypothetical quantity and net unit benefit, not measured and not from the habitat source."
+          },
+          {
+            "service": "Wildlife viewing",
+            "beneficiary": "Hypothetical visitors",
+            "unit": "visitor-days",
+            "quantityPerYear": 100,
+            "netInrPerUnit": 100,
+            "source": "Hypothetical quantity and net unit benefit, not measured and not from the habitat source."
+          }
+        ]
+      }
+    }
+  ]
+}

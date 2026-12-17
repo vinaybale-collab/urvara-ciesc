@@ -1,0 +1,202 @@
+{
+  "version": "2.0.0-beta.3",
+  "cumulativeAdditionalMsaAcreYears": null,
+  "context": null,
+  "serviceAccount": [],
+  "serviceValue": null,
+  "msaYear": null,
+  "msaHeldAcreYears": null,
+  "additionalMsaAcreYears": null,
+  "byHabitat": [
+    {
+      "habitat": "moistDeciduous",
+      "acres": 197.6843051737323,
+      "referenceAcres": 128.494798362926
+    },
+    {
+      "habitat": "scrubGrass",
+      "acres": 49.421076293433075,
+      "referenceAcres": 27.181591961388193
+    }
+  ],
+  "serviceSensitivity": [
+    {
+      "omit": "Dry-season water supply",
+      "inrYear": 60000
+    },
+    {
+      "omit": "Avoided sediment treatment",
+      "inrYear": 67000
+    },
+    {
+      "omit": "Retained productive topsoil",
+      "inrYear": 69000
+    },
+    {
+      "omit": "Net carbon uptake",
+      "inrYear": 45000
+    },
+    {
+      "omit": "Pollination-supported crop output",
+      "inrYear": 69000
+    },
+    {
+      "omit": "Wildlife viewing",
+      "inrYear": 65000
+    }
+  ],
+  "weakestDimensionAcres": 143.3211212509559,
+  "state": "Madhya Pradesh",
+  "district": "Mandla and Balaghat",
+  "boundaryAcres": 247.10538146716536,
+  "excludedAcres": 0,
+  "assessedAcres": 247.1053814671654,
+  "referenceAcres": 155.67639032431418,
+  "horizonYears": 5,
+  "incrementalReferenceAcres": 17.297376702701577,
+  "climateAcres": null,
+  "priceYear": 2026,
+  "selectedServicesInrYear": 75000,
+  "subtotals": [
+    {
+      "method": "site residual",
+      "acres": 247.1053814671654,
+      "inrYear": 75000
+    }
+  ],
+  "parcels": [
+    {
+      "trajectory": null,
+      "intactness": null,
+      "name": "Assumed sal and mixed deciduous forest",
+      "habitat": "moistDeciduous",
+      "acres": 197.6843051737323,
+      "ha": 80,
+      "reference": "Hypothetical habitat-specific local reference; regional habitat context only: https://wii.gov.in/uploads/media/pdf/illustrative_profile_tiger_reserves_India_july_2023.pdf#page=84",
+      "condition": {
+        "composition": 0.7,
+        "structure": 0.65,
+        "function": 0.6
+      },
+      "observations": null,
+      "weakestDimensionAcres": 118.61058310423937,
+      "species": [],
+      "referenceAcres": 128.494798362926,
+      "projection": {
+        "years": 5,
+        "without": 128.494798362926,
+        "withProject": 138.37901362161261,
+        "incrementalReferenceAcres": 9.884215258686623,
+        "basis": "Hypothetical management scenario. Without project includes existing protection and approved management; not verified for Kanha."
+      },
+      "valuation": {
+        "method": "site residual",
+        "priceYear": 2026,
+        "lines": [
+          {
+            "service": "Dry-season water supply",
+            "beneficiary": "Hypothetical downstream water operator",
+            "unit": "m3",
+            "quantityPerYear": 600,
+            "netInrPerUnit": 25,
+            "source": "Hypothetical quantity and net unit benefit, not measured and not from the habitat source.",
+            "inrYear": 15000
+          },
+          {
+            "service": "Avoided sediment treatment",
+            "beneficiary": "Hypothetical separate water intake",
+            "unit": "tonne",
+            "quantityPerYear": 20,
+            "netInrPerUnit": 400,
+            "source": "Hypothetical quantity and net unit benefit, not measured and not from the habitat source.",
+            "inrYear": 8000
+          },
+          {
+            "service": "Retained productive topsoil",
+            "beneficiary": "Hypothetical on-site restoration manager",
+            "unit": "tonne",
+            "quantityPerYear": 30,
+            "netInrPerUnit": 200,
+            "source": "Hypothetical quantity and net unit benefit, not measured and not from the habitat source.",
+            "inrYear": 6000
+          },
+          {
+            "service": "Net carbon uptake",
+            "beneficiary": "Society; illustrative climate value, not credit or price",
+            "unit": "tCO2",
+            "quantityPerYear": 30,
+            "netInrPerUnit": 1000,
+            "source": "Hypothetical quantity and net unit benefit, not measured and not from the habitat source.",
+            "inrYear": 30000
+          }
+        ],
+        "inrYear": 59000,
+        "review": "Illustrative independent endpoints. Different downstream water beneficiaries and no duplicate benefits. Validate actual beneficiaries and overlap before use."
+      },
+      "comparisons": [],
+      "carbon": null
+    },
+    {
+      "trajectory": null,
+      "intactness": null,
+      "name": "Assumed meadow",
+      "habitat": "scrubGrass",
+      "acres": 49.421076293433075,
+      "ha": 20,
+      "reference": "Hypothetical habitat-specific local reference; regional habitat context only: https://wii.gov.in/uploads/media/pdf/illustrative_profile_tiger_reserves_India_july_2023.pdf#page=84",
+      "condition": {
+        "composition": 0.6,
+        "structure": 0.5,
+        "function": 0.55
+      },
+      "observations": null,
+      "weakestDimensionAcres": 24.710538146716537,
+      "species": [],
+      "referenceAcres": 27.181591961388193,
+      "projection": {
+        "years": 5,
+        "without": 27.181591961388193,
+        "withProject": 34.59475340540315,
+        "incrementalReferenceAcres": 7.413161444014953,
+        "basis": "Hypothetical management scenario. Without project includes existing protection and approved management; not verified for Kanha."
+      },
+      "valuation": {
+        "method": "site residual",
+        "priceYear": 2026,
+        "lines": [
+          {
+            "service": "Pollination-supported crop output",
+            "beneficiary": "Hypothetical nearby growers",
+            "unit": "kg of incremental crop",
+            "quantityPerYear": 300,
+            "netInrPerUnit": 20,
+            "source": "Hypothetical quantity and net unit benefit, not measured and not from the habitat source.",
+            "inrYear": 6000
+          },
+          {
+            "service": "Wildlife viewing",
+            "beneficiary": "Hypothetical visitors",
+            "unit": "visitor-days",
+            "quantityPerYear": 100,
+            "netInrPerUnit": 100,
+            "source": "Hypothetical quantity and net unit benefit, not measured and not from the habitat source.",
+            "inrYear": 10000
+          }
+        ],
+        "inrYear": 16000,
+        "review": "Illustrative independent endpoints. Different downstream water beneficiaries and no duplicate benefits. Validate actual beneficiaries and overlap before use."
+      },
+      "comparisons": [],
+      "carbon": null
+    }
+  ],
+  "warnings": [
+    "Condition-weighted area is an index. It does not establish protection additionality or offset emissions."
+  ],
+  "receipt": {
+    "version": "2.0.0-beta.3",
+    "registry": "/api/v2/factors",
+    "registrySha256": "1ed6e5c0c470e8ebe1f6f597ac219951eb791df0f8ec506a55c3fbf53cd31a4e",
+    "engineSha256": "f3115d0e33cb72c4959d2220b53b92e42b1a48ee3aff7d4e077175f08bda7612"
+  }
+}
