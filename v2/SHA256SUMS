@@ -58,5 +58,5 @@ f20f47bcfb782c6c0456e4921cc91f1f6b8a46bda4dd656408cdd013faa64225  ./src/worker-t
 9c7fe9a8bedc2f9c7f63e4332c4f110b4db008a5f9d7d320b68046f0efdd8621  ./test/api.test.js
 779cf9b051814b6eed244c1746a5e19819d6dcfa26ddc8e1814b1ff41b371192  ./test/model.test.js
 167a0aa8c7ae2306371ed9cc07a2142d15f86632c6909e547c1e00ce933358a1  ./test/worker.test.js
-7c179afff01f97cfdbba793c544b89af09b89128d12b04540eb69e83e912f518  ./worked-examples.html
+2714b18e2b55feb2fbd7a0aab2db37db7e76f67f98df8b930d1e0142944bc8d3  ./worked-examples.html
 da2261cb337b8e45ea3486890aaacf817d9db2489d80cf5710cd3d6f2443ef06  ./wrangler.toml
