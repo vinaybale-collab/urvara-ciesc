@@ -1,0 +1,13 @@
+{
+  "residents": 1,
+  "grid": 300,
+  "ev": 150,
+  "taxi": 150,
+  "domestic": 7200,
+  "business": 19000,
+  "rice": 0.5,
+  "milk": 2,
+  "cheese": 0.2,
+  "mutton": 0.35,
+  "goods": 600
+}

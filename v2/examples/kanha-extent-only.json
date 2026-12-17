@@ -1,0 +1,13 @@
+{
+  "state": "Madhya Pradesh",
+  "district": "Mandla and Balaghat",
+  "unit": "ha",
+  "boundaryArea": 205179,
+  "parcels": [
+    {
+      "name": "Unclassified notified core and buffer",
+      "habitat": "other",
+      "area": 205179
+    }
+  ]
+}

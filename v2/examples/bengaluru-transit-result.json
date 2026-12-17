@@ -1,0 +1,235 @@
+{
+  "version": "2.0.0-beta.3",
+  "serviceAccount": [],
+  "serviceValue": null,
+  "unpriced": [
+    "Species loss",
+    "Air pollution and health",
+    "Waste treatment",
+    "Climate damages",
+    "Water scarcity"
+  ],
+  "biodiversity": null,
+  "scope": "one person, 365 days, covered activities only",
+  "missing": [
+    "plot",
+    "petrol",
+    "diesel",
+    "ev",
+    "taxi",
+    "economy",
+    "premium",
+    "business",
+    "first",
+    "other"
+  ],
+  "activityCoverage": {
+    "answered": 8,
+    "total": 18
+  },
+  "kgCO2e": 1163.5747,
+  "climateAcres": 1.823629408725428,
+  "benchmark": {
+    "intact": {
+      "tonnesCarbonHaYr": 0.43,
+      "acres": 1.823629408725428
+    },
+    "slow": {
+      "tonnesCarbonHaYr": 0.14,
+      "acres": 5.601147469656671
+    },
+    "fast": {
+      "tonnesCarbonHaYr": 0.72,
+      "acres": 1.0891120079887973
+    },
+    "westernGhats": {
+      "tonnesCarbonHaYr": 1.1271999999999998,
+      "acres": 0.6956712613129296
+    }
+  },
+  "dietWaterM3Year": {
+    "green": 909.5799999999999,
+    "blue": 305.14
+  },
+  "foodLandAcreYears": null,
+  "residentialAcres": null,
+  "householdWaterM3PerPersonYear": 39,
+  "categoryTotals": [
+    {
+      "label": "Food",
+      "kgCO2e": 839.4999999999999,
+      "fraction": 0.7214835454913208
+    },
+    {
+      "label": "Home",
+      "kgCO2e": 296.72334,
+      "fraction": 0.2550101338573278
+    },
+    {
+      "label": "Ground travel",
+      "kgCO2e": 27.351360000000003,
+      "fraction": 0.023506320651351397
+    },
+    {
+      "label": "Flights",
+      "kgCO2e": 0,
+      "fraction": 0
+    },
+    {
+      "label": "Goods and other",
+      "kgCO2e": 0,
+      "fraction": 0
+    }
+  ],
+  "drivers": [
+    {
+      "key": "dietPattern",
+      "label": "Wheat and pulses",
+      "kgCO2e": 839.4999999999999,
+      "fraction": 0.7214835454913208,
+      "reduceByTenPercent": {
+        "kgCO2e": 83.94999999999999,
+        "climateAcres": 0.13157186114694627
+      }
+    },
+    {
+      "key": "grid",
+      "label": "Electricity imported from the grid, excluding vehicle charging",
+      "kgCO2e": 243.00000000000003,
+      "fraction": 0.20883919184561167,
+      "reduceByTenPercent": {
+        "kgCO2e": 24.300000000000004,
+        "climateAcres": 0.0380845291944109
+      }
+    },
+    {
+      "key": "lpg",
+      "label": "Cooking gas used at home",
+      "kgCO2e": 53.72334,
+      "fraction": 0.04617094201171614,
+      "reduceByTenPercent": {
+        "kgCO2e": 5.372334,
+        "climateAcres": 0.008419868768112192
+      }
+    }
+  ],
+  "rows": [
+    {
+      "key": "dietPattern",
+      "label": "Wheat and pulses",
+      "unit": "days",
+      "input": 1,
+      "annualMultiplier": 365,
+      "share": 1,
+      "quantity": 365,
+      "source": "indiaDiet",
+      "kgPerUnit": 2.3,
+      "kgCO2e": 839.4999999999999,
+      "landM2Years": null
+    },
+    {
+      "key": "grid",
+      "label": "Electricity imported from the grid, excluding vehicle charging",
+      "unit": "kWh / month",
+      "input": 120,
+      "annualMultiplier": 12,
+      "share": 0.25,
+      "quantity": 360,
+      "source": "grid",
+      "kgPerUnit": 0.675,
+      "kgCO2e": 243.00000000000003,
+      "landM2Years": null
+    },
+    {
+      "key": "lpg",
+      "label": "Cooking gas used at home",
+      "unit": "kg / month",
+      "input": 6,
+      "annualMultiplier": 12,
+      "share": 0.25,
+      "quantity": 18,
+      "source": "lpg",
+      "kgPerUnit": 2.98463,
+      "kgCO2e": 53.72334,
+      "landM2Years": null
+    },
+    {
+      "key": "water",
+      "label": "Water delivered by pipes, borewell and tankers",
+      "unit": "kL / month",
+      "input": 13,
+      "annualMultiplier": 12,
+      "share": 0.25,
+      "quantity": 39,
+      "source": "user",
+      "kgPerUnit": null,
+      "kgCO2e": null,
+      "landM2Years": null
+    },
+    {
+      "key": "bus",
+      "label": "City bus",
+      "unit": "km / month",
+      "input": 140,
+      "annualMultiplier": 12,
+      "share": 1,
+      "quantity": 1680,
+      "source": "road",
+      "kgPerUnit": 0.015161,
+      "kgCO2e": 25.470480000000002,
+      "landM2Years": null
+    },
+    {
+      "key": "rail",
+      "label": "Indian Railways, non-suburban only",
+      "unit": "km / month",
+      "input": 20,
+      "annualMultiplier": 12,
+      "share": 1,
+      "quantity": 240,
+      "source": "rail",
+      "kgPerUnit": 0.007837,
+      "kgCO2e": 1.88088,
+      "landM2Years": null
+    },
+    {
+      "key": "domestic",
+      "label": "Within India, all cabins",
+      "unit": "km / year",
+      "input": 0,
+      "annualMultiplier": 1,
+      "share": 1,
+      "quantity": 0,
+      "source": "domestic",
+      "kgPerUnit": 0.121,
+      "kgCO2e": 0,
+      "landM2Years": null
+    },
+    {
+      "key": "goods",
+      "label": "New goods, manufacturing and delivery",
+      "unit": "kg CO₂e / year",
+      "input": 0,
+      "annualMultiplier": 1,
+      "share": 1,
+      "quantity": 0,
+      "source": "user",
+      "kgPerUnit": 1,
+      "kgCO2e": 0,
+      "landM2Years": null
+    }
+  ],
+  "caveats": [
+    "Indian dietary group mean only. Food land is unavailable for this method. Water figures describe different parts of the water cycle.",
+    "Do not describe a 10% change in the pattern estimate as a specific recommended change in food intake.",
+    "Unanswered activities are excluded. Compare runs only at equal coverage.",
+    "Annual climate analogy only. No claim of habitat destruction, offset or equivalence to a reserve. Aviation excludes non-CO₂ effects.",
+    "Diet groups use Indian study means."
+  ],
+  "receipt": {
+    "version": "2.0.0-beta.3",
+    "registry": "/api/v2/factors",
+    "registrySha256": "1ed6e5c0c470e8ebe1f6f597ac219951eb791df0f8ec506a55c3fbf53cd31a4e",
+    "engineSha256": "f3115d0e33cb72c4959d2220b53b92e42b1a48ee3aff7d4e077175f08bda7612"
+  }
+}

@@ -6,7 +6,7 @@ Imagine two people eat the same food, share the same flat and take the same trip
 
 Now imagine Earthship protects seven acres. How much difference does that make? We need to know what is on the land and what would happen if Earthship did nothing.
 
-**My recommendation is to show the acres, then explain what they measure.** In our example, one person's food used half an acre for a year. The model applies a generic land-use factor equivalent to about 30% of reference abundance. It does not know which farms produced the food or measure their species. The shortfall comes to **0.35 MSA acre-years**. Scientists call the underlying measure mean species abundance, or MSA.
+**Show each kind of acre separately, and explain what it measures.** In our example, one person's food used half an acre for a year. The model applies a generic land-use factor equivalent to about 30% of reference abundance. It does not know which farms produced the food or measure their species. The shortfall comes to **0.35 MSA acre-years**. Scientists call the underlying measure mean species abundance, or MSA.
 
 The seven-acre reserve in our separate example has 6.5 assessed habitat acres. After adjusting for its condition, that comes to **4.6 acres at reference condition**. That score describes the habitat today. To compare the reserve with the person, we need the change in MSA over the same year. We cannot subtract 0.35 from 4.6.
 
@@ -310,7 +310,7 @@ The detailed example gives **3.139 tonnes CO₂e, 4.92 climate acre-equivalents 
 
 Multiply 0.43 by 44/12 to express carbon as CO₂. Multiply by 1,000 to move from tonnes to kg and by 0.40468564224 to move from a hectare to an acre. That gives **638.05 kg CO₂ per acre per year**. Dividing the example emissions by that figure yields 4.92. The slow and fast rates give 15.11 and 2.94. These are alternative denominators, not a confidence interval on the person's footprint.
 
-[Bhat & Ravindranath, 2011, Table 4](https://wgbis.ces.iisc.ac.in/biodiversity/pubs/ces_pubs/pubs_2011/theme3_50.pdf) reported mean above-ground carbon stocks of 110.30 and 138.48 tonnes per hectare across six Western Ghats plots 25 years apart. The implied gain is 1.1272 tonnes of carbon per hectare per year. Using that rate gives **1.88** acres. Some plots were recovering and others lost carbon. Faster growth need not imply a healthier or older forest. The [IPCC assessment of tropical forest sinks](https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-5/) explains why sinks vary with time and conditions.
+[Bhat & Ravindranath, 2011, Table 4](https://taiwania.ntu.edu.tw/pdf/tai.2011.56.85.pdf#page=6) reported mean above-ground carbon stocks of 110.30 and 138.48 tonnes per hectare across six Western Ghats plots 25 years apart. The implied gain is 1.1272 tonnes of carbon per hectare per year. Using that rate gives **1.88** acres. Some plots were recovering; existing trees in two plots lost carbon even though total carbon increased when recruits were included. Faster growth need not imply a healthier or older forest. The [IPCC assessment of tropical forest sinks](https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-5/) explains why sinks vary with time and conditions.
 
 This calculation ignores soil carbon, non-permanence and many other factors. CO₂-equivalent emissions include gases that trees do not remove. No amount of existing forest is promised as an offset. This is also different from the [Global Footprint Network method](https://footprintnetwork.org/resources/data/), which expresses demand in productivity-adjusted global hectares. The API reports ordinary acres tied to a particular comparison.
 
@@ -318,13 +318,13 @@ This calculation ignores soil carbon, non-permanence and many other factors. CO�
 
 - [Carbon benchmark and sensitivity](worked-examples.html#footprint): Qie et al. above-ground live biomass estimate and 95% interval; Bhat & Ravindranath Table 4 for the alternative 25-year change. The 44/12 factor converts carbon mass to CO₂ mass; annual rate × 1,000 × hectares per acre gives kg CO₂/acre/year. Divide the detailed example's annual emissions by that rate. Sensitivities are alternative denominators, not a footprint confidence interval or offset.
 - [Qie et al., Nature Communications, 2017](https://doi.org/10.1038/s41467-017-01997-0)
-- [Bhat & Ravindranath, 2011, Table 4](https://wgbis.ces.iisc.ac.in/biodiversity/pubs/ces_pubs/pubs_2011/theme3_50.pdf)
+- [Bhat & Ravindranath, 2011, Table 4](https://taiwania.ntu.edu.tw/pdf/tai.2011.56.85.pdf#page=6)
 - [IPCC assessment of tropical forest sinks](https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-5/)
 - [Global Footprint Network method](https://footprintnetwork.org/resources/data/)
 
 ## 7. What we checked against global practice
 
-The request mentioned “UNSWA”. I interpreted that as the UN System of Environmental-Economic Accounting, particularly Ecosystem Accounting. I could not verify a separate natural capital method called UNSWA. These sources guide model choices. They do not certify this calculator.
+The UN System of Environmental-Economic Accounting and the sources below guide the model. They do not certify it.
 
 | Source | How it changed the product | Where the release stops |
 |---|---|---|
@@ -396,3 +396,5 @@ The most useful number is often the one that changes a decision. In the seven-ac
 
 - [Complete bibliography](bibliography.html)
 - [Worked examples with inputs and outputs](worked-examples.html)
+- [Examples of people](worked-examples.html#people)
+- [Examples of reserves, including Bhagamandala](worked-examples.html#reserves)

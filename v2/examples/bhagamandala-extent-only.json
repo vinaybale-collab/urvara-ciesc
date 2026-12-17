@@ -1,0 +1,13 @@
+{
+  "state": "Karnataka",
+  "district": "Kodagu",
+  "unit": "acre",
+  "boundaryArea": 7,
+  "parcels": [
+    {
+      "name": "Unclassified area reported in Earthship listing",
+      "habitat": "other",
+      "area": 7
+    }
+  ]
+}

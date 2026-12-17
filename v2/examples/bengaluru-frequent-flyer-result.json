@@ -1,0 +1,279 @@
+{
+  "version": "2.0.0-beta.3",
+  "serviceAccount": [],
+  "serviceValue": null,
+  "unpriced": [
+    "Species loss",
+    "Air pollution and health",
+    "Waste treatment",
+    "Climate damages",
+    "Water scarcity"
+  ],
+  "biodiversity": {
+    "includedAcreYears": 2.1426294939886006,
+    "msaLossAcreYears": 1.4912701278160658,
+    "cases": {
+      "general": 1.4912701278160658,
+      "intensive": 1.5534063831417353,
+      "extensive": 1.431276501984385
+    },
+    "scope": "Selected agricultural occupation only. Generic GLOBIOweb land-use factors. Excludes fish, direct residential land, climate, roads and other pressures."
+  },
+  "scope": "one person, 365 days, covered activities only",
+  "missing": [
+    "lpg",
+    "water",
+    "plot",
+    "petrol",
+    "diesel",
+    "bus",
+    "rail",
+    "economy",
+    "premium",
+    "first",
+    "wheat",
+    "dal",
+    "eggs",
+    "coffee",
+    "chicken",
+    "fish",
+    "beef",
+    "dairyBeef",
+    "pork",
+    "tofu",
+    "other"
+  ],
+  "activityCoverage": {
+    "answered": 10,
+    "total": 31
+  },
+  "kgCO2e": 10392.559642857144,
+  "climateAcres": 16.287890581195448,
+  "benchmark": {
+    "intact": {
+      "tonnesCarbonHaYr": 0.43,
+      "acres": 16.287890581195448
+    },
+    "slow": {
+      "tonnesCarbonHaYr": 0.14,
+      "acres": 50.027092499386015
+    },
+    "fast": {
+      "tonnesCarbonHaYr": 0.72,
+      "acres": 9.727490208213949
+    },
+    "westernGhats": {
+      "tonnesCarbonHaYr": 1.1271999999999998,
+      "acres": 6.213443000278606
+    }
+  },
+  "dietWaterM3Year": null,
+  "foodLandAcreYears": 2.1426294939886006,
+  "residentialAcres": null,
+  "householdWaterM3PerPersonYear": null,
+  "categoryTotals": [
+    {
+      "label": "Flights",
+      "kgCO2e": 4388.328,
+      "fraction": 0.4222567058362873
+    },
+    {
+      "label": "Home",
+      "kgCO2e": 2430,
+      "fraction": 0.23382112621986736
+    },
+    {
+      "label": "Ground travel",
+      "kgCO2e": 1555.7894999999999,
+      "fraction": 0.1497022440539277
+    },
+    {
+      "label": "Food",
+      "kgCO2e": 1418.4421428571427,
+      "fraction": 0.13648631247760457
+    },
+    {
+      "label": "Goods and other",
+      "kgCO2e": 600,
+      "fraction": 0.05773361141231293
+    }
+  ],
+  "drivers": [
+    {
+      "key": "business",
+      "label": "International · business",
+      "kgCO2e": 3517.1280000000006,
+      "fraction": 0.33842750206560895,
+      "reduceByTenPercent": {
+        "kgCO2e": 351.7128000000001,
+        "climateAcres": 0.5512270123311935
+      }
+    },
+    {
+      "key": "grid",
+      "label": "Electricity imported from the grid, excluding vehicle charging",
+      "kgCO2e": 2430,
+      "fraction": 0.23382112621986736,
+      "reduceByTenPercent": {
+        "kgCO2e": 243,
+        "climateAcres": 0.380845291944109
+      }
+    },
+    {
+      "key": "ev",
+      "label": "Grid charging at home and away",
+      "kgCO2e": 1215,
+      "fraction": 0.11691056310993368,
+      "reduceByTenPercent": {
+        "kgCO2e": 121.5,
+        "climateAcres": 0.1904226459720545
+      }
+    }
+  ],
+  "rows": [
+    {
+      "key": "grid",
+      "label": "Electricity imported from the grid, excluding vehicle charging",
+      "unit": "kWh / month",
+      "input": 300,
+      "annualMultiplier": 12,
+      "share": 1,
+      "quantity": 3600,
+      "source": "grid",
+      "kgPerUnit": 0.675,
+      "kgCO2e": 2430,
+      "landM2Years": null
+    },
+    {
+      "key": "ev",
+      "label": "Grid charging at home and away",
+      "unit": "kWh / month",
+      "input": 150,
+      "annualMultiplier": 12,
+      "share": 1,
+      "quantity": 1800,
+      "source": "grid",
+      "kgPerUnit": 0.675,
+      "kgCO2e": 1215,
+      "landM2Years": null
+    },
+    {
+      "key": "taxi",
+      "label": "Petrol cabs, after sharing",
+      "unit": "km / month",
+      "input": 150,
+      "annualMultiplier": 12,
+      "share": 1,
+      "quantity": 1800,
+      "source": "road",
+      "kgPerUnit": 0.18932749999999998,
+      "kgCO2e": 340.7895,
+      "landM2Years": null
+    },
+    {
+      "key": "domestic",
+      "label": "Within India, all cabins",
+      "unit": "km / year",
+      "input": 7200,
+      "annualMultiplier": 1,
+      "share": 1,
+      "quantity": 7200,
+      "source": "domestic",
+      "kgPerUnit": 0.121,
+      "kgCO2e": 871.1999999999999,
+      "landM2Years": null
+    },
+    {
+      "key": "business",
+      "label": "International · business",
+      "unit": "km / year",
+      "input": 19000,
+      "annualMultiplier": 1,
+      "share": 1,
+      "quantity": 19000,
+      "source": "international",
+      "kgPerUnit": 0.18511200000000003,
+      "kgCO2e": 3517.1280000000006,
+      "landM2Years": null
+    },
+    {
+      "key": "rice",
+      "label": "Rice",
+      "unit": "kg / week",
+      "input": 0.5,
+      "annualMultiplier": 52.142857142857146,
+      "share": 1,
+      "quantity": 26.071428571428573,
+      "source": "food",
+      "kgPerUnit": 4.45,
+      "kgCO2e": 116.01785714285715,
+      "landM2Years": 73
+    },
+    {
+      "key": "milk",
+      "label": "Milk and curd, combined",
+      "unit": "kg / week",
+      "input": 2,
+      "annualMultiplier": 52.142857142857146,
+      "share": 1,
+      "quantity": 104.28571428571429,
+      "source": "food",
+      "kgPerUnit": 3.15,
+      "kgCO2e": 328.5,
+      "landM2Years": 933.3571428571429
+    },
+    {
+      "key": "cheese",
+      "label": "Cheese, including paneer as a proxy",
+      "unit": "kg / week",
+      "input": 0.2,
+      "annualMultiplier": 52.142857142857146,
+      "share": 1,
+      "quantity": 10.42857142857143,
+      "source": "food",
+      "kgPerUnit": 23.88,
+      "kgCO2e": 249.03428571428574,
+      "landM2Years": 915.524285714286
+    },
+    {
+      "key": "mutton",
+      "label": "Lamb, mutton or goat",
+      "unit": "kg / week",
+      "input": 0.35,
+      "annualMultiplier": 52.142857142857146,
+      "share": 1,
+      "quantity": 18.25,
+      "source": "food",
+      "kgPerUnit": 39.72,
+      "kgCO2e": 724.89,
+      "landM2Years": 6749.0325
+    },
+    {
+      "key": "goods",
+      "label": "New goods, manufacturing and delivery",
+      "unit": "kg CO₂e / year",
+      "input": 600,
+      "annualMultiplier": 1,
+      "share": 1,
+      "quantity": 600,
+      "source": "user",
+      "kgPerUnit": 1,
+      "kgCO2e": 600,
+      "landM2Years": null
+    }
+  ],
+  "caveats": [
+    "Itemised foods cover selected products only. Other products and upstream household purchases may be substantial.",
+    "Unanswered activities are excluded. Compare runs only at equal coverage.",
+    "Cab proxy assumes petrol at 12 km/L and excludes empty travel.",
+    "Production system and species strongly affect food factors. Buffalo, goat and paneer need local factors.",
+    "Annual climate analogy only. No claim of habitat destruction, offset or equivalence to a reserve. Aviation excludes non-CO₂ effects.",
+    "Itemised food uses global averages."
+  ],
+  "receipt": {
+    "version": "2.0.0-beta.3",
+    "registry": "/api/v2/factors",
+    "registrySha256": "1ed6e5c0c470e8ebe1f6f597ac219951eb791df0f8ec506a55c3fbf53cd31a4e",
+    "engineSha256": "f3115d0e33cb72c4959d2220b53b92e42b1a48ee3aff7d4e077175f08bda7612"
+  }
+}

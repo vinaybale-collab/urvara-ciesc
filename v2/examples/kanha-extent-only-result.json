@@ -1,0 +1,61 @@
+{
+  "version": "2.0.0-beta.3",
+  "cumulativeAdditionalMsaAcreYears": null,
+  "context": null,
+  "serviceAccount": [],
+  "serviceValue": null,
+  "msaYear": null,
+  "msaHeldAcreYears": null,
+  "additionalMsaAcreYears": null,
+  "byHabitat": [
+    {
+      "habitat": "other",
+      "acres": 507008.3506405152,
+      "referenceAcres": null
+    }
+  ],
+  "serviceSensitivity": [],
+  "weakestDimensionAcres": null,
+  "state": "Madhya Pradesh",
+  "district": "Mandla and Balaghat",
+  "boundaryAcres": 507008.3506405152,
+  "excludedAcres": 0,
+  "assessedAcres": 507008.3506405152,
+  "referenceAcres": null,
+  "horizonYears": null,
+  "incrementalReferenceAcres": null,
+  "climateAcres": null,
+  "priceYear": null,
+  "selectedServicesInrYear": null,
+  "subtotals": [],
+  "parcels": [
+    {
+      "trajectory": null,
+      "intactness": null,
+      "name": "Unclassified notified core and buffer",
+      "habitat": "other",
+      "acres": 507008.3506405152,
+      "ha": 205179,
+      "reference": null,
+      "condition": null,
+      "observations": null,
+      "weakestDimensionAcres": null,
+      "species": [],
+      "referenceAcres": null,
+      "projection": null,
+      "valuation": null,
+      "comparisons": [],
+      "carbon": null
+    }
+  ],
+  "warnings": [
+    "Condition-weighted area is an index. It does not establish protection additionality or offset emissions.",
+    "Missing monetary evidence. Unvalued parcels are not zero."
+  ],
+  "receipt": {
+    "version": "2.0.0-beta.3",
+    "registry": "/api/v2/factors",
+    "registrySha256": "1ed6e5c0c470e8ebe1f6f597ac219951eb791df0f8ec506a55c3fbf53cd31a4e",
+    "engineSha256": "f3115d0e33cb72c4959d2220b53b92e42b1a48ee3aff7d4e077175f08bda7612"
+  }
+}

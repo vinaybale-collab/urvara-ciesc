@@ -1,0 +1,11 @@
+{
+  "residents": 4,
+  "grid": 120,
+  "lpg": 6,
+  "water": 13,
+  "bus": 140,
+  "rail": 20,
+  "domestic": 0,
+  "dietPattern": "wheatPulses",
+  "goods": 0
+}
