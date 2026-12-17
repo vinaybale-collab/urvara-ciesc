@@ -1,0 +1,32 @@
+{
+  "residents": 3,
+  "grid": 240,
+  "lpg": 10,
+  "petrol": 30,
+  "diesel": 0,
+  "ev": 0,
+  "domestic": 3400,
+  "economy": 0,
+  "business": 0,
+  "premium": 0,
+  "first": 0,
+  "dietPattern": "wheatPulses",
+  "serviceAccount": [
+    {
+      "service": "Water supply",
+      "unit": "m3",
+      "zone": "Hypothetical basin A",
+      "period": "2025",
+      "quantityYear": 100,
+      "referenceUnitsPerAcreYear": 20,
+      "source": "Arithmetic demonstration only. No empirical local yield assumed.",
+      "price": {
+        "priceYear": 2019,
+        "netInrPerUnit": 3,
+        "beneficiary": "Illustrative household",
+        "evidence": "Demonstration only, no measured price",
+        "overlapReview": "Water supply only, excludes treatment"
+      }
+    }
+  ]
+}

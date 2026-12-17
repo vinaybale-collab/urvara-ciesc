@@ -1,0 +1,19 @@
+{
+  "model": "GLOBIO4",
+  "year": 2015,
+  "source": "10.1111/gcb.14848",
+  "polygonSha256": "58175facaada851a15cad047cd149c922dc9adef5fd17ef459b6c3f756170480",
+  "rasterSha256": "4de4b7a690dd8a175f378c3120eb3b014504498991803dda210ee1ca7944d2ca",
+  "approxAcres": 298.39660331108723,
+  "cellEquivalents": 12.960000157356262,
+  "min": 0.3022860288619995,
+  "max": 0.5839426517486572,
+  "mean": 0.5292561864005523,
+  "coverage": 1.0000000121411967,
+  "note": "2015 modelled terrestrial context. Use digital cadastral area in API. No present-day uplift inferred.",
+  "annualMSA": {
+    "year": 2015,
+    "mean": 0.5292561864005523,
+    "source": "10.1111/gcb.14848 / polygon 58175facaada851a15cad047cd149c922dc9adef5fd17ef459b6c3f756170480"
+  }
+}

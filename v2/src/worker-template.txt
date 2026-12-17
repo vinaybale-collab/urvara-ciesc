@@ -1,0 +1,45 @@
+// Public computations only. No filesystem, account, database or network dependency.
+export { factors, questions };
+export const footprint=input=>({...CIESC.footprint(input),receipt});
+export const project=input=>({...CIESC.project(input),receipt});
+
+async function readBody(request){
+  let total=0,body='';
+  const decoder=new TextDecoder('utf-8',{fatal:true});
+  if(!request.body)throw new SyntaxError();
+  const reader=request.body.getReader();
+  while(true){
+    const {value,done}=await reader.read();
+    if(done)break;
+    total+=value.byteLength;
+    if(total>65536){reader.cancel();return undefined}
+    body+=decoder.decode(value,{stream:true});
+  }
+  return JSON.parse(body+decoder.decode());
+}
+export default {
+  async fetch(request){
+    const path=new URL(request.url).pathname;
+    const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',
+      'X-Content-Type-Options':'nosniff','Access-Control-Allow-Origin':'*',
+      'Access-Control-Max-Age':'3600','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'};
+    const send=(status,value)=>new Response(JSON.stringify(value),{status,headers});
+    if(path==='/'&&request.method==='GET')return send(200,{name:'Urvara CIESC',version:receipt.version,
+      routes:['/api/v2/footprint','/api/v2/project','/api/v2/questions','/api/v2/factors']});
+    const m=path.match(/^\/api\/v2\/(footprint|project|questions|factors)$/);
+    if(!m)return send(404,{error:'Route not found'});
+    if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
+    const key=m[1],get=key==='questions'||key==='factors';
+    const expected=get?'GET':'POST';
+    if(request.method!==expected){headers.Allow=expected;return send(405,{error:'Use '+expected})}
+    if(get)return send(200,key==='questions'?questions:factors);
+    if(!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||''))return send(415,{error:'Use application/json'});
+    let input;
+    try{input=await readBody(request)}catch{return send(400,{error:'Malformed JSON'})}
+    if(input===undefined)return send(413,{error:'Body exceeds 64 KiB'});
+    try{return send(200,key==='project'?project(input):footprint(input))}
+    catch(error){
+      return error instanceof CIESC.InputError?send(422,{error:error.message,path:error.path}):send(500,{error:'Unable to calculate'});
+    }
+  }
+};

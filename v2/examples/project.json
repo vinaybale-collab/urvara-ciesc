@@ -1,0 +1,69 @@
+{
+  "state": "Karnataka",
+  "district": "Kodagu",
+  "unit": "acre",
+  "boundaryArea": 7,
+  "excludedArea": 0.5,
+  "parcels": [
+    {
+      "name": "Illustrative forest",
+      "habitat": "evergreen",
+      "area": 5,
+      "reference": "Hypothetical local evergreen reference, demonstration only",
+      "condition": {
+        "composition": 0.8,
+        "structure": 0.7,
+        "function": 0.9
+      },
+      "services": [
+        "erosion",
+        "purification"
+      ],
+      "overlapReview": "Assume distinct on-site soil retention and non-sediment water treatment. Verify before use.",
+      "beneficiaries": "Downstream water users and on-site soil users (assumed)",
+      "scenario": {
+        "years": 10,
+        "basis": "Illustration only, assumes degradation without protection",
+        "without": {
+          "composition": 0.6,
+          "structure": 0.5,
+          "function": 0.7
+        },
+        "with": {
+          "composition": 0.9,
+          "structure": 0.8,
+          "function": 1
+        }
+      }
+    },
+    {
+      "name": "Illustrative regrowth",
+      "habitat": "moistDeciduous",
+      "area": 1.5,
+      "reference": "Hypothetical local deciduous reference, demonstration only",
+      "condition": {
+        "composition": 0.3,
+        "structure": 0.4,
+        "function": 0.5
+      },
+      "services": [
+        "erosion"
+      ],
+      "beneficiaries": "Downslope farms (assumed)",
+      "scenario": {
+        "years": 10,
+        "basis": "Illustrative regeneration only",
+        "without": {
+          "composition": 0.3,
+          "structure": 0.4,
+          "function": 0.5
+        },
+        "with": {
+          "composition": 0.6,
+          "structure": 0.7,
+          "function": 0.8
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "version": "2.0.0-beta.2",
+  "cumulativeAdditionalMsaAcreYears": null,
+  "context": null,
+  "serviceAccount": [],
+  "serviceValue": null,
+  "msaYear": null,
+  "msaHeldAcreYears": null,
+  "additionalMsaAcreYears": null,
+  "byHabitat": [
+    {
+      "habitat": "evergreen",
+      "acres": 5,
+      "referenceAcres": 3.9999999999999996
+    },
+    {
+      "habitat": "moistDeciduous",
+      "acres": 1.5,
+      "referenceAcres": 0.6
+    }
+  ],
+  "serviceSensitivity": [
+    {
+      "omit": "erosion",
+      "inrYear": 4134.94468214548
+    },
+    {
+      "omit": "purification",
+      "inrYear": 33830.273728209955
+    }
+  ],
+  "weakestDimensionAcres": 3.95,
+  "state": "Karnataka",
+  "district": "Kodagu",
+  "boundaryAcres": 7,
+  "excludedAcres": 0.5,
+  "assessedAcres": 6.5,
+  "referenceAcres": 4.6,
+  "horizonYears": 10,
+  "incrementalReferenceAcres": 1.9499999999999997,
+  "climateAcres": null,
+  "priceYear": 2019,
+  "selectedServicesInrYear": 37965.21841035543,
+  "subtotals": [
+    {
+      "method": "Karnataka regional screen",
+      "acres": 6.5,
+      "inrYear": 37965.21841035543
+    }
+  ],
+  "parcels": [
+    {
+      "trajectory": null,
+      "intactness": null,
+      "name": "Illustrative forest",
+      "habitat": "evergreen",
+      "acres": 5,
+      "ha": 2.0234282111999997,
+      "reference": "Hypothetical local evergreen reference, demonstration only",
+      "condition": {
+        "composition": 0.8,
+        "structure": 0.7,
+        "function": 0.9
+      },
+      "observations": null,
+      "weakestDimensionAcres": 3.5,
+      "species": [],
+      "referenceAcres": 3.9999999999999996,
+      "projection": {
+        "years": 10,
+        "without": 3,
+        "withProject": 4.5,
+        "incrementalReferenceAcres": 1.5,
+        "basis": "Illustration only, assumes degradation without protection"
+      },
+      "valuation": {
+        "method": "Karnataka regional screen",
+        "source": "karnataka",
+        "table": "5.2.6",
+        "priceYear": 2019,
+        "review": "Assume distinct on-site soil retention and non-sediment water treatment. Verify before use.",
+        "lines": [
+          {
+            "service": "erosion",
+            "beneficiary": "Downstream water users and on-site soil users (assumed)",
+            "inrHaYear": 12860.94783247612,
+            "inrYear": 26023.20466700367
+          },
+          {
+            "service": "purification",
+            "beneficiary": "Downstream water users and on-site soil users (assumed)",
+            "inrHaYear": 2043.5341660543718,
+            "inrYear": 4134.94468214548
+          }
+        ],
+        "inrYear": 30158.14934914915
+      },
+      "comparisons": [],
+      "carbon": null
+    },
+    {
+      "trajectory": null,
+      "intactness": null,
+      "name": "Illustrative regrowth",
+      "habitat": "moistDeciduous",
+      "acres": 1.5,
+      "ha": 0.6070284633599999,
+      "reference": "Hypothetical local deciduous reference, demonstration only",
+      "condition": {
+        "composition": 0.3,
+        "structure": 0.4,
+        "function": 0.5
+      },
+      "observations": null,
+      "weakestDimensionAcres": 0.44999999999999996,
+      "species": [],
+      "referenceAcres": 0.6,
+      "projection": {
+        "years": 10,
+        "without": 0.6,
+        "withProject": 1.0499999999999998,
+        "incrementalReferenceAcres": 0.44999999999999984,
+        "basis": "Illustrative regeneration only"
+      },
+      "valuation": {
+        "method": "Karnataka regional screen",
+        "source": "karnataka",
+        "table": "5.2.6",
+        "priceYear": 2019,
+        "review": null,
+        "lines": [
+          {
+            "service": "erosion",
+            "beneficiary": "Downslope farms (assumed)",
+            "inrHaYear": 12861.12519006589,
+            "inrYear": 7807.0690612062845
+          }
+        ],
+        "inrYear": 7807.0690612062845
+      },
+      "comparisons": [],
+      "carbon": null
+    }
+  ],
+  "warnings": [
+    "Condition-weighted area is an index. It does not establish protection additionality or offset emissions.",
+    "Regional averages for selected services only. Local use, condition and marginal benefits are unverified."
+  ],
+  "receipt": {
+    "version": "2.0.0-beta.2",
+    "registry": "/api/v2/factors",
+    "registrySha256": "e0334211eec087f9a7d377d665439f0ffb5e3d3f5a0eefbf8868bfa12bc251b4",
+    "engineSha256": "7e5671995197b05bc4abcbbf36632b66dcfea8c0b21a3cf4524d2a061fd55a77"
+  }
+}

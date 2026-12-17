@@ -1,0 +1,331 @@
+<!doctype html><html lang="en-IN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urvara · Footprint and reserve calculator</title>
+<style>
+
+:root {
+  --nav-h: 72px;
+  --cream: #F5F2EB;
+  --cream-2: #EDE8DB;
+  --cream-3: #E5DFCB;
+  --ink: #1A1A1A;
+  --ink-2: #2C2C2C;
+  --muted: #6B6B6B;
+  --muted-2: #8C8C8C;
+  --line: #D9D2BF;
+  --teal: #104F55;
+  --teal-soft: #1A6E75;
+  --amber: #C4571E;
+  --amber-soft: #E27B3E;
+  --amber-bg: rgba(196, 87, 30, 0.06);
+  --green: #4F6B3A;
+  --green-deep: #3A5128;
+  --green-soft: #7A9A5A;
+  --green-bg: rgba(79, 107, 58, 0.08);
+
+  --emissions: #EA580C;
+  --water: #2563EB;
+  --land: #65A30D;
+  --biodiv: #16A34A;
+  --pollution: #9333EA;
+  --energy: #DC2626;
+
+  --s-1: 4px;
+  --s0: 8px;
+  --s1: 16px;
+  --s2: 24px;
+  --s3: 32px;
+  --s4: 48px;
+  --s5: 64px;
+  --s6: 96px;
+  --s7: 128px;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(26,26,26,0.06);
+  --shadow-lift: 0 2px 4px rgba(0,0,0,0.05), 0 18px 48px rgba(26,26,26,0.09);
+  --shadow-hero: 0 4px 12px rgba(0,0,0,0.08), 0 30px 80px rgba(26,26,26,0.14);
+  --dur: 600ms;
+  --ease: cubic-bezier(.22,.61,.36,1);
+
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+body { position: relative; overflow-x: hidden; }
+
+img { max-width: 100%; display: block; }
+
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--nav-h);
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--s4) var(--s2);
+  width: 100%;
+}
+.wrap--wide { max-width: 1140px; }
+.wrap--narrow { max-width: 620px; }
+
+.screen { display: none; animation: fadeIn 420ms var(--ease); }
+.screen.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInSlow {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulseIn {
+  0%   { opacity: 0; transform: scale(0.92); }
+  60%  { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ TOP NAV ============ */
+.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: rgba(245, 242, 235, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+}
+.topnav__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--s2);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topnav__brand {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: opacity 200ms ease;
+}
+.topnav__brand:hover { opacity: 0.85; }
+.topnav__brand-logo {
+  height: 46px;
+  width: auto;
+  display: block;
+}
+@media (max-width: 640px) {
+  .topnav__brand-logo { height: 36px; }
+}
+.topnav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+/* ============ BUTTONS ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--cream);
+  background: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: transform 200ms var(--ease), background 200ms ease;
+  text-decoration: none;
+}
+.btn:hover { background: var(--teal); border-color: var(--teal); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn--ghost { background: transparent; color: var(--ink); }
+.btn--ghost:hover { background: rgba(26,26,26,0.06); border-color: var(--ink); color: var(--ink); }
+.btn--amber { background: var(--amber); border-color: var(--amber); }
+.btn--amber:hover { background: #A94717; border-color: #A94717; }
+.btn--teal { background: var(--teal); border-color: var(--teal); }
+.btn--teal:hover { background: #0B3A3F; border-color: #0B3A3F; }
+.btn--green { background: var(--green); border-color: var(--green); }
+.btn--green:hover { background: var(--green-deep); border-color: var(--green-deep); }
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px 4px;
+  transition: color 200ms ease;
+}
+.link-btn:hover { color: var(--ink); }
+.link-btn:disabled { color: var(--muted-2); cursor: not-allowed; }
+
+/* ============ QUIZ ============ */
+.quiz { padding-top: var(--s2); }
+
+.quiz__layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: var(--s4);
+  align-items: start;
+}
+
+.progress-wrap { margin-bottom: var(--s3); }
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: var(--muted-2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.progress__track {
+  position: relative;
+  height: 3px;
+  background: var(--line);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.progress__fill {
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--amber);
+  transition: width 500ms var(--ease);
+}
+
+.live-counter {
+  display: none;
+  padding: var(--s2);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: left;
+  position: sticky;
+  top: calc(var(--nav-h) + var(--s2));
+}
+.live-counter.visible { display: block; animation: fadeIn 500ms var(--ease); }
+.live-counter__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 10px;
+}
+.live-counter__value {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 56px;
+  color: var(--amber);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  transition: color 300ms ease;
+  margin-bottom: 4px;
+}
+.live-counter__unit {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.live-counter__unit strong { color: var(--ink); font-weight: 500; }
+
+.live-counter.up .live-counter__value { color: var(--amber); }
+.live-counter.down .live-counter__value { color: var(--green); }
+
+.question__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(26px, 3.8vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: var(--s0);
+}
+.question__sub {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin-bottom: var(--s3);
+  max-width: 560px;
+  line-height: 1.55;
+}
+
+
+:root{--amber:#ab4618;--muted:#555951;--muted-2:#575951}
+.topnav__inner{max-width:1030px}
+.topnav__links{display:flex;gap:22px}
+.topnav button[aria-pressed=true]{color:var(--amber);box-shadow:inset 0 -2px}
+main.wrap{max-width:1020px;padding-top:110px}
+.quiz__layout>*{min-width:0}
+input,textarea,select{min-width:0;max-width:100%;font:inherit;font-size:16px;color:var(--teal);border:1px solid #bbb6a9;border-radius:7px;background:#fffdf8;padding:10px}
+input[type=number]{width:100px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px}
+.line,.actions,.metric,.tick{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.line,.metric{font-size:15px;border-bottom:1px solid var(--line);padding:10px 0}
+.line span{flex:1}.line small{width:94px;color:var(--muted)}
+.actions{margin:18px 0;flex-wrap:wrap}.tick{justify-content:flex-start;margin:12px 0;font-size:14px}
+aside.live-counter{background:var(--teal);color:white;border:none}
+aside .live-counter__value{color:#ffe8b5;font-size:48px;overflow-wrap:anywhere}
+aside .live-counter__label,aside .live-counter__unit{color:#fff}
+aside .live-counter__unit{font-size:14px;line-height:1.55}
+aside hr{margin:20px 0;border:none;border-top:1px solid #ffffff45}
+aside .link-btn{color:#ffe8b5;text-decoration:underline}
+p{margin:12px 0;font-size:15px}h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.2}
+h2{font-size:30px}h3{font-size:23px;margin:26px 0 10px;color:var(--teal)}
+summary{cursor:pointer;color:var(--teal);font-weight:500;padding:10px 0}
+a{color:var(--teal)}details{margin:14px 0}pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;background:#ede8db;padding:16px}
+.kicker{color:var(--amber);letter-spacing:.12em;font-size:11px;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #c27c27}
+#err{color:#ab3016} .metric b{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+fieldset{border:none;border-top:1px solid var(--line);margin:24px 0;padding-top:10px}
+legend{font:23px Georgia;color:var(--teal);padding-right:10px}
+textarea{width:100%;font:13px monospace} .line input[type=text],.line select{width:50%}
+.bar{background:var(--line);height:5px}.bar i{display:block;background:var(--green);height:100%}
+@media(max-width:800px){.quiz__layout{grid-template-columns:1fr;gap:15px}aside.live-counter{position:static}.wrap{padding:24px 18px}main.wrap{padding-top:92px}.topnav__inner{padding:0 14px}.topnav__links{gap:8px}.topnav__brand-logo{height:28px}.topnav .link-btn{font-size:13px}.line{font-size:14px;gap:6px}.line small{width:70px;font-size:11px}input[type=number]{width:80px}.btn{font-size:14px;padding:13px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<nav class="topnav"><div class="topnav__inner"><img class="topnav__brand-logo" alt="Urvara" src="logo.webp"><div class="topnav__links">
+<button class="link-btn" id="person">Footprint</button><button class="link-btn" id="reserve">Reserve</button><button class="link-btn" id="method">Method</button></div></div></nav>
+<main class="wrap"><div id="app"></div><p role="alert" id="err" tabindex="-1"></p></main>
+<footer style="text-align:center;padding:2rem"><a href="methodology.html">Read the research</a> · <a href="openapi.json">API specification</a></footer>
+<script src="data/kodagu.js"></script><script src="src/engine.js"></script><script src="src/ui.js"></script></html>

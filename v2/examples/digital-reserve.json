@@ -1,0 +1,92 @@
+{
+  "state": "Karnataka",
+  "district": "Kodagu",
+  "unit": "ha",
+  "boundaryArea": 2,
+  "parcels": [
+    {
+      "name": "Hypothetical plot",
+      "habitat": "evergreen",
+      "area": 2,
+      "reference": "Fictional reference forest, matched soil and elevation. All values illustrative.",
+      "observations": {
+        "composition": {
+          "variable": "Non-native cover",
+          "unit": "%",
+          "observed": 20,
+          "degraded": 80,
+          "reference": 5,
+          "source": "Synthetic classified imagery"
+        },
+        "structure": {
+          "variable": "Canopy height",
+          "unit": "m",
+          "observed": 32,
+          "degraded": 0,
+          "reference": 40,
+          "source": "Synthetic canopy raster"
+        },
+        "function": {
+          "variable": "Infiltration",
+          "unit": "mm/hour",
+          "observed": 16,
+          "degraded": 4,
+          "reference": 24,
+          "source": "Synthetic hydrology model"
+        }
+      },
+      "species": [
+        {
+          "taxon": "Focal species A",
+          "riskEvidence": "Unassessed",
+          "protocol": "Same digital observation model and effort",
+          "unit": "detections per camera-week",
+          "baselineYear": 2023,
+          "latestYear": 2026,
+          "baseline": 6,
+          "latest": 7,
+          "source": "Synthetic digital counts"
+        }
+      ],
+      "local": {
+        "priceYear": 2019,
+        "overlapReview": "One plant and one final benefit only",
+        "flows": [
+          {
+            "service": "Avoided sediment removal",
+            "beneficiary": "Downstream treatment works",
+            "unit": "tonne",
+            "quantityPerYear": 18,
+            "netInrPerUnit": 400,
+            "source": "Illustration only. Assume avoided delivery to intake and net cost per tonne."
+          }
+        ]
+      },
+      "carbon": {
+        "annualNetTonnes": 2.4,
+        "basis": "Hypothetical annual net CO2 uptake over this entire parcel. No additionality claim."
+      },
+      "annualMSA": {
+        "year": 2025,
+        "mean": 0.7,
+        "withoutProject": 0.6,
+        "source": "Illustrative matched digital scenarios, no claim of real impact"
+      }
+    }
+  ],
+  "location": {
+    "latitude": 12.401,
+    "longitude": 75.551
+  },
+  "serviceAccount": [
+    {
+      "service": "Water supply",
+      "unit": "m3",
+      "zone": "Hypothetical basin A",
+      "period": "2025",
+      "quantityYear": 100,
+      "referenceUnitsPerAcreYear": 20,
+      "source": "Arithmetic demonstration only. No empirical local yield assumed."
+    }
+  ]
+}
