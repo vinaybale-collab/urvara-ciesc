@@ -4,7 +4,7 @@ This beta answers two questions. What pressures did one person's activities crea
 
 ## Try it
 
-Open index.html in a browser. Select **Try an example** or **Reserve → Try a seven-acre example**. The form runs locally. For one portable HTML file, run `node scripts/build.js` and open `dist/Urvara-CIESC-v2.html`. The interface covers the common inputs. The API also accepts physical service accounts, annual scenarios, measured indicators, species records, private study comparisons and site-specific unit values.
+Open index.html in a browser. Select **Try an example** or **Reserve → Try a seven-acre example**. The form runs locally. For one portable HTML file, run `node scripts/build.js` and open `dist/Urvara-CIESC-v2.html`. The interface covers the common inputs. The API also accepts physical service accounts, annual scenarios, measured indicators, species records and site-specific unit values.
 
 Use Node 20 or later. There are no runtime packages to install. From the v2 directory run the following commands.
 
@@ -25,6 +25,8 @@ curl -fsS -H 'Content-Type: application/json' --data-binary @examples/project.js
 ```
 
 ## Integrate
+
+Public API base URL: [https://urvara-ciesc.vinay-bale.workers.dev](https://urvara-ciesc.vinay-bale.workers.dev). No API key is required for the beta.
 
 | Method and route | Use |
 |---|---|
@@ -96,4 +98,4 @@ Use one valid small WGS84 polygon per file with coordinates in longitude, latitu
 
 ## Release checks
 
-The release was tested in memory with the Node HTTP parser, serverless handler calls, the exact private export and an independent Python implementation. The examples passed JSON Schema validation. A local listening port and interactive browser rendering could not be tested under the workspace restrictions. No deployed endpoint or performance SLA is represented here.
+The public release passes the bundled unit and transport tests and an independent numerical replay of four sample responses. No performance SLA is assumed.

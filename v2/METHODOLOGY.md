@@ -87,7 +87,7 @@ Start with the latest complete twelve months. Keep a quick path and an itemised 
 | What did you buy in a typical week? | Alternative to the pattern. Dry grains, dal, dairy, eggs, coffee and protein sources, including the user's share of waste | Treating all vegetarian diets or all red meat as identical |
 | What else can you document? | Only additional kg CO₂e evidenced by product declarations or supplier calculations | Assigning impact by luxury label, household salary or purchase price |
 
-**Example.** The detailed example reports 3.173 tonnes CO₂e across covered activities. Ground transport contributes 1,001 kg, food 960 kg, home 801 kg and flights 411 kg. Goods and other purchases are unknown. A reduction of 3 litres of petrol per month changes this estimate by 81.79 kg CO₂ per year. The model does not assume where the saved expenditure goes.
+**Example.** The detailed example reports 3.139 tonnes CO₂e across covered activities. Ground transport contributes 1,001 kg, food 960 kg, home 767 kg and flights 411 kg. Goods and other purchases are unknown. A reduction of 3 litres of petrol per month changes this estimate by 81.79 kg CO₂ per year. The model does not assume where the saved expenditure goes.
 
 ### Units and factor register
 
@@ -235,13 +235,13 @@ This public beta does not use or distribute the private ESVD export. Public proj
 
 ## 6. Why climate acres can be so different
 
-The detailed example gives **3.173 tonnes CO₂e, 4.97 climate acre-equivalents and 0.35 MSA acre-years**. These can all be true at once. The climate number compares annual emissions with the carbon gain of trees. The biodiversity number estimates the abundance shortfall associated with a subset of agricultural land. Neither can be added to the other.
+The detailed example gives **3.139 tonnes CO₂e, 4.92 climate acre-equivalents and 0.35 MSA acre-years**. These can all be true at once. The climate number compares annual emissions with the carbon gain of trees. The biodiversity number estimates the abundance shortfall associated with a subset of agricultural land. Neither can be added to the other.
 
 [Qie et al., Nature Communications, 2017](https://doi.org/10.1038/s41467-017-01997-0) estimated an average annual gain of 0.43 tonnes of carbon per hectare in above-ground live biomass in intact Borneo forest plots. The study's 95% interval was 0.14 to 0.72. The average observation period was 1988–2010. This is a historical reference that answers a narrow question. We chose it because it describes intact tropical forest with clear uncertainty. It does not predict what a particular Indian forest will absorb.
 
-Multiply 0.43 by 44/12 to express carbon as CO₂. Multiply by 1,000 to move from tonnes to kg and by 0.40468564224 to move from a hectare to an acre. That gives **638.05 kg CO₂ per acre per year**. Dividing the example emissions by that figure yields 4.97. The slow and fast rates give 15.27 and 2.97. These are alternative denominators, not a confidence interval on the person's footprint.
+Multiply 0.43 by 44/12 to express carbon as CO₂. Multiply by 1,000 to move from tonnes to kg and by 0.40468564224 to move from a hectare to an acre. That gives **638.05 kg CO₂ per acre per year**. Dividing the example emissions by that figure yields 4.92. The slow and fast rates give 15.11 and 2.94. These are alternative denominators, not a confidence interval on the person's footprint.
 
-[Bhat & Ravindranath, 2011, Table 4](https://wgbis.ces.iisc.ac.in/biodiversity/pubs/ces_pubs/pubs_2011/theme3_50.pdf) reported mean above-ground carbon stocks of 110.30 and 138.48 tonnes per hectare across six Western Ghats plots 25 years apart. The implied gain is 1.1272 tonnes of carbon per hectare per year. Using that rate gives **1.90** acres. Some plots were recovering and others lost carbon. Faster growth need not imply a healthier or older forest. The [IPCC assessment of tropical forest sinks](https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-5/) explains why sinks vary with time and conditions.
+[Bhat & Ravindranath, 2011, Table 4](https://wgbis.ces.iisc.ac.in/biodiversity/pubs/ces_pubs/pubs_2011/theme3_50.pdf) reported mean above-ground carbon stocks of 110.30 and 138.48 tonnes per hectare across six Western Ghats plots 25 years apart. The implied gain is 1.1272 tonnes of carbon per hectare per year. Using that rate gives **1.88** acres. Some plots were recovering and others lost carbon. Faster growth need not imply a healthier or older forest. The [IPCC assessment of tropical forest sinks](https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-5/) explains why sinks vary with time and conditions.
 
 This calculation ignores soil carbon, non-permanence and many other factors. CO₂-equivalent emissions include gases that trees do not remove. No amount of existing forest is promised as an offset. This is also different from the [Global Footprint Network method](https://footprintnetwork.org/resources/data/), which expresses demand in productivity-adjusted global hectares. The API reports ordinary acres tied to a particular comparison.
 

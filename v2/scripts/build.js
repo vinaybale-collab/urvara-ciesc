@@ -24,7 +24,7 @@ const results={
   factors:{type:'object'},questions:obj({version:str,groups:array({type:'object'}),project:{type:'object'},sources:{type:'object'}})
 };
 const api={openapi:'3.1.0',info:{title:'Urvara CIESC · India',version:e.version,
-  description:'Screening only. Inputs are per person unless the prompt says shared. Climate and condition acres are distinct. See METHODOLOGY.md.'},paths:{}};
+  description:'Screening only. Inputs are per person unless the prompt says shared. Climate and condition acres are distinct. See METHODOLOGY.md.'},servers:[{url:'https://urvara-ciesc.vinay-bale.workers.dev',description:'Urvara public beta'}],paths:{}};
 const json=(schema,example)=>({'application/json':{schema,example}});
 const person=structuredClone(e.personSchema);
 for(const g of e.groups)for(const [k,l,u] of g.fields)person.properties[k].description=l+' ('+u+')';

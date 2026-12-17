@@ -336,7 +336,7 @@ if(typeof module!=='undefined')module.exports=globioTile;
 </script><script>// The public API and the offline questionnaire run the same pure functions.
 'use strict';
 const CIESC = (() => {
-const version = '2.0.0-beta.2';
+const version = '2.0.0-beta.3';
 const acreHa = 0.40468564224;
 const sum = xs => xs.reduce((a,b)=>a+b,0);
 const entries = Object.entries;
@@ -532,7 +532,7 @@ function footprint(x){
     foodLandAcreYears:foods.length?sum(foods.map(r=>r.landM2Years))/(acreHa*10000):null,
     residentialAcres:x.plot===undefined?null:x.plot/x.residents/(acreHa*10000),
     householdWaterM3PerPersonYear:rows.find(r=>r.key==='water')?.quantity??null,
-    categoryTotals,drivers,rows,caveats:[...caveats,'Annual climate analogy only. No claim of habitat destruction, offset or equivalence to a reserve. Food uses global averages. Aviation excludes non-CO₂ effects.']};
+    categoryTotals,drivers,rows,caveats:[...caveats,'Annual climate analogy only. No claim of habitat destruction, offset or equivalence to a reserve. Aviation excludes non-CO₂ effects.',pattern?'Diet groups use Indian study means.':'Itemised food uses global averages.']};
 }
 // NCAVES Karnataka, table 5.2.6. Columns are km² then million INR/year.
 // A small curated basket avoids summing the report's entire accounting table.

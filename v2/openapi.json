@@ -2,9 +2,15 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Urvara CIESC · India",
-    "version": "2.0.0-beta.2",
+    "version": "2.0.0-beta.3",
     "description": "Screening only. Inputs are per person unless the prompt says shared. Climate and condition acres are distinct. See METHODOLOGY.md."
   },
+  "servers": [
+    {
+      "url": "https://urvara-ciesc.vinay-bale.workers.dev",
+      "description": "Urvara public beta"
+    }
+  ],
   "paths": {
     "/api/v2/footprint": {
       "post": {
@@ -297,7 +303,7 @@
                   ]
                 },
                 "example": {
-                  "version": "2.0.0-beta.2",
+                  "version": "2.0.0-beta.3",
                   "serviceAccount": [],
                   "serviceValue": null,
                   "unpriced": [
@@ -793,13 +799,14 @@
                     "Unanswered activities are excluded. Compare runs only at equal coverage.",
                     "Cab proxy assumes petrol at 12 km/L and excludes empty travel.",
                     "Production system and species strongly affect food factors. Buffalo, goat and paneer need local factors.",
-                    "Annual climate analogy only. No claim of habitat destruction, offset or equivalence to a reserve. Food uses global averages. Aviation excludes non-CO₂ effects."
+                    "Annual climate analogy only. No claim of habitat destruction, offset or equivalence to a reserve. Aviation excludes non-CO₂ effects.",
+                    "Itemised food uses global averages."
                   ],
                   "receipt": {
-                    "version": "2.0.0-beta.2",
+                    "version": "2.0.0-beta.3",
                     "registry": "/api/v2/factors",
-                    "registrySha256": "e0334211eec087f9a7d377d665439f0ffb5e3d3f5a0eefbf8868bfa12bc251b4",
-                    "engineSha256": "7e5671995197b05bc4abcbbf36632b66dcfea8c0b21a3cf4524d2a061fd55a77"
+                    "registrySha256": "1ed6e5c0c470e8ebe1f6f597ac219951eb791df0f8ec506a55c3fbf53cd31a4e",
+                    "engineSha256": "f3115d0e33cb72c4959d2220b53b92e42b1a48ee3aff7d4e077175f08bda7612"
                   }
                 }
               }
@@ -1572,7 +1579,7 @@
                   ]
                 },
                 "example": {
-                  "version": "2.0.0-beta.2",
+                  "version": "2.0.0-beta.3",
                   "cumulativeAdditionalMsaAcreYears": null,
                   "context": null,
                   "serviceAccount": [],
@@ -1720,10 +1727,10 @@
                     "Regional averages for selected services only. Local use, condition and marginal benefits are unverified."
                   ],
                   "receipt": {
-                    "version": "2.0.0-beta.2",
+                    "version": "2.0.0-beta.3",
                     "registry": "/api/v2/factors",
-                    "registrySha256": "e0334211eec087f9a7d377d665439f0ffb5e3d3f5a0eefbf8868bfa12bc251b4",
-                    "engineSha256": "7e5671995197b05bc4abcbbf36632b66dcfea8c0b21a3cf4524d2a061fd55a77"
+                    "registrySha256": "1ed6e5c0c470e8ebe1f6f597ac219951eb791df0f8ec506a55c3fbf53cd31a4e",
+                    "engineSha256": "f3115d0e33cb72c4959d2220b53b92e42b1a48ee3aff7d4e077175f08bda7612"
                   }
                 }
               }
@@ -2712,7 +2719,7 @@
                   ]
                 },
                 "example": {
-                  "version": "2.0.0-beta.2",
+                  "version": "2.0.0-beta.3",
                   "dietPatterns": {
                     "riceSimple": {
                       "label": "Rice, limited variety",
@@ -3872,7 +3879,7 @@
                   "type": "object"
                 },
                 "example": {
-                  "version": "2.0.0-beta.2",
+                  "version": "2.0.0-beta.3",
                   "release": "2026-12-17",
                   "geography": "India",
                   "scope": "Annual screening for one person or one reserve. Separate condition, climate, land, water and value accounts.",
