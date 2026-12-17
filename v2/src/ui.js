@@ -101,7 +101,7 @@ function reserve(){
     field('latitude','Latitude',x.location?.latitude,'° N',90)+field('longitude','Longitude',x.location?.longitude,'° E',180)+
     pick('unit','Area unit',['acre','ha'],x.unit)+field('boundaryArea','Whole site',x.boundaryArea,x.unit)+field('excludedArea','Excluded area',x.excludedArea,x.unit)+
     x.parcels.map(parcel).join('')+button('add','+ Add parcel')+'<div class="actions">'+button('clear','Reset')+'<button class="btn btn--amber">Assess reserve →</button></div></form>',
-    aside('Reserve assessment',x.parcels.length,'habitat parcel'+(x.parcels.length===1?'':'s'),'Digital records are sufficient for a screening estimate. The Karnataka screen uses 2019 values from the state ecosystem accounts. Select services only where there is a plausible beneficiary.<hr>'+button('demo','Try a seven-acre example →')+'<p>Use the API for projections and site valuations. The public API does not offer ESVD comparisons.</p>'));
+    aside('Reserve assessment',x.parcels.length,'habitat parcel'+(x.parcels.length===1?'':'s'),'Digital records are sufficient for a screening estimate. The Karnataka screen uses 2019 values from the state ecosystem accounts. Select services only where there is a plausible beneficiary.<hr>'+button('demo','Try the two-service seven-acre example →')+'<p>Use the API for projections and site valuations. The public API does not offer ESVD comparisons.</p>'));
   const form=$('project');
   const read=(box,k)=>{const el=box.elements[k];return el.value===''?undefined:el.type==='number'?Number(el.value):el.value};
   function sync(){
@@ -115,7 +115,7 @@ function reserve(){
       if(Object.values(msa).some(v=>v!=null))p.annualMSA=msa;
       const condition=Object.fromEntries(e.conditionFields.map(k=>[k,read(box,k)]));
       if(Object.values(condition).some(v=>v!=null))p.condition=condition;
-      const services=Array.from(box.querySelectorAll(':checked'),el=>el.value);
+      const services=Array.from(box.querySelectorAll('input[type="checkbox"]:checked'),el=>el.value);
       if(services.length){p.services=services;p.beneficiaries=read(box,'beneficiaries');p.overlapReview=read(box,'overlapReview')}
       return p;
     });

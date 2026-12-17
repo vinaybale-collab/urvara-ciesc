@@ -8,7 +8,7 @@ d132056ee3d4b0828a9b6be9bd9255ed375808703bb3240a5bb6864d3eaaa27b  ./bibliography
 1ed6e5c0c470e8ebe1f6f597ac219951eb791df0f8ec506a55c3fbf53cd31a4e  ./data/factors.json
 d4b5e15224fa3c61d3a96dffe49daec89f7f733e9babdd1003b3614387131296  ./data/kodagu.js
 09911899f0800b31bb730fe0b33354bb3f7e8bc867bd2160cb7a94805f091820  ./dist/Urvara-API.mjs
-fa7dc1e094ecd2fcc403707c742123425d8a397bd597cc9dc256370ed0b77692  ./dist/Urvara-CIESC-v2.html
+f15eacc5926400f33cbf52b4b767f271578f4c362c24613e69f5c45627719fab  ./dist/Urvara-CIESC-v2.html
 1edf7a2641d74602aae792fc32569927b601ad772cd62e7194794eac4265672f  ./examples/bengaluru-frequent-flyer-result.json
 63977f3fbacd60767c98cd87c3e05ac243199eac9d79428290087e139d6a2672  ./examples/bengaluru-frequent-flyer.json
 42f7e874dcf395b2c0f67893a7b3fb9cb735e52fa6728c8d2be81664fa0ee44a  ./examples/bengaluru-hybrid-result.json
@@ -53,7 +53,7 @@ ee471fc8005e50c513929bd31352cc9c572e1819c2f43c692c6c37dcb2765a0f  ./scripts/veri
 f3115d0e33cb72c4959d2220b53b92e42b1a48ee3aff7d4e077175f08bda7612  ./src/engine.js
 58bdbe0eaf52c7685cbce39e7f4f98249d7a3b30ad0a0eb678a3c5c81ea63bee  ./src/http.js
 e8e8923d844e635973911caa0531bed55ec386b08d0caa1916fd0750d531d3ad  ./src/registry.js
-c5c67becfbd7855c7f924fd557aa2e6319fa68b5a8075b8fc1db1ad6ff539951  ./src/ui.js
+6db0e5c886baf76dbc25db09f9e4aea52650f5e9babafc7385766c060f0b1326  ./src/ui.js
 f20f47bcfb782c6c0456e4921cc91f1f6b8a46bda4dd656408cdd013faa64225  ./src/worker-template.txt
 9c7fe9a8bedc2f9c7f63e4332c4f110b4db008a5f9d7d320b68046f0efdd8621  ./test/api.test.js
 779cf9b051814b6eed244c1746a5e19819d6dcfa26ddc8e1814b1ff41b371192  ./test/model.test.js
