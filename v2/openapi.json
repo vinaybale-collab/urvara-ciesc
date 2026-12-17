@@ -1729,7 +1729,7 @@
     "/api/v2/project": {
       "post": {
         "operationId": "project",
-        "description": "Use a state, district, boundaryArea, shared area unit and uniquely named, nonoverlapping parcels; boundaryArea must equal parcels plus exclusions within 1e-9 × max(1,boundaryArea). Pin context is optional (decimal degrees; 2015 Kodagu tile only), never a site score. No place lookup, KML/raster ingestion or habitat inference. Use condition OR observations and identify a local reference; scenarios also require current condition and one common horizon. Regional services require eligible Karnataka habitat, beneficiaries and overlapReview with multiple services; local flows are an alternative per parcel. Valuations use one price year; incomplete or mixed valuation methods suppress overall subtotal. Annual MSA and consecutive MSA series are alternatives, terrestrial only; align annual years and series across parcels. Project condition/annual MSA is not a funding recommendation.",
+        "description": "Use a state, district, boundaryArea, shared area unit and uniquely named, nonoverlapping parcels; boundaryArea must equal parcels plus exclusions within 1e-9 × max(1,boundaryArea). Pin context is optional (decimal degrees; 2015 Kodagu tile only), never a site score. No place lookup, KML/raster ingestion or habitat inference. Use condition OR observations and identify a local reference; scenarios also require current condition and one common horizon. Regional services require eligible Karnataka habitat, beneficiaries and overlapReview with multiple services; local flows are an alternative per parcel. Valuations use one price year; incomplete or mixed valuation methods suppress overall subtotal. Annual MSA and consecutive MSA series are alternatives, terrestrial only; align annual years and series across parcels. Project condition/annual MSA is not a funding recommendation. Open water accepts only purification and recharge as regional services. The Worker also checks observed values against distinct anchors, later species surveys, unique service names within local parcel valuations, and unique normalized service + zone + period lines. Service-ledger totals require every line priced in the same period and price year; otherwise serviceValue is null. These cross-record arithmetic and date checks are enforced by the Worker even when basic JSON Schema passes.",
         "summary": "Assess Indian reserve parcels, services and change",
         "responses": {
           "200": {
@@ -4010,6 +4010,145 @@
                         "name",
                         "habitat",
                         "area"
+                      ],
+                      "dependentRequired": {
+                        "condition": [
+                          "reference"
+                        ],
+                        "observations": [
+                          "reference"
+                        ],
+                        "scenario": [
+                          "reference"
+                        ],
+                        "services": [
+                          "beneficiaries"
+                        ],
+                        "beneficiaries": [
+                          "services"
+                        ]
+                      },
+                      "allOf": [
+                        {
+                          "not": {
+                            "required": [
+                              "condition",
+                              "observations"
+                            ]
+                          }
+                        },
+                        {
+                          "not": {
+                            "required": [
+                              "local",
+                              "services"
+                            ]
+                          }
+                        },
+                        {
+                          "not": {
+                            "required": [
+                              "annualMSA",
+                              "msaSeries"
+                            ]
+                          }
+                        },
+                        {
+                          "if": {
+                            "required": [
+                              "scenario"
+                            ]
+                          },
+                          "then": {
+                            "anyOf": [
+                              {
+                                "required": [
+                                  "condition"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "observations"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "if": {
+                            "required": [
+                              "services"
+                            ],
+                            "properties": {
+                              "services": {
+                                "minItems": 2
+                              }
+                            }
+                          },
+                          "then": {
+                            "required": [
+                              "overlapReview"
+                            ]
+                          }
+                        },
+                        {
+                          "if": {
+                            "required": [
+                              "habitat"
+                            ],
+                            "properties": {
+                              "habitat": {
+                                "const": "openWater"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "services": {
+                                "items": {
+                                  "enum": [
+                                    "purification",
+                                    "recharge"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "required": [
+                              "habitat"
+                            ],
+                            "properties": {
+                              "habitat": {
+                                "enum": [
+                                  "openWater",
+                                  "estuary",
+                                  "mangrove",
+                                  "wetland",
+                                  "seagrass"
+                                ]
+                              }
+                            }
+                          },
+                          "then": {
+                            "not": {
+                              "anyOf": [
+                                {
+                                  "required": [
+                                    "annualMSA"
+                                  ]
+                                },
+                                {
+                                  "required": [
+                                    "msaSeries"
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        }
                       ]
                     },
                     "minItems": 1,

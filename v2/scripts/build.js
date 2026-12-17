@@ -41,9 +41,21 @@ api.paths['/']={get:{operationId:'status',summary:'Public Worker identity, versi
 api['x-transport-notes']='Unknown paths or non-GET requests to / return JSON 404 Route not found. POST accepts UTF-8 application/json with optional media parameters, up to 65,536 bytes. JSON 500 reports an unexpected calculation failure; edge or network failures can have other shapes. CORS is credential-free.';
 const hasAny=keys=>({anyOf:keys.map(k=>({required:[k]}))});
 person.allOf=[hasAny(['dietPattern',...e.groups.flatMap(g=>g.fields).filter(f=>f[4]!==undefined).map(f=>f[0])]),{if:{required:['dietPattern']},then:{not:hasAny(e.groups.flatMap(g=>g.fields).filter(f=>f[5]==='food').map(f=>f[0]))}}];
+const project=structuredClone(questions.project.schema);
+const parcel=project.properties.parcels.items;
+const has=(...keys)=>({required:keys});
+parcel.dependentRequired={condition:['reference'],observations:['reference'],scenario:['reference'],services:['beneficiaries'],beneficiaries:['services']};
+parcel.allOf=[
+  {not:has('condition','observations')},{not:has('local','services')},{not:has('annualMSA','msaSeries')},
+  {if:has('scenario'),then:hasAny(['condition','observations'])},
+  {if:{required:['services'],properties:{services:{minItems:2}}},then:has('overlapReview')},
+  {if:{required:['habitat'],properties:{habitat:{const:'openWater'}}},then:{properties:{services:{items:{enum:['purification','recharge']}}}}},
+  {if:{required:['habitat'],properties:{habitat:{enum:['openWater','estuary','mangrove','wetland','seagrass']}}},then:{not:hasAny(['annualMSA','msaSeries'])}}
+];
+details.project+=' Open water accepts only purification and recharge as regional services. The Worker also checks observed values against distinct anchors, later species surveys, unique service names within local parcel valuations, and unique normalized service + zone + period lines. Service-ledger totals require every line priced in the same period and price year; otherwise serviceValue is null. These cross-record arithmetic and date checks are enforced by the Worker even when basic JSON Schema passes.';
 for(const [name,schema,input,raw] of [
   ['footprint',person,e.examplePerson,e.footprint(e.examplePerson)],
-  ['project',questions.project.schema,e.exampleProject,e.project(e.exampleProject)],
+  ['project',project,e.exampleProject,e.project(e.exampleProject)],
   ['questions',null,null,questions],['factors',null,null,factors]]){
   const output=schema?{...raw,receipt}:raw;
   const op={operationId:name,description:details[name],summary:({footprint:'Estimate personal pressures over 365 days',project:'Assess Indian reserve parcels, services and change',questions:'Retrieve prompts and acceptable fields',factors:'Download the public versioned calculation factors'})[name],responses:{200:{description:'Calculated response',content:json(results[name],output)},

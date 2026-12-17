@@ -7,6 +7,7 @@ if(s.anyOf&&!s.anyOf.some(x=>!errors(x,v,p).length))a.push(p+' anyOf');
 if(s.oneOf&&s.oneOf.filter(x=>!errors(x,v,p).length).length!==1)a.push(p+' oneOf');
 if(s.if&&!errors(s.if,v,p).length&&s.then)a.push(...errors(s.then,v,p));
 if(s.not&&!errors(s.not,v,p).length)a.push(p+' not');
+if(v&&typeof v==='object'&&!Array.isArray(v))for(const [k,fields] of Object.entries(s.dependentRequired??{}))if(Object.hasOwn(v,k))for(const f of fields)if(!Object.hasOwn(v,f))a.push(p+'.'+f+' dependentRequired');
 if(s.const!==undefined&&s.const!==v)a.push(p+' const');
 if(s.enum&&!s.enum.includes(v))a.push(p+' enum');
 let type=v===null?'null':Array.isArray(v)?'array':typeof v;
@@ -30,4 +31,12 @@ for(const p of ['/', '/api/v2/questions','/api/v2/factors']){const [r,v]=await a
 for(const p of Object.keys(api.paths).filter(p=>p!=='/')){const [r]=await asJSON(p,'OPTIONS');assert.equal(r.status,204);assert.equal(r.headers.get('access-control-allow-origin'),'*')}
 const p='/api/v2/footprint';for(const invalid of [{residents:1},{residents:1,water:2},{residents:1,dietPattern:'riceSimple',rice:0}]){assert.notEqual(errors(api.paths[p].post.requestBody.content['application/json'].schema,invalid).length,0);const [r,v]=await asJSON(p,'POST',invalid);assert.equal(r.status,422);check(api.paths[p].post.responses[422].content['application/json'].schema,v,'422')}
 const v=JSON.parse(fs.readFileSync('examples/project.json'));v.location={longitude:80,latitude:22};const path='/api/v2/project';const [r,y]=await asJSON(path,'POST',v);assert.equal(r.status,200);assert.equal(y.context.status,'outside regional tile');check(api.paths[path].post.responses[200].content['application/json'].schema,y,'outside tile');
+const proj=api.paths['/api/v2/project'].post.requestBody.content['application/json'].schema;
+for(const patch of [
+  p=>{delete p.beneficiaries},
+  p=>{p.local={}},
+  p=>{delete p.condition},
+  p=>{delete p.overlapReview},
+  p=>{p.habitat='openWater'}
+]){const input=JSON.parse(fs.readFileSync('examples/project.json'));patch(input.parcels[0]);assert.ok(errors(proj,input).length);const [r]=await asJSON('/api/v2/project','POST',input);assert.equal(r.status,422);}
 console.log('Verified '+count+' fixture pairs against strict OpenAPI response shapes and live-engine replay; GETs, CORS, outside tile and footprint rejections pass.');
