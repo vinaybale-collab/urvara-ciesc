@@ -781,7 +781,7 @@ function quiz(){
     '<form id="quiz">'+chooser+(pattern?'<p>Using a group average of '+e.diets[pattern][1]+' kg CO₂e per day. This skips the next food step.</p>':g.fields.map(([k,l,u,m])=>field(k,l,answers[k],u,m)).join(''))+
     (step<5&&!pattern?button('zeros','Set blanks here to zero'):'')+
     '<div class="actions">'+button('back',step?'← Back':'Clear answers')+'<button class="btn btn--amber">'+(step===5?'See my results':'Continue →')+'</button></div></form>',
-    aside('Running estimate','—','acres of intact forest uptake for one year, at the central rate. Only answers entered count.',
+    aside('Climate estimate only','—','kg CO₂e a year from the activities entered. See the full results for water, food land and biodiversity.',
     ['One unit on an Indian electricity bill is 1 kWh. A standard domestic LPG refill holds 14.2 kg. A kilolitre is 1,000 litres.',
     'For example, 600 km per month at 15 km/L shared equally with one other rider means 20 litres for you.',
     'A return flight with a connection each way has four legs. Count your seat once on each leg.',
@@ -794,7 +794,7 @@ function quiz(){
       const v=$('quiz').elements[k].value;
       if(v==='')delete answers[k];else answers[k]=Number(v);
     }
-    try{$('counter').textContent=fmt(e.footprint(answers).climateAcres)}catch{$('counter').textContent='—'}
+    try{$('counter').textContent=fmt(e.footprint(answers).kgCO2e,0)}catch{$('counter').textContent='—'}
   }
   read();$('quiz').oninput=read;
   if($('diet'))$('diet').onchange=()=>{
@@ -897,7 +897,7 @@ function reserve(){
     try{
       const data=JSON.parse(JSON.stringify(x)),r=e.project(data);
       show('reserve',title(projectSample?'Illustration only':'Current reserve',esc(r.district)+' · '+esc(r.state),'Annual services at regional rates, where available.')+
-        metric('Inside boundary',fmt(r.boundaryAcres)+' acres')+metric('Assessed',fmt(r.assessedAcres)+' acres')+
+        metric('Inside boundary',fmt(r.boundaryAcres)+' acres')+metric('Area entered as parcels',fmt(r.assessedAcres)+' acres')+
         metric('Weakest condition dimension per parcel',r.weakestDimensionAcres==null?'Unknown':fmt(r.weakestDimensionAcres)+' acres')+
         metric('Selected services, 2019 INR',r.selectedServicesInrYear==null?'Incomplete':'₹'+fmt(r.selectedServicesInrYear,0)+'/year')+
         (r.msaYear?metric('MSA acre-years held · '+r.msaYear,fmt(r.msaHeldAcreYears))+metric('Additional MSA acre-years',fmt(r.additionalMsaAcreYears)):'')+
@@ -907,7 +907,7 @@ function reserve(){
         (p.valuation?.lines.map(l=>metric(e.services[l.service],'₹'+fmt(l.inrYear,0))).join('')||'<p>Monetary value unknown.</p>')).join('')+
         (r.serviceSensitivity.length>1?'<h3>If one service is excluded</h3>'+r.serviceSensitivity.map(s=>metric('Without '+s.omit,'₹'+fmt(s.inrYear,0)+'/yr')).join(''):'')+
         r.warnings.map(w=>'<p>'+w+'</p>').join('')+output(data,r)+primary('edit','Edit reserve'),
-        aside('Present condition',fmt(r.referenceAcres),'reference-condition acres','One acre at half of the local ecological reference contributes 0.5 to this index. Never subtract this from personal climate acres.'));
+        aside('Read condition by habitat',r.byHabitat.length,'habitat grouping'+(r.byHabitat.length===1?'':'s'),'Read each habitat against its own reference. Entered parcel area alone does not tell us its condition. Do not compare these scores with a person’s climate acres.'));
       $('edit').onclick=reserve;
     }catch(err){fail(err)}
   };

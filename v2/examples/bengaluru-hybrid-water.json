@@ -1,0 +1,31 @@
+{
+  "residents": 2,
+  "grid": 180,
+  "lpg": 7.1,
+  "water": 16,
+  "plot": 60,
+  "petrol": 15,
+  "taxi": 30,
+  "bus": 65,
+  "domestic": 3400,
+  "rice": 1,
+  "wheat": 0.8,
+  "dal": 0.35,
+  "milk": 1.7,
+  "eggs": 4,
+  "coffee": 75,
+  "chicken": 0.25,
+  "fish": 0.15,
+  "goods": 0,
+  "serviceAccount": [
+    {
+      "service": "Illustrative household water supply",
+      "unit": "m³",
+      "zone": "Hypothetical source catchment, not the resident address",
+      "period": "Illustrative one year",
+      "quantityYear": 96,
+      "referenceUnitsPerAcreYear": 20,
+      "source": "Assume all reported household water is from one reference catchment; illustrative yield, not measured."
+    }
+  ]
+}
