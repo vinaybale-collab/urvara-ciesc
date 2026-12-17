@@ -2,6 +2,12 @@
 
 This beta answers two questions. What pressures did one person's activities create over a year? What does a reserve provide today, and how might protection change it? The API makes no match, pledge or offset claim. The original static site is preserved one directory above this folder in the source repository.
 
+## Methodology and evidence
+
+- [Full methodology with section references](methodology.html)
+- [Worked examples with request and response pairs](worked-examples.html)
+- [Complete bibliography](bibliography.html)
+
 ## Try it
 
 Open index.html in a browser. Select **Try an example** or **Reserve → Try a seven-acre example**. The form runs locally. For one portable HTML file, run `node scripts/build.js` and open `dist/Urvara-CIESC-v2.html`. The interface covers the common inputs. The API also accepts physical service accounts, annual scenarios, measured indicators, species records and site-specific unit values.
@@ -52,7 +58,7 @@ return result
 }
 ```
 
-**Display rules.** Lead with covered activities and missing fields. Label the main biodiversity estimate “MSA acre-years for reported agricultural products”. Keep climate acres, reference-condition acres, service-specific acres and MSA acre-years separate. Never net the person against the reserve. Keep the parcel-level habitat split visible. For a breakdown of what a project changed, use additionalMsaAcreYears only with a documented comparable alternative. For a series, supply one mean and one withoutProject value for every year, with source. No interpolation or discount is applied. See METHODOLOGY.md for the evidence behind each choice.
+**Display rules.** Lead with covered activities and missing fields. Label the main biodiversity estimate “MSA acre-years for reported agricultural products”. Keep climate acres, reference-condition acres, service-specific acres and MSA acre-years separate. Never net the person against the reserve. Lead with the parcel-level habitat split; cross-habitat condition totals are illustrative and not comparable across sites. A footprint needs at least one emissions activity or a diet pattern. Use either a diet pattern or itemised foods, not both, even when the itemised entries are zero. Some advanced response fields may not be exposed by generated clients; use the raw JSON and example responses. For a breakdown of what a project changed, use additionalMsaAcreYears only with a documented comparable alternative. For a series, supply one mean and one withoutProject value for every year, with source. No interpolation or discount is applied. See METHODOLOGY.md for the evidence behind each choice.
 
 **Service account.** Use the same definition of quantity, zone, reference rate, period and unit on both sides. The person reports attributed use. A site reports delivered supply. Prices are optional. serviceValue is a separate subtotal for named final flows. Never add it to selectedServicesInrYear. The latter uses the project's regional or local valuation route. Neither number includes all benefits from nature.
 
